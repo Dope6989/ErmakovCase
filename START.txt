@@ -1,0 +1,40 @@
+Moodle • локальный учебный стенд
+
+Нужны Python 3.9+, Docker с Compose v2 и интернет для первой установки.
+Откройте терминал в папке проекта. В Windows замените python3 на py -3.
+
+Запуск со встроенным видео и тестовыми пользователями
+  python3 lab.py start --demo
+
+Moodle           http://localhost:8080
+Почта Mailpit    http://localhost:8025
+
+Дождитесь сообщения «COURSE1 готов». Преподаватель — teacher, студенты — anna и boris.
+Пароли демо находятся в .local/moodle-case-ermakov/moodle_local/users.csv.
+Для входа под admin возьмите ADMIN_PASSWORD из settings.env.
+Эти файлы создаются локально. Не публикуйте их.
+
+Если порты заняты, при первом запуске выберите свободные
+  python3 lab.py start --demo --project moodle-case-extra --port 28080 --mail-port 28025
+
+Для работы с выданным комплектом вместо демо используйте
+  python3 lab.py start --source "/путь/к/2_Студенту"
+Внутри папки нужны lecture.mp4 и moodle_local/users.csv.
+Для второго стенда используйте отдельную копию проекта, другое имя и свободные порты.
+
+Состояние сервисов                python3 lab.py status
+Проверка настроек и курса         python3 lab.py validate
+Дополнительные профили            python3 lab.py probes
+Снимок состояния курса            python3 lab.py audit
+Остановка с сохранением данных     python3 lab.py stop
+Повторный запуск                  python3 lab.py up
+
+Пароли дополнительных профилей находятся в .local/<имя-проекта>-probes.json.
+Для независимых опытов используйте разные профили с нулевым прогрессом.
+
+Без запуска Docker
+  python3 lab.py verify
+
+Команда сверяет предварительные замеры из evidence/baseline/.
+Они относятся к учебной установке с локальным MP4. Внешний портал не подключён.
+В areas/ находятся исходные требования, черновая схема и заготовки таблиц.
