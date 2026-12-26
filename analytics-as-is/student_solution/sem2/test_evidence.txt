@@ -1,0 +1,105 @@
+Offline verification of the Java LMS client (not a live Moodle/Open edX run)
+Mock server: http://127.0.0.1:60025
+Stopped address: http://127.0.0.1:60026
+
+=== success: both platforms ===
+command: java Main http://127.0.0.1:60025 goodtoken http://127.0.0.1:60025
+exit: 0
+stdout:
+Moodle: OK, courses 2
+  - MY-LMS
+  - Программирование — COURSE1
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== invalid Moodle token ===
+command: java Main http://127.0.0.1:60025 badtoken http://127.0.0.1:60025
+exit: 0
+stdout:
+Moodle: FAILED, invalid token
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== Moodle stopped ===
+command: java Main http://127.0.0.1:60026 goodtoken http://127.0.0.1:60025
+exit: 0
+stdout:
+Moodle: FAILED, no connection
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== Open edX stopped ===
+command: java Main http://127.0.0.1:60025 goodtoken http://127.0.0.1:60026
+exit: 0
+stdout:
+Moodle: OK, courses 2
+  - MY-LMS
+  - Программирование — COURSE1
+Open edX: FAILED, no connection
+RESULT: PASS
+
+=== both stopped ===
+command: java Main http://127.0.0.1:60026 goodtoken http://127.0.0.1:60026
+exit: 0
+stdout:
+Moodle: FAILED, no connection
+Open edX: FAILED, no connection
+RESULT: PASS
+
+=== Moodle service error ===
+command: java Main http://127.0.0.1:60025 servicetoken http://127.0.0.1:60025
+exit: 0
+stdout:
+Moodle: FAILED, error: accessexception
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== Moodle HTTP 500 ===
+command: java Main http://127.0.0.1:60025/servererror goodtoken http://127.0.0.1:60025
+exit: 0
+stdout:
+Moodle: FAILED, HTTP 500
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== Open edX HTTP 403 ===
+command: java Main http://127.0.0.1:60025 goodtoken http://127.0.0.1:60025/forbidden
+exit: 0
+stdout:
+Moodle: OK, courses 2
+  - MY-LMS
+  - Программирование — COURSE1
+Open edX: FAILED, HTTP 403
+RESULT: PASS
+
+=== trailing slashes and URL-encoded token ===
+command: java Main http://127.0.0.1:60025/ good token+ http://127.0.0.1:60025///
+exit: 0
+stdout:
+Moodle: OK, courses 2
+  - MY-LMS
+  - Программирование — COURSE1
+Open edX: OK, courses 2
+  - Основы программирования
+  - Учебная платформа
+RESULT: PASS
+
+=== bad URL ===
+command: java Main not a url goodtoken not a url
+exit: 0
+stdout:
+Moodle: FAILED, bad URL
+Open edX: FAILED, bad URL
+RESULT: PASS
+
+SUMMARY: 10 passed, 0 failed

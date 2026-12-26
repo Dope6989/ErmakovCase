@@ -1,0 +1,52 @@
+# Учебное окружение: Moodle, база данных и почтовик. Доступно только с вашего компьютера.
+# Запуск: docker compose --env-file settings.env up -d
+name: p5-as-is-lms
+services:
+  postgres:                                   # база данных: курсы, пользователи, оценки
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: local-only
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      retries: 20
+  mailpit:                                    # учебный почтовик: ловит письма, наружу не отправляет
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-8025}:8025"
+  moodle:                                     # сама платформа
+    image: erseco/alpine-moodle:v5.3.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"        # порт компьютера : порт внутри контейнера
+    environment:
+      SITE_URL: http://localhost:${PORT:-8080}
+      REVERSEPROXY: "true"                    # внешний порт пробрасывается на внутренний 8080
+      DB_TYPE: pgsql
+      DB_HOST: postgres
+      DB_NAME: moodle
+      DB_USER: moodle
+      DB_PASS: local-only
+      MOODLE_SITENAME: MY-LMS                 # без пробелов
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: Student-2027!          # учебный пароль, только для этого компьютера
+      MOODLE_EMAIL: admin@example.com
+      MOODLE_MAIL_NOREPLY_ADDRESS: noreply@example.com
+      SMTP_HOST: ""                           # почту вы подключите сами в настройках Moodle
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_PROTOCOL: ""
+      AUTO_UPDATE_MOODLE: "false"
+    volumes:
+      - data:/var/www/moodledata
+      - html:/var/www/html
+volumes:
+  db:
+  data:
+  html:

@@ -1,0 +1,406 @@
+[
+  {
+    "profile": "anna",
+    "role": "student",
+    "observedAt": "2026-12-26T19:37:07.521Z",
+    "afterLoginUrl": "http://localhost:18080/my/",
+    "courseUrl": "http://localhost:18080/my/",
+    "title": "Course: Учебный курс COURSE1 | moodle",
+    "videoElementsOnCoursePage": 0,
+    "progressElements": [
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: View",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Receive a grade",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Make a submission",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      }
+    ],
+    "relevantTextLines": [
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа"
+    ],
+    "screenshot": "evidence/baseline/anna-before.png",
+    "overviewUrl": "http://localhost:18080/my/",
+    "overviewRelevantTextLines": [
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Course progress:",
+      "0% complete",
+      "Actions for course Учебный курс COURSE1"
+    ],
+    "overviewProgressElements": [
+      {
+        "tag": "DIV",
+        "className": "progress-text",
+        "text": "Course progress: 0% complete",
+        "ariaValueNow": null,
+        "ariaValueText": null
+      }
+    ],
+    "overviewScreenshot": "evidence/baseline/anna-mycourses.png"
+  },
+  {
+    "profile": "boris",
+    "role": "student",
+    "observedAt": "2026-12-26T19:37:18.472Z",
+    "afterLoginUrl": "http://localhost:18080/my/",
+    "courseUrl": "http://localhost:18080/my/",
+    "title": "Course: Учебный курс COURSE1 | moodle",
+    "videoElementsOnCoursePage": 0,
+    "progressElements": [
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: View",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Receive a grade",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Make a submission",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      }
+    ],
+    "relevantTextLines": [
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа"
+    ],
+    "screenshot": "evidence/baseline/boris-before.png",
+    "overviewUrl": "http://localhost:18080/my/",
+    "overviewRelevantTextLines": [
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Course progress:",
+      "0% complete",
+      "Actions for course Учебный курс COURSE1"
+    ],
+    "overviewProgressElements": [
+      {
+        "tag": "DIV",
+        "className": "progress-text",
+        "text": "Course progress: 0% complete",
+        "ariaValueNow": null,
+        "ariaValueText": null
+      }
+    ],
+    "overviewScreenshot": "evidence/baseline/boris-mycourses.png"
+  },
+  {
+    "profile": "p5_student_03",
+    "role": "student",
+    "observedAt": "2026-12-26T19:37:29.503Z",
+    "afterLoginUrl": "http://localhost:18080/my/",
+    "courseUrl": "http://localhost:18080/my/",
+    "title": "Course: Учебный курс COURSE1 | moodle",
+    "videoElementsOnCoursePage": 0,
+    "progressElements": [
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: View",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Receive a grade",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "activity-completion align-self-start ms-sm-2",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "dropdown     completion-dropdown   ",
+        "text": "To do",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      },
+      {
+        "tag": "DIV",
+        "className": "completion-dialog px-2",
+        "text": "You must To do: Make a submission",
+        "ariaValueNow": null,
+        "ariaValueText": null,
+        "ariaLabel": null
+      }
+    ],
+    "relevantTextLines": [
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа"
+    ],
+    "screenshot": "evidence/baseline/p5_student_03-before.png",
+    "overviewUrl": "http://localhost:18080/my/",
+    "overviewRelevantTextLines": [
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Учебный курс COURSE1",
+      "Course progress:",
+      "0% complete",
+      "Actions for course Учебный курс COURSE1"
+    ],
+    "overviewProgressElements": [
+      {
+        "tag": "DIV",
+        "className": "progress-text",
+        "text": "Course progress: 0% complete",
+        "ariaValueNow": null,
+        "ariaValueText": null
+      }
+    ],
+    "overviewScreenshot": "evidence/baseline/p5_student_03-mycourses.png"
+  },
+  {
+    "profile": "teacher",
+    "role": "editingteacher",
+    "observedAt": "2026-12-26T19:37:38.941Z",
+    "courseUrl": "http://localhost:18080/course/view.php?id=3",
+    "teacherCourseRelevantText": [
+      "Skip to main content",
+      "moodle",
+      "Dashboard",
+      "Edit mode",
+      "1",
+      "ПК",
+      "Преподаватель",
+      "Учебный курс COURSE1",
+      "Collapse all",
+      "Collapse",
+      "General",
+      "Announcements",
+      "Collapse",
+      "New section",
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Учебный курс COURSE1",
+      "Course",
+      "Settings",
+      "Participants",
+      "Grades",
+      "Activities",
+      "More",
+      "Section outline",
+      "Collapse all",
+      "Collapse",
+      "General",
+      "Announcements",
+      "Forum",
+      "Collapse",
+      "New section",
+      "Лекция (видео)",
+      "Page",
+      "Completion",
+      "Тест по лекции",
+      "Quiz",
+      "Completion",
+      "Домашняя работа",
+      "Assignment",
+      "Completion",
+      "Activate edit mode",
+      "Add new content or edit existing content.",
+      "Next (1/3)",
+      "Skip tour"
+    ],
+    "reportUrl": "http://localhost:18080/report/progress/index.php?course=3",
+    "reportTitle": "Completion conditions | moodle",
+    "reportRelevantText": [
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Activity completion",
+      "First name / Last name\tEmail address\tЛекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Анна Внимательная\tanna@example.com",
+      "Участник Пятый\tp5_student_03@example.com",
+      "Борис Торопливый\tboris@example.com"
+    ],
+    "screenshots": [
+      "evidence/baseline/teacher-course.png",
+      "evidence/baseline/teacher-completion-report.png"
+    ]
+  }
+]

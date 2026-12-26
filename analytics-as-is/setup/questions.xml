@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="multichoice">
+    <name><text>Вопрос 1. Устройства ввода</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Что из перечисленного является устройством ввода информации?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Клавиатура вводит информацию в компьютер.</p>]]></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber>p5-q1</idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Верно.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Частично верно.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Неверно.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Клавиатура</p>]]></text><feedback format="html"><text><![CDATA[<p>Верный ответ.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Монитор</p>]]></text><feedback format="html"><text><![CDATA[<p>Монитор выводит изображение.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Принтер</p>]]></text><feedback format="html"><text><![CDATA[<p>Принтер выводит документ на бумагу.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Акустическая система</p>]]></text><feedback format="html"><text><![CDATA[<p>Акустическая система выводит звук.</p>]]></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Вопрос 2. Килобайт</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Сколько байт в одном килобайте при классическом двоичном подсчёте?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Один килобайт равен 1024 байтам.</p>]]></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber>p5-q2</idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Верно.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Частично верно.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Неверно.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html"><text><![CDATA[<p>1024</p>]]></text><feedback format="html"><text><![CDATA[<p>Верный ответ.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>1000</p>]]></text><feedback format="html"><text><![CDATA[<p>Это десятичный подсчёт.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>512</p>]]></text><feedback format="html"><text><![CDATA[<p>Это половина килобайта.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>2048</p>]]></text><feedback format="html"><text><![CDATA[<p>Это два килобайта.</p>]]></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Вопрос 3. Разметка веб-страниц</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Какая технология используется для разметки структуры веб-страниц?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>HTML задаёт структуру веб-страницы.</p>]]></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber>p5-q3</idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Верно.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Частично верно.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Неверно.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html"><text><![CDATA[<p>HTML</p>]]></text><feedback format="html"><text><![CDATA[<p>Верный ответ.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>SQL</p>]]></text><feedback format="html"><text><![CDATA[<p>SQL нужен для работы с базами данных.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>JPEG</p>]]></text><feedback format="html"><text><![CDATA[<p>JPEG — формат изображения.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>MP4</p>]]></text><feedback format="html"><text><![CDATA[<p>MP4 — формат видео.</p>]]></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Вопрос 4. Операционная система</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Что означает аббревиатура ОС в информатике?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>ОС — операционная система.</p>]]></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber>p5-q4</idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Верно.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Частично верно.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Неверно.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html"><text><![CDATA[<p>Операционная система</p>]]></text><feedback format="html"><text><![CDATA[<p>Верный ответ.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Оптическая сеть</p>]]></text><feedback format="html"><text><![CDATA[<p>Это не операционная система.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Облачная служба</p>]]></text><feedback format="html"><text><![CDATA[<p>Это не операционная система.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>Открытый стандарт</p>]]></text><feedback format="html"><text><![CDATA[<p>Это не операционная система.</p>]]></text></feedback></answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Вопрос 5. Двоичная запись</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Какое двоичное число соответствует десятичному числу 5?</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>5 = 4 + 1 = 101 в двоичной системе.</p>]]></text></generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber>p5-q5</idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Верно.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Частично верно.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Неверно.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html"><text><![CDATA[<p>101</p>]]></text><feedback format="html"><text><![CDATA[<p>Верный ответ.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>110</p>]]></text><feedback format="html"><text><![CDATA[<p>Это десятичное число 6.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>111</p>]]></text><feedback format="html"><text><![CDATA[<p>Это десятичное число 7.</p>]]></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<p>100</p>]]></text><feedback format="html"><text><![CDATA[<p>Это десятичное число 4.</p>]]></text></feedback></answer>
+  </question>
+</quiz>
