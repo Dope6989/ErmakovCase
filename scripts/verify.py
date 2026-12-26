@@ -1,4 +1,5 @@
 """Проверка предварительных снимков Moodle и текущих настроек. Вызываются через lab.py."""
+import csv
 import json
 from math import isclose
 from pathlib import Path
@@ -84,7 +85,64 @@ def validate(data):
         raise SystemExit('\n'.join(errors))
     print('COURSE1: язык, роли, выполнение, видео, 5 вопросов и задание проверены.')
 
+def verify_day_one():
+    day = ROOT / 'evidence' / 'day1'
+    course = json.loads((day / 'course.json').read_text(encoding='utf-8'))
+    validate(course)
+    roster = ROOT / 'areas' / 'devops-course' / 'enrolments.csv'
+    with roster.open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.reader(stream, strict=True))[1:]
+    require(len(rows) == 3 and all(len(row) == 6 for row in rows)
+            and {row[0] for row in rows} == {'teacher', 'anna', 'boris'},
+            'Нужны три разных участника из CSV.')
+    for login, source, shortname, expected, actual, active in rows:
+        require(source == shortname == course['course'] and active == 'Да'
+                and [actual] == [expected] == course['users'][login]['roles'],
+                'Расхождение в зачислении ' + login)
+
+    zero = day / 'zero-progress'
+    report = json.loads((zero / 'moodle-baseline.json').read_text(encoding='utf-8-sig'))
+    browser = json.loads((zero / 'browser-observations.json').read_text(encoding='utf-8'))
+    students = {p['profile']: p for p in browser if p['role'] == 'student'}
+    profiles = report['profiles']
+    require(report['course']['shortname'] == 'COURSE1' and len(profiles) == 3
+            and {u['username'] for u in profiles} == set(students) == {'anna', 'boris', 'p5_student_03'}
+            and len({u['userid'] for u in profiles}) == 3, 'Проверьте три независимых профиля.')
+    log = ROOT / 'areas' / 'analytics-as-is' / 'observations.csv'
+    with log.open(encoding='utf-8-sig', newline='') as stream:
+        entries = [r for r in csv.reader(stream, strict=True) if r and r[0] in ('Z1', 'Z2', 'Z3')]
+    require(len(entries) == 3 and all(len(r) == 9 for r in entries)
+            and {r[0] for r in entries} == {'Z1', 'Z2', 'Z3'}
+            and {r[2] for r in entries} == set(students), 'Проверьте строки Z1–Z3.')
+    for entry in entries:
+        require(entry[3:8] == ['0', '', '', '0', '0']
+                and entry[8] == students[entry[2]]['overviewScreenshot'],
+                'Расхождение в журнале ' + entry[0])
+    for user in profiles:
+        name = user['username']
+        page = students[name]
+        states = user['activity_states']
+        require(user['tracked_items_total'] == len(states) == 3
+                and {item['modname'] for item in states} == {'page', 'quiz', 'assign'}
+                and all(item['completion_state'] == 0 for item in states)
+                and user['course_progress_pct'] == user['tracked_items_completed'] == 0
+                and user['quiz_attempts'] == 0 and user['quiz_grade'] is None
+                and user['assignment_file_submitted'] is False,
+                'Есть начальная активность у ' + name)
+        require(any(item['text'] == 'Course progress: 0% complete'
+                    for item in page['overviewProgressElements'])
+                and (ROOT / page['overviewScreenshot']).is_file()
+                and (ROOT / page['screenshot']).is_file(),
+                'Нет подтверждения из кабинета ' + name)
+    print('День 1. Зачисления совпадают с таблицей. Три независимых профиля начинают с 0%.')
+
+
 def verify():
-    print('Предварительные данные из evidence/baseline/. Текущий стенд не проверяется.')
+    print('Сверка сохранённых данных без подключения к стенду.')
+    try:
+        verify_day_one()
+    except ValueError as error:
+        raise SystemExit('День 1. ' + str(error)) from error
+    print('Предварительные данные из evidence/baseline/.')
     validate(load('baseline'))
     experiments()

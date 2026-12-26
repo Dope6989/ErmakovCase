@@ -89,7 +89,7 @@
       "Тест по лекции",
       "Домашняя работа"
     ],
-    "screenshot": "evidence/baseline/anna-before.png",
+    "screenshot": "evidence/day1/zero-progress/anna-before.png",
     "overviewUrl": "http://localhost:18080/my/",
     "overviewRelevantTextLines": [
       "Учебный курс COURSE1",
@@ -108,7 +108,7 @@
         "ariaValueText": null
       }
     ],
-    "overviewScreenshot": "evidence/baseline/anna-mycourses.png"
+    "overviewScreenshot": "evidence/day1/zero-progress/anna-mycourses.png"
   },
   {
     "profile": "boris",
@@ -200,7 +200,7 @@
       "Тест по лекции",
       "Домашняя работа"
     ],
-    "screenshot": "evidence/baseline/boris-before.png",
+    "screenshot": "evidence/day1/zero-progress/boris-before.png",
     "overviewUrl": "http://localhost:18080/my/",
     "overviewRelevantTextLines": [
       "Учебный курс COURSE1",
@@ -219,7 +219,7 @@
         "ariaValueText": null
       }
     ],
-    "overviewScreenshot": "evidence/baseline/boris-mycourses.png"
+    "overviewScreenshot": "evidence/day1/zero-progress/boris-mycourses.png"
   },
   {
     "profile": "p5_student_03",
@@ -311,7 +311,7 @@
       "Тест по лекции",
       "Домашняя работа"
     ],
-    "screenshot": "evidence/baseline/p5_student_03-before.png",
+    "screenshot": "evidence/day1/zero-progress/p5_student_03-before.png",
     "overviewUrl": "http://localhost:18080/my/",
     "overviewRelevantTextLines": [
       "Учебный курс COURSE1",
@@ -330,7 +330,7 @@
         "ariaValueText": null
       }
     ],
-    "overviewScreenshot": "evidence/baseline/p5_student_03-mycourses.png"
+    "overviewScreenshot": "evidence/day1/zero-progress/p5_student_03-mycourses.png"
   },
   {
     "profile": "teacher",
@@ -399,8 +399,8 @@
       "Борис Торопливый\tboris@example.com"
     ],
     "screenshots": [
-      "evidence/baseline/teacher-course.png",
-      "evidence/baseline/teacher-completion-report.png"
+      "evidence/day1/zero-progress/teacher-course.png",
+      "evidence/day1/zero-progress/teacher-completion-report.png"
     ]
   }
 ]

@@ -141,6 +141,7 @@ def main():
         'up': 'Запустить контейнеры с существующими настройками',
         'ps': 'Показать службы', 'stop': 'Остановить без удаления томов',
         'language': 'Установить русский язык', 'mail': 'Настроить Mailpit',
+        'settings': 'Проверить язык, отслеживание выполнения и SMTP',
         'course': 'Создать COURSE1 и зачислить участников',
         'content': 'Добавить лекцию, тест и задание',
         'letter': 'Отправить контрольное письмо в Mailpit',
@@ -166,7 +167,7 @@ def main():
         cmd = commands.add_parser('compare', help='Сравнить снимки до и после смены порта')
         cmd.add_argument('snapshots', nargs=2, type=Path)
     if (tools / 'verify.py').is_file():
-        commands.add_parser('verify', help='Сверить предварительные примеры без Docker')
+        commands.add_parser('verify', help='Сверить сохранённые результаты без Docker')
         commands.add_parser('validate', help='Проверить работающий COURSE1')
     args = parser.parse_args()
     action = args.action
