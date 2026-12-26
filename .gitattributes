@@ -6,5 +6,6 @@
 *.yml text eol=lf
 *.mp4 binary
 *.png binary
+*.jpg binary
 *.xlsx binary
 *.docx binary

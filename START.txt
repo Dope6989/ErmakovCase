@@ -46,7 +46,7 @@ MP4. Подключение к внешнему видеопорталу на э
 Результаты первого дня
   1. Запуск сервисов        areas/devops-docker/Day1.md
   2. Настройки Moodle       areas/devops-settings/Day1.md
-  3. Курс и роли            areas/devops-course/enrolments.csv
+  3. Курс и роли            areas/devops-course/Day1.md
   4. Условие готовности     areas/devops-testing/Day1.md
   5. Нулевой прогресс       areas/analytics-as-is/Day1.md
   6. Требования             areas/analytics-to-be/requirements.csv
