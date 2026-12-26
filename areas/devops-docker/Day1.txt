@@ -1,0 +1,30 @@
+День 1. Запуск Moodle, PostgreSQL и Mailpit
+
+Учебный комплект moodle_local, проект my-lms (Windows PowerShell)
+
+Команды запускались в папке с готовым settings.env.
+docker compose --env-file settings.env up -d
+docker compose --env-file settings.env ps
+
+compose-ps.png — у всех трёх контейнеров статус healthy.
+PostgreSQL доступен внутри сети Docker. Порт 5432 на компьютер не проброшен.
+moodle-login.png — на http://localhost:8080/login/index.php?lang=en открыта форма входа Moodle.
+moodle-dashboard.png — на http://localhost:8080/my/ открыт кабинет администратора.
+mailpit.png — на http://localhost:8025/ открылся пустой почтовый ящик.
+Это подтверждает доступ к интерфейсу. Доставку письма здесь не проверяли.
+
+После проверки контейнеры остановлены (compose-stop.png).
+docker compose --env-file settings.env stop
+
+Отдельная проверка конфигурации команды
+
+На работающем стенде moodle-case-verify26 параметры сервисов совпадают
+с docker-compose.yml проекта. Адреса ниже относятся к этой копии.
+Команда python3 lab.py status проверяет контейнеры, форму входа и Mailpit.
+
+moodle-case-verify26 26.12.2026 19:19:38 UTC
+moodle-case-verify26-mailpit-1  axllent/mailpit:v1.35.1  running  healthy  127.0.0.1:18025 → 8025
+moodle-case-verify26-moodle-1  erseco/alpine-moodle:v5.3.2  running  healthy  127.0.0.1:18090 → 8080
+moodle-case-verify26-postgres-1  postgres:17-alpine  running  healthy  Внутри сети
+Moodle  http://localhost:18090/login/index.php  HTTP 200
+Mailpit  http://localhost:18025/  HTTP 200
