@@ -8,6 +8,7 @@ docker compose --env-file settings.env ps
 
 compose-ps.png — у всех трёх контейнеров статус healthy.
 PostgreSQL доступен внутри сети Docker. Порт 5432 на компьютер не проброшен.
+moodle-login.png — на http://localhost:8080/login/index.php?lang=en открыта форма входа Moodle.
 moodle-dashboard.png — на http://localhost:8080/my/ открыт кабинет администратора.
 mailpit.png — на http://localhost:8025/ открылся пустой почтовый ящик.
 Это подтверждает доступ к интерфейсу. Доставку письма здесь не проверяли.
