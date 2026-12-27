@@ -25,6 +25,8 @@ Moodle           http://localhost:8080
 
 Состояние сервисов                python3 lab.py status
 Язык, выполнение и SMTP           python3 lab.py settings
+Отправка тестового письма         python3 lab.py letter
+Проверка письма в Mailpit         python3 lab.py inbox
 Проверка курса и ролей            python3 lab.py validate
 Дополнительные профили            python3 lab.py probes
 Снимок состояния курса            python3 lab.py audit
@@ -37,11 +39,12 @@ Moodle           http://localhost:8080
 Без запуска Docker
   python3 lab.py verify
 
-Команда сверяет сохранённые результаты двух дней и исходные замеры.
+Команда сверяет результаты двух дней, исходные замеры и оценки трудозатрат.
+При этой проверке новые письма не отправляются.
 В evidence/day1/ лежат проверки отдельных копий стенда. У них разные порты
 и внутренние номера курсов. Сопоставляйте данные по имени COURSE1 и профилю
 в пределах одной копии. В evidence/day2/ лежат показания плеера, отметки
-Moodle и скриншоты после открытия лекции и полного просмотра.
+Moodle, скриншоты и подтверждение доставки письма в Mailpit.
 В evidence/baseline/ лежат прежние опыты с локальным MP4. Подключение
 к внешнему видеопорталу на этих стендах не проверялось.
 
@@ -57,6 +60,8 @@ Moodle и скриншоты после открытия лекции и пол�
   9. Состав работ           areas/analytics-estimation/Day1.md
 
 Результаты второго дня
+  2. Письмо в Mailpit       areas/devops-settings/Day2.md
   5. Опыты E1 и E2          areas/analytics-as-is/Day2.md
   7. Условия зачёта         areas/analytics-gap/day-02-gap-analysis.md
   8. Схемы интеграции       areas/analytics-architecture/Day2.md
+  9. Оценка трудозатрат     areas/analytics-estimation/Day2.md

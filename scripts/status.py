@@ -77,24 +77,36 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+LETTER_SUBJECT = 'COURSE1 — проверка почты Moodle'
+LETTER_TEXT = ('Анна, это тестовое письмо из учебного курса. '
+               'Получение письма в Mailpit подтверждает работу локальной почты.')
+
+
+def control_letter(subject, recipients, text):
+    # Moodle может добавить к теме название сайта в квадратных скобках.
+    subject = re.sub(r'^\[[^\]\r\n]+\]\s+', '', subject, count=1)
+    return (recipients == ['anna@example.com'] and subject == LETTER_SUBJECT
+            and ' '.join(text.split()) == LETTER_TEXT)
+
+
 def check_mail(port):
     origin = 'http://127.0.0.1:' + port + '/api/v1/'
     http = build_opener(ProxyHandler({}), NoRedirect())
-    def get(path):
-        with http.open(origin+path,timeout=5) as reply:
-            return json.load(reply)
 
+    def get(path):
+        with http.open(origin + path, timeout=5) as reply:
+            return json.load(reply)
 
     page = get('messages?limit=100')
     for m in page['messages']:
-        if 'COURSE1 — проверка почты Moodle' not in m['Subject']:
+        if not m['Subject'].endswith(LETTER_SUBJECT) or m.get('Cc') or m.get('Bcc'):
             continue
-        if not any(t['Address']=='anna@example.com' for t in m['To']):
+        recipients = [t['Address'] for t in (m.get('To') or [])]
+        if recipients != ['anna@example.com'] or not re.fullmatch('[a-zA-Z0-9_-]+', m['ID']):
             continue
-        if not re.fullmatch('[a-zA-Z0-9_-]+',m['ID']):
-            continue
-        body = get('message/'+m['ID'])
-        if 'тестовое письмо из учебного курса' in ' '.join(body.get('Text','').split()):
-            print('Mailpit подтвердил тему, текст и получателя anna@example.com. Время:',m['Created'])
+        body = get('message/' + m['ID'])
+        if control_letter(m['Subject'], recipients, body.get('Text', '')):
+            print('Mailpit подтвердил тему, текст и получателя anna@example.com. Время:', m['Created'])
+            print('ID письма в Mailpit:', m['ID'])
             return
     raise SystemExit('В последних 100 письмах контрольное сообщение не найдено. Проверьте ящик и время отправки.')

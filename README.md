@@ -25,9 +25,11 @@
 
 | № | Направление | Где посмотреть результат |
 |---|---|---|
+| 2 | [Почта Moodle](areas/devops-settings/Day2.md) | [Контрольное письмо в Mailpit](evidence/day2/settings-mailpit.png) · [Протокол приёма](evidence/day2/settings-mailpit.json) |
 | 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Замеры и скриншоты](evidence/day2/) |
 | 7 | [Анализ расхождений](areas/analytics-gap/day-02-gap-analysis.md) | Как Moodle засчитывает страницу и домашнюю работу, что показывает шкала курса |
 | 8 | [Схемы интеграции](areas/analytics-architecture/Day2.md) | Как назначить видео, проверить права через Moodle и вернуть процент просмотра после единого входа |
+| 9 | [Оценка трудозатрат](areas/analytics-estimation/Day2.md) | Базовая оценка основных работ — 160 человеко-часов. [Диапазоны по каждой работе](areas/analytics-estimation/estimate.csv) |
 
 ## Материалы первого дня
 
@@ -41,7 +43,7 @@
 | 6 | [Требования R1–R7](areas/analytics-to-be/requirements.csv) | Задачи заказчика, пояснения преподавателя и гипотезы команды |
 | 7 | [Анализ расхождений](areas/analytics-gap/day-01-gap-analysis.md) | Что умеет Moodle и [какие доработки нужны](areas/analytics-gap/gap.csv) |
 | 8 | [Архитектура](areas/analytics-architecture/data-ownership.md) | Где хранятся данные и [как связать две системы](areas/analytics-architecture/draft.mmd) |
-| 9 | [Состав работ](areas/analytics-estimation/Day1.md) | [Операции W1–W9](areas/analytics-estimation/estimate.csv) и допущения для последующей оценки в часах |
+| 9 | [Состав работ](areas/analytics-estimation/Day1.md) | [Операции W1–W9](areas/analytics-estimation/estimate.csv), связанные требования и допущения об API |
 
 ## Как запустить
 
@@ -53,4 +55,4 @@ python3 lab.py start --demo
 
 После сообщения «COURSE1 готов» откройте [Moodle](http://localhost:8080) или [Mailpit](http://localhost:8025). В [инструкции](START.txt) указано, где взять учебные пароли и как запустить стенд с выданным видео. [Конфигурация Docker](docker-compose.yml) и [скрипты настройки Moodle](setup/) лежат в репозитории.
 
-Команда `python3 lab.py verify` без запуска Docker сверяет [первый день](evidence/day1/), [опыты E1 и E2](evidence/day2/) и [исходные замеры](evidence/baseline/).
+Команда `python3 lab.py verify` без запуска Docker сверяет [данные первого дня](evidence/day1/), [замеры просмотра и протокол Mailpit](evidence/day2/), [оценки трудозатрат](areas/analytics-estimation/estimate.csv) и [исходные замеры](evidence/baseline/).

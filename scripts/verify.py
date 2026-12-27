@@ -210,6 +210,65 @@ def verify_day_two():
     print('Контрольный прогон с нуля. У обоих студентов зачтена только страница, в отчёте 33,33%.')
 
 
+def verify_mail():
+    from scripts.status import LETTER_SUBJECT, LETTER_TEXT, control_letter
+
+    day = ROOT / 'evidence' / 'day2'
+    report = json.loads((day / 'settings-mailpit.json').read_text(encoding='utf-8-sig'))
+    mail = report['mailpit']
+    letter = (ROOT / 'setup' / 'letter.php').read_text(encoding='utf-8')
+    require(report['course'] == 'COURSE1' and report['smtp'] == 'mailpit:1025'
+            and report['messages_before'] == 0 and report['messages_after'] == 1
+            and mail['id'] and (day / 'settings-mailpit.png').stat().st_size > 0,
+            'Проверьте стенд, количество писем и снимок Mailpit.')
+    require(report['subject_in_letter_php'] == LETTER_SUBJECT and LETTER_SUBJECT in letter
+            and LETTER_TEXT in letter and mail['subject'] == report['subject_prefix'] + LETTER_SUBJECT
+            and control_letter(mail['subject'], mail['to'], mail['text']),
+            'Получатель, тема или текст расходятся с контрольным письмом.')
+
+    def timestamp(value):
+        return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+    received = timestamp(mail['created'])
+    require(timestamp(report['started_utc']) <= received <= timestamp(report['finished_utc'])
+            and received == timestamp(mail['created_local'])
+            and received.replace(microsecond=0) == timestamp(mail['date_header_utc'])
+            and report['checks']['received_in_command_interval'] is True
+            and report['checks']['body_matches_after_whitespace_normalization'] is True,
+            'Время или результат проверки Mailpit расходятся с протоколом.')
+    print('Mailpit. В протоколе одно письмо для anna@example.com. Тема, текст и время приёма совпадают.')
+
+
+def verify_estimates():
+    area = ROOT / 'areas' / 'analytics-estimation'
+    with (area / 'estimate.csv').open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream, strict=True))
+    codes = {f'W{i}' for i in range(1, 10)}
+    require(len(rows) == 9 and {r['ID'] for r in rows} == codes, 'Нужны девять работ W1–W9 без повторов.')
+    hours = {}
+    for row in rows:
+        code = row['ID']
+        low, base, high = (int(row[key]) for key in ('Мин. ч', 'База ч', 'Макс. ч'))
+        require(0 < low <= base <= high and (row['Допущения'] or '').strip()
+                and row['Вариант'] == ('optional' if code == 'W9' else 'base'),
+                'Проверьте диапазон, вариант и допущения для ' + code)
+        hours[code] = (low, base, high)
+    for label, group in [('W1–W8', codes - {'W9'}), ('W1–W9', codes)]:
+        hours[label] = tuple(sum(hours[key][i] for key in group) for i in range(3))
+
+    # Сверяем строки и суммы отчёта с CSV, чтобы правка одной оценки не осталась незамеченной.
+    seen = set()
+    for line in (area / 'Day2.md').read_text(encoding='utf-8').splitlines():
+        cells = [part.strip().strip('*') for part in line.strip('|').split('|')]
+        if cells[0] in hours:
+            require(cells[0] not in seen and tuple(map(int, cells[2:5])) == hours[cells[0]],
+                    'Оценка в отчёте расходится с таблицей для ' + cells[0])
+            seen.add(cells[0])
+    require(seen == set(hours), 'В отчёте не хватает строк с оценками.')
+    print('Трудозатраты. Сверены девять работ и оба итога. Базовая оценка W1–W8 —',
+          hours['W1–W8'][1], 'чел.-ч, дополнительно W9 —', hours['W9'][1], 'чел.-ч.')
+
+
 def verify():
     print('Сверка сохранённых данных без подключения к стенду.')
     try:
@@ -219,6 +278,8 @@ def verify():
     print('День 2. Сравнение открытия страницы и полного просмотра.')
     try:
         verify_day_two()
+        verify_mail()
+        verify_estimates()
     except (ValueError, KeyError, TypeError, OSError, StopIteration, csv.Error) as error:
         raise SystemExit('День 2. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
     print('Предварительные данные из evidence/baseline/.')
