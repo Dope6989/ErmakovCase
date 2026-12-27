@@ -1,0 +1,29 @@
+{
+  "project": "moodle-case-settings",
+  "moodle": "5.3.2 (Build: 20261207)",
+  "course": "COURSE1",
+  "smtp": "mailpit:1025",
+  "command": "python lab.py letter",
+  "started_utc": "2026-12-27T11:23:47.406341+00:00",
+  "finished_utc": "2026-12-27T11:23:48.165000+00:00",
+  "messages_before": 0,
+  "messages_after": 1,
+  "mailpit": {
+    "id": "2jRnBConosmsJzTIxraeGw",
+    "created": "2026-12-27T11:23:48.136Z",
+    "created_local": "2026-12-27T15:23:48.136+04:00",
+    "date_header_utc": "2026-12-27T11:23:48Z",
+    "to": [
+      "anna@example.com"
+    ],
+    "subject": "[moodle] COURSE1 — проверка почты Moodle",
+    "text": "Анна, это тестовое письмо из учебного курса. Получение письма в Mailpit подтверждает работу локальной почты."
+  },
+  "subject_in_letter_php": "COURSE1 — проверка почты Moodle",
+  "subject_prefix": "[moodle] ",
+  "checks": {
+    "received_in_command_interval": true,
+    "body_matches_after_whitespace_normalization": true,
+    "inbox": "Mailpit подтвердил тему, текст и получателя anna@example.com. Время: 2026-12-27T11:23:48.136Z"
+  }
+}
