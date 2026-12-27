@@ -210,6 +210,74 @@ def verify_day_two():
     print('Контрольный прогон с нуля. У обоих студентов зачтена только страница, в отчёте 33,33%.')
 
 
+def verify_course_restart():
+    day = ROOT / 'evidence' / 'day2'
+    initial = json.loads((day / 'docker/initial-check.json').read_text(encoding='utf-8'))
+    record = json.loads((day / 'docker/restart.json').read_text(encoding='utf-8'))
+    checks = json.loads((day / 'course/check.json').read_text(encoding='utf-8'))
+
+    # На первом стенде сравнивали курс до появления попыток и вложений.
+    first = initial['before']
+    db = first['postgres']
+    require(first == initial['after'] and db['quiz_attempts'] == db['assignment_rows'] == 0
+            and set(db['users']) == set(first['audit']['users']) | {'admin', 'guest'}
+            and any(c['shortname'] == first['audit']['course'] == 'COURSE1' for c in db['courses'])
+            and {m['name'] for m in db['modules']} == {'forum', 'page', 'quiz', 'assign'},
+            'Расхождение в выгрузках Moodle и PostgreSQL до начала обучения.')
+
+    before, down, after = record['before'], record['down'], record['after']
+    project = record['project']
+    times = [datetime.fromisoformat(value.replace('Z', '+00:00')) for value in (
+        checks['file_before']['capturedAt'], before['utc'], down['utc'], after['utc'], checks['file_after']['capturedAt']
+    )]
+    require(project == checks['project'] and project != initial['project']
+            and all(a < b for a, b in zip(times, times[1:]))
+            and down['services'] == {} and before['volumes'] == down['volumes'] == after['volumes']
+            and set(down['volumes']) == {project + '_' + key for key in ('data', 'db', 'html')},
+            'Проверьте последовательность остановки и сохранность томов.')
+    old, new = before['services'], after['services']
+    require(set(old) == set(new) == {'moodle', 'postgres', 'mailpit'}
+            and all(old[key]['id'] != new[key]['id'] for key in old)
+            and all(s['state'] == 'running' and s['health'] == 'healthy' for group in (old, new) for s in group.values())
+            and before['http'] == after['http'] == {'Moodle': 200, 'Mailpit': 200},
+            'Проверьте пересоздание контейнеров и доступность сервисов.')
+    for key in ('audit', 'quiz', 'assignment'):
+        require(before[key] == after[key], 'После перезапуска изменились данные ' + key)
+
+    def activities(audit):
+        # Номера элементов в двух установках Moodle могут отличаться.
+        return {item['type']: {k: v for k, v in item.items() if k != 'cm'} for item in audit['activities']}
+
+    users = after['audit']['users']
+    require(activities(after['audit']) == activities(first['audit'])
+            and all(users[name]['roles'] == profile['roles'] for name, profile in first['audit']['users'].items()),
+            'Проверьте состав курса и роли участников на двух стендах.')
+    lecture = checks['lecture']
+    player = lecture['end']
+    require(lecture['student'] == 'anna' and lecture['start']['time_s'] == 0
+            and player['ended'] and player['error'] is None and player['ranges_s'] == [[0, 120]]
+            and player['time_s'] == player['duration_s'] == 120 and users['anna']['page'] == 1,
+            'Проверьте воспроизведение лекции в демоверсии.')
+    quiz = after['quiz']
+    require(checks['quiz']['course'] == after['audit']['course'] == 'COURSE1'
+            and checks['quiz']['student'] == quiz['student'] == 'anna' and quiz['state'] == 'finished'
+            and quiz['points'] == [1] * 5 and checks['quiz']['checked_questions'] == 5
+            and quiz['raw_total'] == quiz['maximum'] == quiz['gradebook_max'] == 5
+            and quiz['score'] == quiz['gradebook_score'] == users['anna']['score'] == 4
+            and users['anna']['quiz'] == 1 and users['anna']['assign'] == 0 and users['anna']['percent'] == 66.67,
+            'Проверьте пять вопросов, шкалу теста и оценку Анны в журнале.')
+    task = after['assignment']
+    require(task['student'] == 'boris' and task['status'] == users['boris']['submission'] == 'submitted'
+            and users['boris']['page'] == users['boris']['quiz'] == 0 and users['boris']['assign'] == 1
+            and users['boris']['percent'] == 33.33 and task['bytes'] > 0,
+            'Проверьте отправку файла Бориса.')
+    for download in (checks['file_before'], checks['file_after']):
+        require(download['download_matches'] is True
+                and all(download[key] == task[key] for key in ('student', 'file', 'bytes')),
+                'Скачанное вложение расходится с отправленным файлом.')
+    print('Перезапуск Docker. Три контейнера пересозданы, оценка 4 из 5 и вложение сохранились.')
+
+
 def verify_mail():
     from scripts.status import LETTER_SUBJECT, LETTER_TEXT, control_letter
 
@@ -275,9 +343,10 @@ def verify():
         verify_day_one()
     except ValueError as error:
         raise SystemExit('День 1. ' + str(error)) from error
-    print('День 2. Сравнение открытия страницы и полного просмотра.')
+    print('День 2. Просмотр, курс, перезапуск, почта и оценка трудозатрат.')
     try:
         verify_day_two()
+        verify_course_restart()
         verify_mail()
         verify_estimates()
     except (ValueError, KeyError, TypeError, OSError, StopIteration, csv.Error) as error:

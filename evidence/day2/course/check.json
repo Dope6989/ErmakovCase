@@ -1,0 +1,52 @@
+{
+  "project": "moodle-case-close2d27",
+  "lecture": {
+    "student": "anna",
+    "start": {
+      "time_s": 0,
+      "duration_s": 120,
+      "paused": true,
+      "ended": false,
+      "rate": 1,
+      "error": null,
+      "ranges_s": []
+    },
+    "end": {
+      "time_s": 120,
+      "duration_s": 120,
+      "paused": true,
+      "ended": true,
+      "rate": 1,
+      "error": null,
+      "ranges_s": [
+        [
+          0,
+          120
+        ]
+      ]
+    },
+    "completedAt": "2026-12-27T17:13:49.761Z"
+  },
+  "quiz": {
+    "student": "anna",
+    "checked_questions": 5,
+    "course": "COURSE1",
+    "capturedAt": "2026-12-27T17:15:05.680Z"
+  },
+  "file_before": {
+    "student": "boris",
+    "file": "course1-check.txt",
+    "bytes": 126,
+    "download_matches": true,
+    "status": "Отправлено для оценивания",
+    "capturedAt": "2026-12-27T17:12:21.122Z"
+  },
+  "file_after": {
+    "student": "boris",
+    "file": "course1-check.txt",
+    "bytes": 126,
+    "download_matches": true,
+    "status": "Отправлено для оценивания",
+    "capturedAt": "2026-12-27T17:16:49.476Z"
+  }
+}

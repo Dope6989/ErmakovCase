@@ -24,6 +24,8 @@
 | [Сохранить черновик](../../evidence/baseline/draft.json) | `draft` | 0 | 0% |
 | [Отправить файл](../../evidence/baseline/submitted.json) | `submitted` | 1 | 33,33% |
 
+Во второй день этот результат подтвердили на [отдельной копии курса](../devops-course/Day2.md). Борис [отправил файл](../../evidence/day2/course/file-submitted.png) и получил отметку «Готово», хотя преподаватель ещё не выставил оценку. В [отчёте Moodle](../../evidence/day2/docker/restart.json) у Бориса выполнено только задание, прогресс курса — 33,33%.
+
 ## Вывод по требованиям
 
 | [Требование](../analytics-to-be/requirements.csv) | Что показала проверка |

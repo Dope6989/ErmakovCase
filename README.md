@@ -11,21 +11,24 @@
 | Работающий Docker | [Moodle, PostgreSQL и Mailpit в состоянии healthy](evidence/day1/docker/compose-ps.png) |
 | Интерфейс Moodle и почта | [Вход](evidence/day1/docker/moodle-login.png) · [Кабинет администратора](evidence/day1/docker/moodle-dashboard.png) · [Mailpit](evidence/day1/docker/mailpit.png) |
 | Подготовленный курс | [Лекция, тест и задание](evidence/day1/course/04-course-overview.jpg) · [Страница с видеоплеером](evidence/day1/course/05-video-player.jpg) |
+| Результаты студентов | [Лекция до конца](evidence/day2/course/lecture-end.png) · [Тест на 4 из 5](evidence/day2/course/quiz-result.png) · [Отправленная работа](evidence/day2/course/file-submitted.png) |
 | Доступ студентов | [Участники и роли](evidence/day1/course/01-participants-roles.png) · [Кабинет Анны](evidence/day1/course/02-anna-dashboard.png) · [Отчёт преподавателя](evidence/day1/zero-progress/teacher-completion-report.png) |
 
-Снимки сделаны на [отдельных копиях стенда](areas/devops-course/Day1.md), поэтому порты, язык и полные названия курса могут отличаться.
+Снимки сделаны на [отдельных копиях стенда](areas/devops-course/Day1.md), поэтому порты, язык и полные названия курса могут отличаться. В версии из репозитория [максимум за тест — 5 баллов](evidence/day2/course/quiz-scale.png). Для [второй копии курса](areas/devops-course/Day2.md) выбрана шкала до 10.
 
 ## Бэклог команды
 
 [Скачать бэклог в Excel](https://raw.githubusercontent.com/Dope6989/ErmakovCase/main/back-tracker.xlsx) · [Файл в репозитории](back-tracker.xlsx)
 
-На листе «Задачи» выберите день, ответственного или статус в фильтре. «Дашборд» показывает ход работы по всем девяти ролям. В «Журнале вклада» указано, кто что сделал и где лежит результат.
+**За первые два дня выполнены 18 из 18 задач** по девяти направлениям. На листе «Задачи» выберите день, ответственного или статус в фильтре. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
 
 ## Материалы второго дня
 
 | № | Направление | Где посмотреть результат |
 |---|---|---|
+| 1 | [Перезапуск Docker](areas/devops-docker/Day2.md) | [Первичная сверка](evidence/day2/docker/initial-check.json) · [Сохранность данных курса, оценки и вложения](evidence/day2/docker/restart.json) |
 | 2 | [Почта Moodle](areas/devops-settings/Day2.md) | [Контрольное письмо в Mailpit](evidence/day2/settings-mailpit.png) · [Протокол приёма](evidence/day2/settings-mailpit.json) |
+| 3 | [Видео, тест и домашняя работа](areas/devops-course/Day2.md) | Условия зачёта, [пять ответов](evidence/day2/course/quiz-summary.png) и [проверка скачанного файла](evidence/day2/course/check.json) |
 | 4 | [Проверка готовности компьютера](areas/devops-testing/Day2.md) | [Программа на C](semester-1/check_env.c) · [Блок-схема](evidence/day2/testing/01-flowchart.jpg) · [Контрольные запуски](evidence/day2/testing/02-check-env.jpg) |
 | 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Замеры и скриншоты](evidence/day2/) |
 | 6 | [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) | Как назначить видео, получить доступ, увидеть прогресс и сдать работу по [требованиям R1–R7](areas/analytics-to-be/requirements.csv) |
@@ -57,4 +60,4 @@ python3 lab.py start --demo
 
 После сообщения «COURSE1 готов» откройте [Moodle](http://localhost:8080) или [Mailpit](http://localhost:8025). В [инструкции](START.txt) указано, где взять учебные пароли и как запустить стенд с выданным видео. [Конфигурация Docker](docker-compose.yml) и [скрипты настройки Moodle](setup/) лежат в репозитории.
 
-Команда `python3 lab.py verify` без запуска Docker сверяет [данные первого дня](evidence/day1/), [замеры просмотра и протокол Mailpit](evidence/day2/), [оценки трудозатрат](areas/analytics-estimation/estimate.csv) и [исходные замеры](evidence/baseline/).
+Команда `python3 lab.py verify` без запуска Docker сверяет [данные первого дня](evidence/day1/), [просмотр, оценку, отправку файла, перезапуск и почту](evidence/day2/), [оценки трудозатрат](areas/analytics-estimation/estimate.csv) и [исходные замеры](evidence/baseline/).
