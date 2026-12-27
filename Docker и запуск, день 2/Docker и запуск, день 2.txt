@@ -1,0 +1,39 @@
+Docker и запуск		День 2
+
+Задача: проверить остановку и повторный запуск с сохранением данных.
+
+Команды:
+
+py -3 lab.py status
+docker compose --env-file settings.env ps
+py -3 lab.py audit > audit-before.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select username from mdl_user order by username;" > users_before.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select id, shortname, fullname from mdl_course;" > course_before.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select cm.id, m.name from mdl_course_modules cm join mdl_modules m on m.id=cm.module order by cm.id;" > modules_before.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select count(*) from mdl_quiz_attempts;" > quiz_before.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select count(*) from mdl_assign_submission;" > assign_before.txt 2>&1
+
+docker compose --env-file settings.env down
+docker compose --env-file settings.env ps
+docker volume ls | Select-String "my-lms"
+
+py -3 lab.py audit > audit-after.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select username from mdl_user order by username;" > users_after.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select id, shortname, fullname from mdl_course;" > course_after.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select cm.id, m.name from mdl_course_modules cm join mdl_modules m on m.id=cm.module order by cm.id;" > modules_after.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select count(*) from mdl_quiz_attempts;" > quiz_after.txt 2>&1
+docker compose --env-file settings.env exec -T postgres psql -U moodle -d moodle -c "select count(*) from mdl_assign_submission;" > assign_after.txt 2>&1
+
+Compare-Object (Get-Content users_before.txt) (Get-Content users_after.txt)
+Compare-Object (Get-Content course_before.txt) (Get-Content course_after.txt)
+Compare-Object (Get-Content modules_before.txt) (Get-Content modules_after.txt)
+Compare-Object (Get-Content quiz_before.txt) (Get-Content quiz_after.txt)
+Compare-Object (Get-Content assign_before.txt) (Get-Content assign_after.txt)
+Compare-Object (Get-Content audit-before.txt) (Get-Content audit-after.txt)
+
+Описание:
+
+Получил данные, сохранил в файлы
+Выполнил остановку и повторный запуск, без удаления томов
+Повторно получил данные, сохранил в файлы
+Сравнил первые и вторые файлы, различий нет
