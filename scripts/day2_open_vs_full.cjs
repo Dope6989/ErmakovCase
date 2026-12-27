@@ -1,51 +1,77 @@
-// Day 2, participant 5 (analytics-as-is).
-// anna: opens the Page resource without starting playback.
-// p5_student_03: opens the same Page resource and plays the whole local video.
-// boris is not used here: the interrupted first attempt is documented separately in Day2.md.
-// Requires playwright-core (PW_CORE) and installed Google Chrome.
-const fs = require('fs');
-const path = require('path');
+// Проверка E1 и E2 в отдельной копии COURSE1. Меняет прогресс двух учебных записей.
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const { chromium } = require(process.env.PW_CORE || 'playwright-core');
 
-const baseUrl = process.env.P5_BASE_URL || 'http://localhost:18080';
 const root = path.resolve(__dirname, '..');
-const evidenceDir = path.join(root, 'evidence', 'day2');
-fs.mkdirSync(evidenceDir, { recursive: true });
+const settings = fs.readFileSync(path.join(root, 'settings.env'), 'utf8');
+const project = settings.match(/^COMPOSE_PROJECT_NAME=(moodle-case(?:-[a-z0-9]+)*)\s*$/m)?.[1];
+const port = settings.match(/^PORT=(\d{4,5})\s*$/m)?.[1];
+assert(project && port, 'Проверьте settings.env командой python3 lab.py check');
+const baseUrl = 'http://localhost:' + port;
+const fullUser = process.env.P5_FULL_USER || 'boris';
+assert(['boris', 'p5_student_03'].includes(fullUser), 'Выберите boris или p5_student_03.');
+const csvPath = process.env.P5_USERS_CSV || path.join(root, '.local', project, 'moodle_local', 'users.csv');
 
-function readTrainingUsers() {
-  const csvPath = process.env.P5_USERS_CSV || path.join(root, '.runtime', 'stand', 'moodle_local', 'users.csv');
-  const csv = fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').trim();
-  const lines = csv.split(/\r?\n/);
-  const header = lines[0].split(',');
-  return lines.slice(1).map((line) => {
-    const values = line.split(',');
-    return Object.fromEntries(header.map((key, i) => [key, values[i]]));
-  });
+// В демофайле первые два столбца содержат логин и пароль без кавычек.
+const [header, ...lines] = fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+assert(header.startsWith('username,password,'), 'Нужен учебный CSV с колонками username,password.');
+const passwords = new Map();
+for (const name of ['anna', fullUser]) {
+  const rows = lines.filter(line => line.startsWith(name + ','));
+  assert(rows.length === 1, 'Нужна ровно одна строка в учебном CSV для ' + name);
+  const password = rows[0].split(',')[1];
+  assert(password && !password.includes('"'), 'Проверьте формат учебного пароля для ' + name);
+  passwords.set(name, password);
 }
 
-const csvUsers = readTrainingUsers();
-const passwordFor = (username) => (username === 'p5_student_03'
-  ? csvUsers[0].password
-  : csvUsers.find((u) => u.username === username).password);
-
-async function login(page, username) {
-  await page.goto(baseUrl + '/login/index.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForSelector('#username', { timeout: 30000 });
-  await page.fill('#username', username);
-  await page.fill('#password', passwordFor(username));
-  await Promise.all([page.waitForLoadState('domcontentloaded'), page.click('#loginbtn')]);
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  if (/\/login\/index\.php/.test(page.url()) && (await page.locator('#loginerrormessage').count())) {
-    throw new Error('Login failed for ' + username);
-  }
+function snapshot() {
+  const json = execFileSync('docker', [
+    'compose', '-f', 'docker-compose.yml', '-p', project, '--env-file', 'settings.env',
+    'exec', '-T', 'moodle', 'php', '-d', 'max_input_vars=10000',
+  ], { cwd: root, input: fs.readFileSync(path.join(__dirname, 'record_day2_state.php')), encoding: 'utf8' });
+  return JSON.parse(json);
 }
 
-async function dismissTour(page) {
-  const gotit = page.getByRole('button', { name: 'Got it', exact: true });
-  if (await gotit.count()) {
-    await gotit.click();
-    await page.waitForTimeout(500);
-  }
+const before = snapshot();
+for (const name of passwords.keys()) {
+  const user = before.profiles.find(p => p.username === name);
+  assert(user && user.tracked_items_completed === 0 && user.quiz_attempts === 0 &&
+    user.quiz_grade === null && user.assignment_submissions === 0,
+    'Для опыта нужен зачисленный студент без предыдущих результатов — ' + name);
+}
+const pageId = before.profiles.find(p => p.username === 'anna').activity_states.find(a => a.modname === 'page').cmid;
+const coursePath = '/course/view.php?id=' + before.course.id;
+const pagePath = '/mod/page/view.php?id=' + pageId;
+const local = path.join(root, '.local');
+fs.mkdirSync(local, { recursive: true, mode: 0o700 });
+const evidenceDir = fs.mkdtempSync(path.join(local, 'day2-'));
+const save = (name, data) => fs.writeFileSync(path.join(evidenceDir, name), JSON.stringify(data, null, 2) + '\n');
+save('moodle-before.json', before);
+console.log('Новые замеры в ' + path.relative(root, evidenceDir));
+
+async function navigate(page, url) {
+  const response = await page.goto(baseUrl + url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  assert(response?.ok() && new URL(page.url()).origin === baseUrl, 'Не удалось открыть ' + url);
+  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+  const tour = page.getByRole('button', { name: /^(Got it|Понятно)$/i });
+  if (await tour.first().isVisible()) await tour.first().click();
+}
+
+async function login(page, name) {
+  await navigate(page, '/login/index.php');
+  await page.fill('#username', name);
+  await page.fill('#password', passwords.get(name));
+  await page.click('#loginbtn');
+  await page.waitForURL(url => url.origin === baseUrl && !url.pathname.includes('/login/'), { timeout: 20000 });
+  await navigate(page, coursePath);
+  await navigate(page, pagePath);
+  await page.waitForFunction(() => {
+    const v = document.querySelector('video');
+    return v && (v.error || (Number.isFinite(v.duration) && v.duration > 0 && v.readyState >= 1));
+  }, undefined, { timeout: 30000 });
 }
 
 async function readVideoState(page) {
@@ -84,7 +110,7 @@ async function readPageState(page) {
   return {
     url: page.url(),
     title: await page.title(),
-    relevantText: lines.filter((s) => /Лекция|видео|Тест|Домашн|To do|Done|complete|progress|%/i.test(s)).slice(0, 60),
+    relevantText: lines.filter((s) => /Лекция|видео|Тест|Домашн|Выполн|Прогресс|To do|Done|complete|progress|%/i.test(s)).slice(0, 60),
     progressElements: await page.evaluate(() => Array.from(document.querySelectorAll('.activity-completion, .progress, [role="progressbar"], .course-progress, [data-region="completion"]'))
       .map((el) => ({
         className: el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className,
@@ -95,175 +121,82 @@ async function readPageState(page) {
   };
 }
 
-async function openLectureWithoutPlayback(browser, observations) {
-  const username = 'anna';
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-US', deviceScaleFactor: 1 });
+async function observe(browser, username, play) {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'ru-RU' });
   const page = await context.newPage();
-  await login(page, username);
-  await page.goto(baseUrl + '/course/view.php?id=3', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-
-  // Normal navigation to the Page resource. No play() or user click on the player.
-  await page.goto(baseUrl + '/mod/page/view.php?id=4', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForSelector('video', { timeout: 30000 });
-  await page.waitForTimeout(1500);
-  const playerAfterOpen = await readVideoState(page);
-  const pageAfterOpen = await readPageState(page);
-  const screenshotPlayer = path.join(evidenceDir, 'anna-open-without-play.png');
-  await page.screenshot({ path: screenshotPlayer, fullPage: true });
-
-  // Return to general pages and capture the completion result.
-  await page.goto(baseUrl + '/course/view.php?id=3', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-  const courseAfter = await readPageState(page);
-  const screenshotCourse = path.join(evidenceDir, 'anna-after-open-course.png');
-  await page.screenshot({ path: screenshotCourse, fullPage: true });
-
-  await page.goto(baseUrl + '/my/courses.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-  const overviewAfter = await readPageState(page);
-  const screenshotOverview = path.join(evidenceDir, 'anna-after-open-mycourses.png');
-  await page.screenshot({ path: screenshotOverview, fullPage: true });
-
-  observations.push({
+  const screenshots = [];
+  const capture = async suffix => {
+    const file = path.join(evidenceDir, username + '-' + suffix + '.png');
+    await page.screenshot({ path: file, fullPage: true });
+    screenshots.push(path.relative(root, file).split(path.sep).join('/'));
+  };
+  const result = {
     profile: username,
-    experiment: 'open_without_playback',
-    action: 'Opened /mod/page/view.php?id=4 and did not call play() or click the player.',
-    observedAt: new Date().toISOString(),
-    playerAfterOpen,
-    pageAfterOpen,
-    courseAfter,
-    overviewAfter,
-    screenshots: [screenshotPlayer, screenshotCourse, screenshotOverview].map((p) => path.relative(root, p).replace(/\\/g, '/')),
-  });
-  await context.close();
-}
-
-async function openLectureAndWatchFully(browser, observations) {
-  const username = 'p5_student_03';
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'en-US', deviceScaleFactor: 1 });
-  const page = await context.newPage();
-  await login(page, username);
-  await page.goto(baseUrl + '/course/view.php?id=3', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-
-  await page.goto(baseUrl + '/mod/page/view.php?id=4', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForSelector('video', { timeout: 30000 });
-  await page.waitForFunction(() => {
-    const v = document.querySelector('video');
-    return v && Number.isFinite(v.duration) && v.duration > 0 && v.readyState >= 2;
-  }, undefined, { timeout: 30000 });
-  const playerBeforePlay = await readVideoState(page);
-
-  // Start normal real-time playback from the beginning, rate 1, no seeking.
-  const playStartedAt = new Date().toISOString();
-  await page.evaluate(async () => {
-    const v = document.querySelector('video');
-    v.muted = false;
-    await v.play();
-  });
-  await page.waitForFunction(() => {
-    const v = document.querySelector('video');
-    return v && !v.paused && v.currentTime > 0.5;
-  }, undefined, { timeout: 15000 });
-  const playerWhilePlaying = await readVideoState(page);
-  const screenshotPlaying = path.join(evidenceDir, `${username}-full-playing.png`);
-  await page.screenshot({ path: screenshotPlaying, fullPage: true });
-  console.error(`[${username}] playback started: duration=${playerBeforePlay.duration_s}s current=${playerWhilePlaying.currentTime_s}s`);
-
-  // Real-time full playback; wait for the ended event. No seek operations are performed.
-  await page.waitForFunction(() => {
-    const v = document.querySelector('video');
-    return v && v.ended === true;
-  }, undefined, { timeout: 200000, polling: 500 });
-  const playEndedAt = new Date().toISOString();
-  await page.waitForTimeout(500);
-  const playerAfterEnd = await readVideoState(page);
-  const screenshotEnd = path.join(evidenceDir, `${username}-full-ended.png`);
-  await page.screenshot({ path: screenshotEnd, fullPage: true });
-  console.error(`[${username}] playback ended: playedSeconds=${playerAfterEnd.playedSeconds_s}s pct=${playerAfterEnd.playedPct}`);
-
-  // Capture the completion result on general pages.
-  await page.goto(baseUrl + '/course/view.php?id=3', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-  const courseAfter = await readPageState(page);
-  const screenshotCourse = path.join(evidenceDir, `${username}-after-full-course.png`);
-  await page.screenshot({ path: screenshotCourse, fullPage: true });
-
-  await page.goto(baseUrl + '/my/courses.php', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForLoadState('networkidle', { timeout: 60000 }).catch(() => {});
-  await page.waitForTimeout(1000);
-  await dismissTour(page);
-  const overviewAfter = await readPageState(page);
-  const screenshotOverview = path.join(evidenceDir, `${username}-after-full-mycourses.png`);
-  await page.screenshot({ path: screenshotOverview, fullPage: true });
-
-  observations.push({
-    profile: username,
-    experiment: 'full_playback_from_start_to_end',
-    action: 'Opened /mod/page/view.php?id=4, pressed play, waited for ended in real time. No seeking.',
-    observedAt: new Date().toISOString(),
-    playStartedAt,
-    playEndedAt,
-    playerBeforePlay,
-    playerWhilePlaying,
-    playerAfterEnd,
-    courseAfter,
-    overviewAfter,
-    screenshots: [screenshotPlaying, screenshotEnd, screenshotCourse, screenshotOverview].map((p) => path.relative(root, p).replace(/\\/g, '/')),
-  });
-  await context.close();
-}
-
-(async () => {
-  const observations = [];
-  const browser = await chromium.launch({
-    executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    headless: true,
-    args: [
-      '--no-sandbox', '--disable-gpu', '--lang=en-US', '--mute-audio',
-      '--autoplay-policy=no-user-gesture-required',
-      '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
-      '--disable-backgrounding-occluded-windows',
-    ],
-  });
+    experiment: play ? 'full_playback_from_start_to_end' : 'open_without_playback',
+    action: play ? 'Воспроизвести ролик от начала до конца' : 'Открыть страницу без запуска видео',
+    screenshots,
+  };
   try {
-    await openLectureWithoutPlayback(browser, observations);
-    console.error('[anna] open-only snapshot complete');
-    fs.writeFileSync(path.join(evidenceDir, 'browser-day2-observations.json'), JSON.stringify(observations, null, 2), 'utf8');
-    await openLectureAndWatchFully(browser, observations);
+    await login(page, username);
+    const start = await readVideoState(page);
+    assert(start.found && !start.errorCode && start.paused && start.currentTime_s === 0 &&
+      start.playedRanges_s.length === 0 && start.playbackRate === 1, 'Проверьте плеер до запуска.');
+    if (play) {
+      result.playerBeforePlay = start;
+      result.playStartedAt = new Date().toISOString();
+      await page.locator('video').first().evaluate(v => v.play());
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 0.5);
+      result.playerWhilePlaying = await readVideoState(page);
+      await capture('full-playing');
+      await page.waitForFunction(() => document.querySelector('video').ended, undefined,
+        { timeout: Math.ceil(start.duration_s * 1000) + 60000, polling: 500 });
+      result.playEndedAt = new Date().toISOString();
+      result.playerAfterEnd = await readVideoState(page);
+      const end = result.playerAfterEnd;
+      assert(end.ended && !end.errorCode && Math.abs(end.playedSeconds_s - start.duration_s) < 0.05,
+        'Плеер не подтвердил полный просмотр.');
+      await capture('full-ended');
+    } else {
+      result.playerAfterOpen = start;
+      result.pageAfterOpen = await readPageState(page);
+      await capture('open-without-play');
+    }
+    const label = play ? 'after-full' : 'after-open';
+    await navigate(page, coursePath);
+    result.courseAfter = await readPageState(page);
+    await capture(label + '-course');
+    await navigate(page, '/my/courses.php');
+    await page.locator('a[href*="' + coursePath + '"]:visible').first().waitFor({ timeout: 20000 });
+    result.overviewAfter = await readPageState(page);
+    await capture(label + '-mycourses');
+    result.observedAt = new Date().toISOString();
+    return result;
+  } finally {
+    await context.close();
+  }
+}
+
+async function main() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH || undefined,
+    headless: true,
+    args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'],
+  });
+  const observations = [];
+  try {
+    for (const name of ['anna', fullUser]) {
+      const row = await observe(browser, name, name === fullUser);
+      observations.push(row);
+      save('browser-day2-observations.json', observations);
+      const state = row.playerAfterOpen || row.playerAfterEnd;
+      console.log(name, state.playedSeconds_s, 'с из', state.duration_s, 'с');
+    }
   } finally {
     await browser.close();
+    save('moodle-day2-state.json', snapshot());
   }
-  fs.writeFileSync(path.join(evidenceDir, 'browser-day2-observations.json'), JSON.stringify(observations, null, 2), 'utf8');
-  for (const o of observations) {
-    const p = o.playerAfterOpen || o.playerAfterEnd;
-    console.log(JSON.stringify({
-      profile: o.profile,
-      experiment: o.experiment,
-      duration_s: p.duration_s,
-      playedSeconds_s: p.playedSeconds_s,
-      playedPct: p.playedPct,
-      playedRanges_s: p.playedRanges_s,
-      paused: p.paused,
-      ended: p.ended,
-      currentTime_s: p.currentTime_s,
-      overviewRelevant: o.overviewAfter.relevantText.slice(0, 12),
-    }));
-  }
-})().catch((error) => {
-  console.error(error && error.stack ? error.stack : String(error));
-  process.exit(1);
+}
+main().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
 });

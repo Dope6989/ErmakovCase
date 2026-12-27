@@ -1,6 +1,7 @@
 """Проверка предварительных снимков Moodle и текущих настроек. Вызываются через lab.py."""
 import csv
 import json
+from datetime import datetime
 from math import isclose
 from pathlib import Path
 
@@ -137,12 +138,89 @@ def verify_day_one():
     print('День 1. Зачисления совпадают с таблицей. Три независимых профиля начинают с 0%.')
 
 
+def verify_day_two():
+    day = ROOT / 'evidence' / 'day2'
+    area = ROOT / 'areas' / 'analytics-as-is'
+    before = json.loads((day.parent / 'day1/zero-progress/moodle-baseline.json').read_text(encoding='utf-8-sig'))
+    after = json.loads((day / 'moodle-day2-state.json').read_text(encoding='utf-8-sig'))
+    browser = json.loads((day / 'browser-day2-observations.json').read_text(encoding='utf-8-sig'))
+    require(after['course']['shortname'] == 'COURSE1' and after['course']['id'] == before['course']['id']
+            and after['moodle_release'] == before['moodle_release'], 'Проверьте курс и версию стенда.')
+    require(len(browser) == 2 and {p['profile'] for p in browser} == {'anna', 'p5_student_03'},
+            'Для сравнения нужны два законченных опыта без прерванной попытки.')
+    with (area / 'observations.csv').open(encoding='utf-8-sig', newline='') as stream:
+        rows = [r for r in csv.reader(stream, strict=True) if r and r[0] in ('E1', 'E2')]
+    with (area / 'day2-observations.csv').open(encoding='utf-8-sig', newline='') as stream:
+        details = list(csv.DictReader(stream, strict=True))
+    require(len(rows) == len(details) == 2, 'Проверьте строки E1 и E2 в двух журналах.')
+    for code, name, key, seconds in [('E1', 'anna', 'playerAfterOpen', 0),
+                                     ('E2', 'p5_student_03', 'playerAfterEnd', 120)]:
+        log = next(r for r in rows if r[0] == code)
+        detail = next(r for r in details if r['exp_id'] == code)
+        session = next(p for p in browser if p['profile'] == name)
+        player = session[key]
+        ranges = [{'start': 0, 'end': seconds}] if seconds else []
+        pct = 100 if seconds else 0
+        require(player['found'] and player['errorCode'] is None and player['duration_s'] == 120
+                and player['playedRanges_s'] == ranges and player['playedPct'] == pct
+                and player['currentTime_s'] == player['playedSeconds_s'] == seconds
+                and player['paused'] and player['ended'] == bool(seconds), code + ' — проверьте плеер.')
+        start = next(p for p in before['profiles'] if p['username'] == name)
+        end = next(p for p in after['profiles'] if p['username'] == name)
+        states = {a['modname']: a['completion_state'] for a in end['activity_states']}
+        progress = round(100 / 3, 4)
+        require(start['userid'] == end['userid'] and start['course_progress_pct'] == 0
+                and {a['cmid'] for a in start['activity_states']} == {a['cmid'] for a in end['activity_states']}
+                and states == {'page': 1, 'quiz': 0, 'assign': 0}
+                and end['tracked_items_completed'] == 1 and end['tracked_items_total'] == 3
+                and end['quiz_attempts'] == end['assignment_submissions'] == 0 and end['quiz_grade'] is None
+                and end['computed_course_progress_pct'] == progress
+                and '33% complete' in session['overviewAfter']['relevantText'], code + ' — проверьте данные Moodle.')
+        if code == 'E2':
+            stamp = next(a['timemodified_utc'] for a in end['activity_states'] if a['modname'] == 'page')
+            play = datetime.fromisoformat(session['playStartedAt'].replace('Z', '+00:00'))
+            require(datetime.fromisoformat(stamp) < play, 'E2 — проверьте время зачёта страницы и запуска.')
+        require(len(log) == 9 and log[2:8] == [name, '0', str(seconds), str(pct), '1', str(progress)]
+                and detail['profile'] == name and detail['experiment'] == session['experiment']
+                and float(detail['player_duration_s']) == player['duration_s']
+                and float(detail['played_seconds']) == float(detail['current_time_after_s']) == seconds
+                and float(detail['played_pct']) == pct and detail['played_ranges_s'] == ('[0,120]' if seconds else '[]')
+                and detail['paused_after'] == 'true' and detail['ended_after'] == str(bool(seconds)).lower()
+                and detail['quiz_attempts'] == detail['assignment_submissions'] == '0' and detail['quiz_grade'] == ''
+                and detail['items_total'] == '3' and detail['items_completed'] == detail['page_completion'] == '1'
+                and float(detail['computed_course_progress_pct']) == progress and detail['evidence_dir'] == 'evidence/day2'
+                and detail['mycourses_display'] == '33% complete', code + ' — расхождение в CSV.')
+        shots = session['screenshots']
+        require(len(shots) == (4 if seconds else 3) and set(log[8].split('; ')) <= set(shots)
+                and all(Path(p).parent == Path('evidence/day2') and Path(p).name.startswith(name + '-')
+                        and (ROOT / p).is_file() for p in shots), code + ' — проверьте ссылки на снимки.')
+        print(f'{code}. {name} — {seconds} с из 120 с, {pct}% ролика, 1 из 3 элементов, в кабинете 33%.')
+
+    demo = json.loads((day / 'demo-check.json').read_text(encoding='utf-8'))
+    require(demo['course']['shortname'] == 'COURSE1' and len(demo['observations']) == 2,
+            'Для контрольного прогона нужны два опыта в COURSE1.')
+    for row, name, seconds in zip(demo['observations'], ('anna', 'boris'), (0, 120)):
+        require(row['profile'] == name and row['items_completed_before'] == 0 and row['items_completed_after'] == 1
+                and row['activities'] == {'page': 1, 'quiz': 0, 'assign': 0}
+                and row['duration_s'] == 120 and row['played_seconds'] == seconds
+                and row['played_ranges_s'] == ([{'start': 0, 'end': seconds}] if seconds else [])
+                and row['video_pct'] == 100 * seconds / row['duration_s']
+                and row['course_progress_pct'] == 33.33 and row['dashboard'] == '33% выполнено',
+                'Расхождение на чистом стенде у ' + name)
+    print('Контрольный прогон с нуля. У обоих студентов зачтена только страница, в отчёте 33,33%.')
+
+
 def verify():
     print('Сверка сохранённых данных без подключения к стенду.')
     try:
         verify_day_one()
     except ValueError as error:
         raise SystemExit('День 1. ' + str(error)) from error
+    print('День 2. Сравнение открытия страницы и полного просмотра.')
+    try:
+        verify_day_two()
+    except (ValueError, KeyError, TypeError, OSError, StopIteration, csv.Error) as error:
+        raise SystemExit('День 2. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
     print('Предварительные данные из evidence/baseline/.')
     validate(load('baseline'))
     experiments()
