@@ -61,7 +61,10 @@ Moodle, скриншоты и подтверждение доставки пис
 
 Результаты второго дня
   2. Письмо в Mailpit       areas/devops-settings/Day2.md
+  4. Программа и схема      areas/devops-testing/Day2.md
+     Исходный код           semester-1/check_env.c
   5. Опыты E1 и E2          areas/analytics-as-is/Day2.md
+  6. Сценарии работы        areas/analytics-to-be/scenarios-to-be.md
   7. Условия зачёта         areas/analytics-gap/day-02-gap-analysis.md
   8. Схемы интеграции       areas/analytics-architecture/Day2.md
   9. Оценка трудозатрат     areas/analytics-estimation/Day2.md
