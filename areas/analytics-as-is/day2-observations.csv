@@ -1,0 +1,3 @@
+﻿exp_id,experiment,profile,action,player_duration_s,played_seconds,played_pct,played_ranges_s,paused_after,ended_after,current_time_after_s,page_completion,quiz_attempts,quiz_grade,assignment_submissions,items_completed,items_total,computed_course_progress_pct,mycourses_display,evidence_dir
+E1,open_without_playback,anna,Opened Page resource; did not press play,120,0,0,[],true,false,0,1,0,,0,1,3,33.3333,33% complete,evidence/day2
+E2,full_playback_from_start_to_end,p5_student_03,Opened Page resource; played video continuously in real time from 0 s to ended,120,120,100,"[0,120]",true,true,120,1,0,,0,1,3,33.3333,33% complete,evidence/day2

@@ -1,0 +1,213 @@
+[
+  {
+    "profile": "anna",
+    "experiment": "open_without_playback",
+    "action": "Opened /mod/page/view.php?id=4 and did not call play() or click the player.",
+    "observedAt": "2026-12-27T09:12:22.798Z",
+    "playerAfterOpen": {
+      "found": true,
+      "duration_s": 120,
+      "currentTime_s": 0,
+      "playedRanges_s": [],
+      "playedSeconds_s": 0,
+      "playedPct": 0,
+      "paused": true,
+      "ended": false,
+      "readyState": 4,
+      "networkState": 1,
+      "autoplay": false,
+      "loop": false,
+      "muted": false,
+      "playbackRate": 1,
+      "errorCode": null,
+      "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+    },
+    "pageAfterOpen": {
+      "url": "http://localhost:18080/mod/page/view.php?id=4",
+      "title": "COURSE1: Лекция (видео) | moodle",
+      "relevantText": [
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Лекция (видео)",
+        "Лекция (видео)",
+        "Done",
+        "Done: View",
+        "Лекция курса. Запустите видео в плеере.",
+        "Done"
+      ],
+      "progressElements": []
+    },
+    "courseAfter": {
+      "url": "http://localhost:18080/course/view.php?id=3",
+      "title": "Course: Учебный курс COURSE1 | moodle",
+      "relevantText": [
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Лекция (видео)",
+        "Done",
+        "Тест по лекции",
+        "To do",
+        "Домашняя работа",
+        "To do"
+      ],
+      "progressElements": [
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "Done",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        },
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "To do",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        },
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "To do",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        }
+      ]
+    },
+    "overviewAfter": {
+      "url": "http://localhost:18080/my/",
+      "title": "Dashboard | moodle",
+      "relevantText": [
+        "Course progress:",
+        "33% complete"
+      ],
+      "progressElements": []
+    },
+    "screenshots": [
+      "evidence/day2/anna-open-without-play.png",
+      "evidence/day2/anna-after-open-course.png",
+      "evidence/day2/anna-after-open-mycourses.png"
+    ]
+  },
+  {
+    "profile": "p5_student_03",
+    "experiment": "full_playback_from_start_to_end",
+    "action": "Opened /mod/page/view.php?id=4, pressed play, waited for ended in real time. No seeking.",
+    "observedAt": "2026-12-27T09:14:37.761Z",
+    "playStartedAt": "2026-12-27T09:12:31.054Z",
+    "playEndedAt": "2026-12-27T09:14:31.515Z",
+    "playerBeforePlay": {
+      "found": true,
+      "duration_s": 120,
+      "currentTime_s": 0,
+      "playedRanges_s": [],
+      "playedSeconds_s": 0,
+      "playedPct": 0,
+      "paused": true,
+      "ended": false,
+      "readyState": 4,
+      "networkState": 1,
+      "autoplay": false,
+      "loop": false,
+      "muted": false,
+      "playbackRate": 1,
+      "errorCode": null,
+      "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+    },
+    "playerWhilePlaying": {
+      "found": true,
+      "duration_s": 120,
+      "currentTime_s": 0.502588,
+      "playedRanges_s": [
+        {
+          "start": 0,
+          "end": 0.502588
+        }
+      ],
+      "playedSeconds_s": 0.502588,
+      "playedPct": 0.4188233333333334,
+      "paused": false,
+      "ended": false,
+      "readyState": 4,
+      "networkState": 1,
+      "autoplay": false,
+      "loop": false,
+      "muted": false,
+      "playbackRate": 1,
+      "errorCode": null,
+      "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+    },
+    "playerAfterEnd": {
+      "found": true,
+      "duration_s": 120,
+      "currentTime_s": 120,
+      "playedRanges_s": [
+        {
+          "start": 0,
+          "end": 120
+        }
+      ],
+      "playedSeconds_s": 120,
+      "playedPct": 100,
+      "paused": true,
+      "ended": true,
+      "readyState": 4,
+      "networkState": 1,
+      "autoplay": false,
+      "loop": false,
+      "muted": false,
+      "playbackRate": 1,
+      "errorCode": null,
+      "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+    },
+    "courseAfter": {
+      "url": "http://localhost:18080/course/view.php?id=3",
+      "title": "Course: Учебный курс COURSE1 | moodle",
+      "relevantText": [
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Лекция (видео)",
+        "Done",
+        "Тест по лекции",
+        "To do",
+        "Домашняя работа",
+        "To do"
+      ],
+      "progressElements": [
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "Done",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        },
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "To do",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        },
+        {
+          "className": "activity-completion align-self-start ms-sm-2",
+          "text": "To do",
+          "ariaValueNow": null,
+          "ariaValueText": null
+        }
+      ]
+    },
+    "overviewAfter": {
+      "url": "http://localhost:18080/my/",
+      "title": "Dashboard | moodle",
+      "relevantText": [
+        "Course progress:",
+        "33% complete"
+      ],
+      "progressElements": []
+    },
+    "screenshots": [
+      "evidence/day2/p5_student_03-full-playing.png",
+      "evidence/day2/p5_student_03-full-ended.png",
+      "evidence/day2/p5_student_03-after-full-course.png",
+      "evidence/day2/p5_student_03-after-full-mycourses.png"
+    ]
+  }
+]

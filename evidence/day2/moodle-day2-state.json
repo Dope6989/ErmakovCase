@@ -1,0 +1,110 @@
+{
+    "observed_at_utc": "2026-12-27T09:14:49+00:00",
+    "moodle_release": "5.3.2 (Build: 20261207)",
+    "course": {
+        "id": 3,
+        "shortname": "COURSE1"
+    },
+    "tracked_items_total": 3,
+    "profiles": [
+        {
+            "username": "anna",
+            "userid": 4,
+            "tracked_items_completed": 1,
+            "tracked_items_total": 3,
+            "computed_course_progress_pct": 33.3333,
+            "activity_states": [
+                {
+                    "cmid": 4,
+                    "modname": "page",
+                    "name": "Лекция (видео)",
+                    "completion_state": 1,
+                    "timemodified_utc": "2026-12-27T09:10:41+00:00"
+                },
+                {
+                    "cmid": 6,
+                    "modname": "quiz",
+                    "name": "Тест по лекции",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                },
+                {
+                    "cmid": 7,
+                    "modname": "assign",
+                    "name": "Домашняя работа",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                }
+            ],
+            "quiz_attempts": 0,
+            "quiz_grade": null,
+            "assignment_submissions": 0
+        },
+        {
+            "username": "p5_student_03",
+            "userid": 6,
+            "tracked_items_completed": 1,
+            "tracked_items_total": 3,
+            "computed_course_progress_pct": 33.3333,
+            "activity_states": [
+                {
+                    "cmid": 4,
+                    "modname": "page",
+                    "name": "Лекция (видео)",
+                    "completion_state": 1,
+                    "timemodified_utc": "2026-12-27T09:12:29+00:00"
+                },
+                {
+                    "cmid": 6,
+                    "modname": "quiz",
+                    "name": "Тест по лекции",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                },
+                {
+                    "cmid": 7,
+                    "modname": "assign",
+                    "name": "Домашняя работа",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                }
+            ],
+            "quiz_attempts": 0,
+            "quiz_grade": null,
+            "assignment_submissions": 0
+        },
+        {
+            "username": "boris",
+            "userid": 5,
+            "tracked_items_completed": 1,
+            "tracked_items_total": 3,
+            "computed_course_progress_pct": 33.3333,
+            "activity_states": [
+                {
+                    "cmid": 4,
+                    "modname": "page",
+                    "name": "Лекция (видео)",
+                    "completion_state": 1,
+                    "timemodified_utc": "2026-12-27T09:10:57+00:00"
+                },
+                {
+                    "cmid": 6,
+                    "modname": "quiz",
+                    "name": "Тест по лекции",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                },
+                {
+                    "cmid": 7,
+                    "modname": "assign",
+                    "name": "Домашняя работа",
+                    "completion_state": 0,
+                    "timemodified_utc": null
+                }
+            ],
+            "quiz_attempts": 0,
+            "quiz_grade": null,
+            "assignment_submissions": 0
+        }
+    ]
+}

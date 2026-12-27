@@ -1,0 +1,4 @@
+﻿Логин из users.csv,course1 в CSV,Краткое название в Moodle,Ожидаемая роль,Роль в Moodle,Активное зачисление
+teacher,COURSE1,COURSE1,editingteacher,editingteacher,Да
+anna,COURSE1,COURSE1,student,student,Да
+boris,COURSE1,COURSE1,student,student,Да

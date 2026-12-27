@@ -23,5 +23,10 @@ users*.csv
 *.sqlite*
 __pycache__/
 check_env
-check_env.exe
+*.exe
+*.class
+.runtime/
+node_modules/
+_extract/
+src_dump/
 ~$*

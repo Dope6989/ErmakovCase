@@ -10,7 +10,8 @@ Moodle           http://localhost:8080
 Почта Mailpit    http://localhost:8025
 
 Дождитесь сообщения «COURSE1 готов». Преподаватель — teacher, студенты — anna и boris.
-Пароли демо находятся в .local/moodle-case-ermakov/moodle_local/users.csv.
+Пароли демо находятся в .local/<имя-проекта>/moodle_local/users.csv.
+По умолчанию имя проекта — moodle-case-ermakov.
 Для входа под admin возьмите ADMIN_PASSWORD из settings.env.
 Эти файлы создаются локально. Не публикуйте их.
 
@@ -23,7 +24,8 @@ Moodle           http://localhost:8080
 Для второго стенда используйте отдельную копию проекта, другое имя и свободные порты.
 
 Состояние сервисов                python3 lab.py status
-Проверка настроек и курса         python3 lab.py validate
+Язык, выполнение и SMTP           python3 lab.py settings
+Проверка курса и ролей            python3 lab.py validate
 Дополнительные профили            python3 lab.py probes
 Снимок состояния курса            python3 lab.py audit
 Остановка с сохранением данных     python3 lab.py stop
@@ -35,6 +37,26 @@ Moodle           http://localhost:8080
 Без запуска Docker
   python3 lab.py verify
 
-Команда сверяет предварительные замеры из evidence/baseline/.
-Они относятся к учебной установке с локальным MP4. Внешний портал не подключён.
-В areas/ находятся исходные требования, черновая схема и заготовки таблиц.
+Команда сверяет сохранённые результаты двух дней и исходные замеры.
+В evidence/day1/ лежат проверки отдельных копий стенда. У них разные порты
+и внутренние номера курсов. Сопоставляйте данные по имени COURSE1 и профилю
+в пределах одной копии. В evidence/day2/ лежат показания плеера, отметки
+Moodle и скриншоты после открытия лекции и полного просмотра.
+В evidence/baseline/ лежат прежние опыты с локальным MP4. Подключение
+к внешнему видеопорталу на этих стендах не проверялось.
+
+Результаты первого дня
+  1. Запуск сервисов        areas/devops-docker/Day1.md
+  2. Настройки Moodle       areas/devops-settings/Day1.md
+  3. Курс и роли            areas/devops-course/Day1.md
+  4. Условие готовности     areas/devops-testing/Day1.md
+  5. Нулевой прогресс       areas/analytics-as-is/Day1.md
+  6. Требования             areas/analytics-to-be/requirements.csv
+  7. Расхождения            areas/analytics-gap/day-01-gap-analysis.md
+  8. Архитектура            areas/analytics-architecture/data-ownership.md
+  9. Состав работ           areas/analytics-estimation/Day1.md
+
+Результаты второго дня
+  5. Опыты E1 и E2          areas/analytics-as-is/Day2.md
+  7. Условия зачёта         areas/analytics-gap/day-02-gap-analysis.md
+  8. Схемы интеграции       areas/analytics-architecture/Day2.md
