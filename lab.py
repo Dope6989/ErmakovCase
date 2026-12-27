@@ -159,7 +159,7 @@ def main():
             sources = cmd.add_mutually_exclusive_group()
             sources.add_argument('--demo', action='store_true', help='Встроенный MP4 и локальные тестовые записи')
             sources.add_argument('--source', type=Path, default=Path.home() / 'Desktop' / '2_Студенту',
-                             help='Каталог с материалами преподавателя')
+                             help='Каталог с lecture.mp4 и moodle_local/users.csv')
     if (tools / 'status.py').is_file():
         commands.add_parser('status', help='Проверить сервисы и HTTP')
         commands.add_parser('inbox', help='Найти контрольное письмо в Mailpit')

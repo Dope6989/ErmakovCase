@@ -18,7 +18,7 @@ Moodle           http://localhost:8080
 Если порты заняты, при первом запуске выберите свободные
   python3 lab.py start --demo --project moodle-case-extra --port 28080 --mail-port 28025
 
-Для работы с выданным комплектом вместо демо используйте
+Запуск с исходной видеолекцией и пользователями из CSV
   python3 lab.py start --source "/путь/к/2_Студенту"
 Внутри папки нужны lecture.mp4 и moodle_local/users.csv.
 Пароли для входа берите из этого users.csv. Вручную загружать CSV в Moodle

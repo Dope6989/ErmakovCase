@@ -215,10 +215,10 @@ def verify_day_two():
     require(demo['course']['shortname'] == source['course'] == first['course'] == 'COURSE1'
             and source['release'] == first['release'] and source['mp4bytes'] == int(page['mp4bytes'])
             and source['source'] == 'lab.py start --source' and demo['source'] == 'lab.py start --demo',
-            'Проверьте курс, режим запуска и размер лекции из комплекта.')
+            'Проверьте курс, режим запуска и размер исходной видеолекции.')
     verify_playback(demo)
     verify_playback(source['playback'])
-    print('Демо и комплект преподавателя. При 0 и 120 секундах зачтена одна страница, в отчёте 33,33%.')
+    print('В режимах --demo и --source при 0 и 120 секундах зачтена одна страница, в отчёте 33,33%.')
     return source
 
 
@@ -316,7 +316,7 @@ def verify_course_restart(source):
             and check['quiz'] == quiz and check['assignment'] == task
             and check['downloads_match'] == {'before': True, 'after': True}
             and check['progress_pct'] == {name: users[name]['percent'] for name in ('anna', 'boris')},
-            'Проверьте оценку, вложение и прогресс в копии с материалами преподавателя.')
+            'Проверьте оценку, вложение и прогресс в копии курса, созданной с --source.')
     print('Перезапуск Docker. В обоих вариантах запуска оценка 4 из 5 и вложение сохранились.')
 
 

@@ -30,8 +30,8 @@
 | 2 | [Почта Moodle](areas/devops-settings/Day2.md) | [Контрольное письмо в Mailpit](evidence/day2/settings-mailpit.png) · [Протокол приёма](evidence/day2/settings-mailpit.json) |
 | 3 | [Видео, тест и домашняя работа](areas/devops-course/Day2.md) | Условия зачёта, [пять ответов](evidence/day2/course/quiz-summary.png) и [проверка скачанного файла](evidence/day2/course/check.json) |
 | 4 | [Проверка готовности компьютера](areas/devops-testing/Day2.md) | [Программа на C](semester-1/check_env.c) · [Блок-схема](evidence/day2/testing/01-flowchart.jpg) · [Контрольные запуски](evidence/day2/testing/02-check-env.jpg) |
-| 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Деморолик](evidence/day2/demo-check.json) · [Видео из комплекта](evidence/day2/source-check.json) |
-| 6 | [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) | Как назначить видео, получить доступ, увидеть прогресс и сдать работу по [требованиям R1–R7](areas/analytics-to-be/requirements.csv) |
+| 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Деморолик](evidence/day2/demo-check.json) · [Исходная видеолекция](evidence/day2/source-check.json) |
+| 6 | [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) | Как назначить видео, получить доступ, увидеть прогресс и сдать работу. [Критерии R1–R7](areas/analytics-to-be/requirements.csv) |
 | 7 | [Анализ расхождений](areas/analytics-gap/day-02-gap-analysis.md) | Как Moodle засчитывает страницу и домашнюю работу, что показывает шкала курса |
 | 8 | [Схемы интеграции](areas/analytics-architecture/Day2.md) | Как назначить видео, проверить права через Moodle и вернуть процент просмотра после единого входа |
 | 9 | [Оценка трудозатрат](areas/analytics-estimation/Day2.md) | Базовая оценка основных работ — 160 человеко-часов. [Диапазоны по каждой работе](areas/analytics-estimation/estimate.csv) |
@@ -45,7 +45,7 @@
 | 3 | [Учебный курс](areas/devops-course/Day1.md) | Импорт из CSV, роли и состав курса |
 | 4 | [Проверка инструкции](areas/devops-testing/Day1.md) | Условие готовности компьютера и проверка запуска |
 | 5 | [Возможности Moodle](areas/analytics-as-is/Day1.md) | Нулевой прогресс трёх студентов и [журнал наблюдений](areas/analytics-as-is/observations.csv) |
-| 6 | [Требования R1–R7](areas/analytics-to-be/requirements.csv) | Задачи заказчика, пояснения преподавателя и гипотезы команды |
+| 6 | [Требования R1–R7](areas/analytics-to-be/requirements.csv) | Требования заказчика (R1–R4), сценарий проверки курса (R5–R7) и гипотезы команды |
 | 7 | [Анализ расхождений](areas/analytics-gap/day-01-gap-analysis.md) | Что умеет Moodle и [какие доработки нужны](areas/analytics-gap/gap.csv) |
 | 8 | [Архитектура](areas/analytics-architecture/data-ownership.md) | Где хранятся данные и [как связать две системы](areas/analytics-architecture/draft.mmd) |
 | 9 | [Состав работ](areas/analytics-estimation/Day1.md) | [Операции W1–W9](areas/analytics-estimation/estimate.csv), связанные требования и допущения об API |
@@ -58,7 +58,7 @@
 python3 lab.py start --demo
 ```
 
-После сообщения «COURSE1 готов» откройте [Moodle](http://localhost:8080) или [Mailpit](http://localhost:8025). В [инструкции](START.txt) указано, где взять учебные пароли и как запустить стенд с выданным видео. [Конфигурация Docker](docker-compose.yml) и [скрипты настройки Moodle](setup/) лежат в репозитории.
+После сообщения «COURSE1 готов» откройте [Moodle](http://localhost:8080) или [Mailpit](http://localhost:8025). В [инструкции](START.txt) указано, где взять учебные пароли и как запустить стенд с исходным видео. [Конфигурация Docker](docker-compose.yml) и [скрипты настройки Moodle](setup/) лежат в репозитории.
 
 ## Как проверить результат
 
