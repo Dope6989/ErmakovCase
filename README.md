@@ -20,7 +20,7 @@
 
 [Скачать бэклог в Excel](https://raw.githubusercontent.com/Dope6989/ErmakovCase/main/back-tracker.xlsx) · [Файл в репозитории](back-tracker.xlsx)
 
-**За первые два дня выполнены 18 из 18 задач** по девяти направлениям. На листе «Задачи» выберите день, ответственного или статус в фильтре. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
+**За первые два дня выполнены 18 из 18 задач** по девяти направлениям. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
 
 ## Материалы второго дня
 
@@ -30,7 +30,7 @@
 | 2 | [Почта Moodle](areas/devops-settings/Day2.md) | [Контрольное письмо в Mailpit](evidence/day2/settings-mailpit.png) · [Протокол приёма](evidence/day2/settings-mailpit.json) |
 | 3 | [Видео, тест и домашняя работа](areas/devops-course/Day2.md) | Условия зачёта, [пять ответов](evidence/day2/course/quiz-summary.png) и [проверка скачанного файла](evidence/day2/course/check.json) |
 | 4 | [Проверка готовности компьютера](areas/devops-testing/Day2.md) | [Программа на C](semester-1/check_env.c) · [Блок-схема](evidence/day2/testing/01-flowchart.jpg) · [Контрольные запуски](evidence/day2/testing/02-check-env.jpg) |
-| 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Замеры и скриншоты](evidence/day2/) |
+| 5 | [Сравнение двух просмотров](areas/analytics-as-is/Day2.md) | [E1. Без запуска](evidence/day2/anna-open-without-play.png) · [E2. Полный просмотр](evidence/day2/p5_student_03-full-ended.png) · [Деморолик](evidence/day2/demo-check.json) · [Видео из комплекта](evidence/day2/source-check.json) |
 | 6 | [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) | Как назначить видео, получить доступ, увидеть прогресс и сдать работу по [требованиям R1–R7](areas/analytics-to-be/requirements.csv) |
 | 7 | [Анализ расхождений](areas/analytics-gap/day-02-gap-analysis.md) | Как Moodle засчитывает страницу и домашнюю работу, что показывает шкала курса |
 | 8 | [Схемы интеграции](areas/analytics-architecture/Day2.md) | Как назначить видео, проверить права через Moodle и вернуть процент просмотра после единого входа |
@@ -60,4 +60,14 @@ python3 lab.py start --demo
 
 После сообщения «COURSE1 готов» откройте [Moodle](http://localhost:8080) или [Mailpit](http://localhost:8025). В [инструкции](START.txt) указано, где взять учебные пароли и как запустить стенд с выданным видео. [Конфигурация Docker](docker-compose.yml) и [скрипты настройки Moodle](setup/) лежат в репозитории.
 
-Команда `python3 lab.py verify` без запуска Docker сверяет [данные первого дня](evidence/day1/), [просмотр, оценку, отправку файла, перезапуск и почту](evidence/day2/), [оценки трудозатрат](areas/analytics-estimation/estimate.csv) и [исходные замеры](evidence/baseline/).
+## Как проверить результат
+
+| Что нужно проверить | Команда из корня проекта |
+|---|---|
+| [Сохранённые результаты](evidence/day2/) и [расчёты трудозатрат](areas/analytics-estimation/estimate.csv) без Docker | `python3 lab.py verify` |
+| Доступность запущенных сервисов | `python3 lab.py status` |
+| Русский язык, отслеживание выполнения и подключение SMTP | `python3 lab.py settings` |
+| Роли, наличие видео, задание и [шкалу теста](areas/devops-course/Day2.md) | `python3 lab.py validate` |
+| Текущие отметки, оценки и отправку задания по каждому студенту | `python3 lab.py audit` |
+
+Для [отправки контрольного письма](areas/devops-settings/Day2.md) и [повторения опытов с видео](areas/analytics-as-is/Day2.md) есть отдельные инструкции. Команды в таблице не отправляют письма и не меняют прогресс студентов.

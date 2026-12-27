@@ -21,13 +21,15 @@ Moodle           http://localhost:8080
 Для работы с выданным комплектом вместо демо используйте
   python3 lab.py start --source "/путь/к/2_Студенту"
 Внутри папки нужны lecture.mp4 и moodle_local/users.csv.
+Пароли для входа берите из этого users.csv. Вручную загружать CSV в Moodle
+после запуска не нужно. Если файлы лежат в другой папке, укажите её путь.
 Для второго стенда используйте отдельную копию проекта, другое имя и свободные порты.
 
 Состояние сервисов                python3 lab.py status
 Язык, выполнение и SMTP           python3 lab.py settings
 Отправка тестового письма         python3 lab.py letter
 Проверка письма в Mailpit         python3 lab.py inbox
-Проверка курса и ролей            python3 lab.py validate
+Курс, роли и шкала теста          python3 lab.py validate
 Дополнительные профили            python3 lab.py probes
 Снимок состояния курса            python3 lab.py audit
 Остановка с сохранением данных     python3 lab.py stop

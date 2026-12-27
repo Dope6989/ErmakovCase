@@ -176,6 +176,23 @@ async function observe(browser, username, play) {
   }
 }
 
+function showResults(observations, after) {
+  assert.deepEqual(after.course, before.course, 'Во время опыта изменился курс.');
+  for (const row of observations) {
+    const start = before.profiles.find(p => p.username === row.profile);
+    const end = after.profiles.find(p => p.username === row.profile);
+    assert(end && end.userid === start.userid, 'Проверьте профиль ' + row.profile);
+    const page = end.activity_states.find(a => a.modname === 'page');
+    assert(page && end.quiz_attempts === 0 && end.quiz_grade === null && end.assignment_submissions === 0,
+      'Сравнение требует отдельной страницы и отсутствия попыток теста и отправок работ.');
+    const video = row.playerAfterOpen || row.playerAfterEnd;
+    const progress = end.computed_course_progress_pct.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    console.log(row.profile + ' — видео ' + video.playedSeconds_s + ' с из ' + video.duration_s +
+      ' с, отметка страницы ' + page.completion_state + ', выполнено ' + end.tracked_items_completed +
+      ' из ' + end.tracked_items_total + ' (' + progress + '% курса).');
+  }
+}
+
 async function main() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_PATH || undefined,
@@ -183,18 +200,19 @@ async function main() {
     args: ['--mute-audio', '--autoplay-policy=no-user-gesture-required'],
   });
   const observations = [];
+  let after;
   try {
     for (const name of ['anna', fullUser]) {
       const row = await observe(browser, name, name === fullUser);
       observations.push(row);
       save('browser-day2-observations.json', observations);
-      const state = row.playerAfterOpen || row.playerAfterEnd;
-      console.log(name, state.playedSeconds_s, 'с из', state.duration_s, 'с');
     }
   } finally {
     await browser.close();
-    save('moodle-day2-state.json', snapshot());
+    after = snapshot();
+    save('moodle-day2-state.json', after);
   }
+  showResults(observations, after);
 }
 main().catch(error => {
   console.error(error.message);

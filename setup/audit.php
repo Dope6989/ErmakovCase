@@ -16,7 +16,16 @@ foreach ($tracked as $cm) {
     $row = ['cm'=>(int)$cm->id,'type'=>$cm->modname,'view'=>(bool)$cm->completionview,
             'grade'=>!is_null($cm->completiongradeitemnumber)];
     if ($cm->modname === 'quiz') {
-        $row['questions'] = $DB->count_records('quiz_slots',['quizid'=>$cm->instance]);
+        $quiz = $DB->get_record('quiz', ['id'=>$cm->instance], 'id, sumgrades, grade', MUST_EXIST);
+        $points = $DB->get_fieldset_sql('SELECT maxmark FROM {quiz_slots} WHERE quizid = ? ORDER BY slot', [$quiz->id]);
+        $row['questions'] = count($points);
+        $row['points'] = array_map('floatval', $points);
+        $row['raw_total'] = (float)$quiz->sumgrades;
+        $row['maximum'] = (float)$quiz->grade;
+        $row['gradebook_max'] = (float)$DB->get_field('grade_items', 'grademax', [
+            'courseid'=>$course->id, 'itemtype'=>'mod', 'itemmodule'=>'quiz',
+            'iteminstance'=>$quiz->id, 'itemnumber'=>0,
+        ], MUST_EXIST);
     } else if ($cm->modname === 'page') {
         $file = get_file_storage()->get_file(context_module::instance($cm->id)->id,
             'mod_page','content',0,'/','lecture.mp4');

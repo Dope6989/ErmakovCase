@@ -34,10 +34,10 @@ COURSE1-Lab». Причина выбора английской темы в эт
 В папке проекта с запущенным стендом выполнить команды в PowerShell.
 
 ```powershell
-python lab.py status
-python lab.py settings
-python lab.py validate
-python lab.py audit
+py -3 lab.py status
+py -3 lab.py settings
+py -3 lab.py validate
+py -3 lab.py audit
 ```
 
 [Проверка настроек](../../setup/settings.php) читает параметры и приветствие SMTP,
@@ -45,7 +45,8 @@ python lab.py audit
 через [language.php](../../setup/language.php), [mail.php](../../setup/mail.php)
 и [course.php](../../setup/course.php).
 
-При первой установке проверка готовности трижды завершилась до запуска
-веб-сервера Moodle. Когда контейнер перешёл в состояние `healthy`, повторная
-команда `python lab.py start --source "$HOME\Desktop\2_student"` завершила
-создание курса с сохранением базы и томов.
+При первой установке проверка готовности трижды завершилась до запуска веб-сервера Moodle. Когда контейнер перешёл в состояние `healthy`, повторный запуск с тем же каталогом материалов завершил создание курса с сохранением базы и томов. Если комплект лежит в папке «2_Студенту» на рабочем столе, команда для PowerShell выглядит так.
+
+```powershell
+py -3 lab.py start --source "$HOME\Desktop\2_Студенту"
+```

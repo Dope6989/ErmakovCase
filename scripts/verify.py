@@ -78,8 +78,20 @@ def validate(data):
     else:
         if not items['page']['view'] or int(items['page']['mp4bytes'])<=0:
             errors.append('Проверьте прикреплённое видео и условие просмотра.')
-        if not items['quiz']['grade'] or items['quiz']['questions']!=5:
+        quiz = items['quiz']
+        if not quiz['grade'] or quiz['questions'] != 5:
             errors.append('Проверьте число вопросов и зачёт теста.')
+        # В снимках первого дня сохранено только число вопросов.
+        if 'points' in quiz:
+            points, total = quiz['points'], quiz['raw_total']
+            maximum, journal = quiz['maximum'], quiz['gradebook_max']
+            print(f'Тест. Сумма за вопросы — {total:g}, максимум за тест — {maximum:g}, в журнале — {journal:g}.')
+            if len(points) != quiz['questions'] or total <= 0 or not isclose(sum(points), total, abs_tol=0.00001):
+                errors.append('Проверьте баллы за отдельные вопросы и их сумму.')
+            if maximum <= 0 or not isclose(maximum, journal, abs_tol=0.00001):
+                errors.append('Проверьте шкалу итоговой оценки в тесте и журнале.')
+            if points != [1] * 5 or maximum != 5:
+                print('Шкала отличается от примера в репозитории. В нём пять вопросов по баллу, максимум за тест — 5.')
         if not items['assign']['submit']:
             errors.append('Отправка задания должна влиять на выполнение.')
     if errors:
@@ -197,9 +209,33 @@ def verify_day_two():
         print(f'{code}. {name} — {seconds} с из 120 с, {pct}% ролика, 1 из 3 элементов, в кабинете 33%.')
 
     demo = json.loads((day / 'demo-check.json').read_text(encoding='utf-8'))
-    require(demo['course']['shortname'] == 'COURSE1' and len(demo['observations']) == 2,
-            'Для контрольного прогона нужны два опыта в COURSE1.')
-    for row, name, seconds in zip(demo['observations'], ('anna', 'boris'), (0, 120)):
+    source = json.loads((day / 'source-check.json').read_text(encoding='utf-8'))
+    first = json.loads((day.parent / 'day1/course.json').read_text(encoding='utf-8'))
+    page = next(a for a in first['activities'] if a['type'] == 'page')
+    require(demo['course']['shortname'] == source['course'] == first['course'] == 'COURSE1'
+            and source['release'] == first['release'] and source['mp4bytes'] == int(page['mp4bytes'])
+            and source['source'] == 'lab.py start --source' and demo['source'] == 'lab.py start --demo',
+            'Проверьте курс, режим запуска и размер лекции из комплекта.')
+    verify_playback(demo)
+    verify_playback(source['playback'])
+    print('Демо и комплект преподавателя. При 0 и 120 секундах зачтена одна страница, в отчёте 33,33%.')
+    return source
+
+
+def verify_playback(run):
+    require(len(run['observations']) == 2, 'Для сравнения нужны два опыта в COURSE1.')
+    for row, name, seconds in zip(run['observations'], ('anna', 'boris'), (0, 120)):
+        stamp = datetime.fromisoformat(row['page_completed_utc'])
+        observed = datetime.fromisoformat(row['browser_observed_utc'].replace('Z', '+00:00'))
+        play = row['play_started_utc']
+        if seconds:
+            require(isinstance(play, str) and stamp < datetime.fromisoformat(play.replace('Z', '+00:00')) < observed,
+                    'Проверьте время начала воспроизведения у ' + name)
+        else:
+            require(play is None, 'В опыте без запуска указано время воспроизведения.')
+        require(datetime.fromisoformat(run['before_utc']) <= stamp <= observed
+                and observed.replace(microsecond=0) <= datetime.fromisoformat(run['after_utc']),
+                'Проверьте время отметки страницы у ' + name)
         require(row['profile'] == name and row['items_completed_before'] == 0 and row['items_completed_after'] == 1
                 and row['activities'] == {'page': 1, 'quiz': 0, 'assign': 0}
                 and row['duration_s'] == 120 and row['played_seconds'] == seconds
@@ -207,10 +243,9 @@ def verify_day_two():
                 and row['video_pct'] == 100 * seconds / row['duration_s']
                 and row['course_progress_pct'] == 33.33 and row['dashboard'] == '33% выполнено',
                 'Расхождение на чистом стенде у ' + name)
-    print('Контрольный прогон с нуля. У обоих студентов зачтена только страница, в отчёте 33,33%.')
 
 
-def verify_course_restart():
+def verify_course_restart(source):
     day = ROOT / 'evidence' / 'day2'
     initial = json.loads((day / 'docker/initial-check.json').read_text(encoding='utf-8'))
     record = json.loads((day / 'docker/restart.json').read_text(encoding='utf-8'))
@@ -275,7 +310,14 @@ def verify_course_restart():
         require(download['download_matches'] is True
                 and all(download[key] == task[key] for key in ('student', 'file', 'bytes')),
                 'Скачанное вложение расходится с отправленным файлом.')
-    print('Перезапуск Docker. Три контейнера пересозданы, оценка 4 из 5 и вложение сохранились.')
+    check = source['course_check']
+    started, stopped, restarted = (datetime.fromisoformat(check[k]) for k in ('before_utc', 'down_utc', 'after_utc'))
+    require(check['project'] not in (project, source['playback']['project']) and started < stopped < restarted
+            and check['quiz'] == quiz and check['assignment'] == task
+            and check['downloads_match'] == {'before': True, 'after': True}
+            and check['progress_pct'] == {name: users[name]['percent'] for name in ('anna', 'boris')},
+            'Проверьте оценку, вложение и прогресс в копии с материалами преподавателя.')
+    print('Перезапуск Docker. В обоих вариантах запуска оценка 4 из 5 и вложение сохранились.')
 
 
 def verify_mail():
@@ -345,8 +387,8 @@ def verify():
         raise SystemExit('День 1. ' + str(error)) from error
     print('День 2. Просмотр, курс, перезапуск, почта и оценка трудозатрат.')
     try:
-        verify_day_two()
-        verify_course_restart()
+        source = verify_day_two()
+        verify_course_restart(source)
         verify_mail()
         verify_estimates()
     except (ValueError, KeyError, TypeError, OSError, StopIteration, csv.Error) as error:

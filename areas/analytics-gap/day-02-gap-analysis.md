@@ -13,7 +13,7 @@
 
 В E1 зафиксировано состояние уже зачтённой страницы. В E2 по времени в двух журналах отметка появилась до запуска плеера. В [контрольном прогоне с нулевого прогресса](../../evidence/day2/demo-check.json) открытие без запуска и полный просмотр дали по 33,33% курса. В обоих случаях тест и задание остались невыполненными.
 
-На **предыдущей установке** [страница с MP4](../../setup/content.php#L74-L85) дала тот же результат. При [открытии без запуска](../../evidence/baseline/open-player.json), [перемотке с воспроизведением 4,19%](../../evidence/baseline/seek-player.json) и [полном просмотре](../../evidence/baseline/full-player.json) Moodle во всех трёх случаях [показал 33,33% курса](../analytics-architecture/data-ownership.md). Здесь процент получен [из отчёта Moodle](../../setup/audit.php#L36-L41).
+На **предыдущей установке** [страница с MP4](../../setup/content.php#L74-L85) дала тот же результат. При [открытии без запуска](../../evidence/baseline/open-player.json), [перемотке с воспроизведением 4,19%](../../evidence/baseline/seek-player.json) и [полном просмотре](../../evidence/baseline/full-player.json) Moodle во всех трёх случаях [показал 33,33% курса](../analytics-architecture/data-ownership.md). Здесь процент получен [из отчёта Moodle](../../setup/audit.php#L45-L50).
 
 ## Домашняя работа
 
