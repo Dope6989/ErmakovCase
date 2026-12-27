@@ -1,0 +1,11 @@
+Опыт,Действие,Профиль,Курс до (%),Воспроизведено (с),Доля ролика (%),Отметка элемента,Курс после (%),Снимок или отчёт
+Z1,Вход и просмотр списка элементов без открытия лекции,anna,0,,,0,0,evidence/day1/zero-progress/anna-mycourses.png
+Z2,Вход и просмотр списка элементов без открытия лекции,boris,0,,,0,0,evidence/day1/zero-progress/boris-mycourses.png
+Z3,Вход и просмотр списка элементов без открытия лекции,p5_student_03,0,,,0,0,evidence/day1/zero-progress/p5_student_03-mycourses.png
+E1,Открыть страницу без запуска видео,anna,0,0,0,1,33.3333,evidence/day2/anna-open-without-play.png; evidence/day2/anna-after-open-mycourses.png
+E2,Посмотреть ролик целиком,p5_student_03,0,120,100,1,33.3333,evidence/day2/p5_student_03-after-full-mycourses.png
+E3,Перемотать к концу,seektest,,,,,,
+E4,Получить 0 из 5,quiztest,,,,,,
+E5,Сохранить черновик,worktest,,,,,,
+E6,Отправить файл после черновика,worktest,,,,,,
+E7,После E1 пройти тест и отправить файл без запуска видео,anna,,,,,,
