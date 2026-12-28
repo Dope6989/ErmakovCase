@@ -83,6 +83,7 @@ Moodle, скриншоты и подтверждение доставки пис
 Результаты третьего дня
   1. Смена порта Moodle     areas/devops-docker/Day3.md
   2. Права на журнал        areas/devops-settings/Day3.md
+  3. Восстановление курса   areas/devops-course/Day3.md
   4. Проверка программы     areas/devops-testing/Day3.md
      Рабочий лист           semester-1/worksheet.docx
   5. Опыты E3–E6            areas/analytics-as-is/Day3.md

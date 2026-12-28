@@ -1,0 +1,189 @@
+{
+  "project": "moodle-case-restore328",
+  "mode": "--demo",
+  "release": "5.3.2 (Build: 20261207)",
+  "source_url": "http://localhost:38331",
+  "restore": {
+    "source": "COURSE1",
+    "restored": "COURSE1-COPY",
+    "visible": false,
+    "contents": {
+      "completion": true,
+      "page": {
+        "name": "Надёжный пароль за две минуты",
+        "completion": 2,
+        "view": true,
+        "grade": false,
+        "bytes": 808534
+      },
+      "quiz": {
+        "name": "Тест по лекции",
+        "completion": 2,
+        "view": false,
+        "grade": true,
+        "questions": 5
+      },
+      "assign": {
+        "name": "Домашняя работа по лекции",
+        "completion": 2,
+        "view": false,
+        "grade": false,
+        "submit": true
+      }
+    },
+    "samefile": true,
+    "enrolled": 0,
+    "attempts": 0,
+    "submissions": 0
+  },
+  "before": {
+    "COURSE1": {
+      "id": 2,
+      "roles": 3,
+      "grades": 2,
+      "tracked": [
+        "assign",
+        "page",
+        "quiz"
+      ],
+      "visible": true,
+      "attempts": 1,
+      "enrolled": 3,
+      "submissions": 1,
+      "quiz_maximum": 5,
+      "quiz_results": 1,
+      "quiz_questions": 5,
+      "submission_files": 1,
+      "completion_records": 2
+    }
+  },
+  "after": {
+    "COURSE1": {
+      "id": 2,
+      "roles": 3,
+      "grades": 2,
+      "tracked": [
+        "assign",
+        "page",
+        "quiz"
+      ],
+      "visible": true,
+      "attempts": 1,
+      "enrolled": 3,
+      "submissions": 1,
+      "quiz_maximum": 5,
+      "quiz_results": 1,
+      "quiz_questions": 5,
+      "submission_files": 1,
+      "completion_records": 2
+    },
+    "COURSE1-COPY": {
+      "id": 3,
+      "roles": 0,
+      "grades": 0,
+      "tracked": [
+        "assign",
+        "page",
+        "quiz"
+      ],
+      "visible": false,
+      "attempts": 0,
+      "enrolled": 0,
+      "submissions": 0,
+      "quiz_maximum": 5,
+      "quiz_results": 0,
+      "quiz_questions": 5,
+      "submission_files": 0,
+      "completion_records": 0
+    }
+  },
+  "source_audit": {
+    "users_before": {
+      "teacher": {
+        "lang": "ru",
+        "roles": [
+          "editingteacher"
+        ]
+      },
+      "anna": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 4,
+        "submission": null
+      },
+      "boris": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 1,
+        "percent": 33.33,
+        "score": null,
+        "submission": "submitted"
+      }
+    },
+    "users_after": {
+      "teacher": {
+        "lang": "ru",
+        "roles": [
+          "editingteacher"
+        ]
+      },
+      "anna": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 4,
+        "submission": null
+      },
+      "boris": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 1,
+        "percent": 33.33,
+        "score": null,
+        "submission": "submitted"
+      }
+    },
+    "unchanged": true
+  },
+  "downloads": {
+    "before": {
+      "student": "boris",
+      "file": "course1-check.txt",
+      "bytes": 126,
+      "download_matches": true,
+      "status": "Отправлено для оценивания",
+      "capturedAt": "2026-12-28T23:12:20.498Z"
+    },
+    "after": {
+      "student": "boris",
+      "file": "course1-check.txt",
+      "bytes": 126,
+      "download_matches": true,
+      "status": "Отправлено для оценивания",
+      "capturedAt": "2026-12-28T23:12:40.931Z"
+    }
+  },
+  "repeated_check": {
+    "same_copy_result": true,
+    "same_counts_and_course_ids": true
+  }
+}

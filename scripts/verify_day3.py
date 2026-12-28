@@ -70,6 +70,39 @@ def permissions():
                   'отказ в доступе к общему журналу у ' + name)
 
 
+def course_restore():
+    report = read('course/restore-check')
+    result = report['restore']
+    original = report['before']['COURSE1']
+    restored = report['after']['COURSE1-COPY']
+    audit = report['source_audit']
+    check(result['source'] == 'COURSE1' and result['restored'] == 'COURSE1-COPY'
+          and 'COURSE1-COPY' not in report['before'] and original['id'] != restored['id']
+          and restored['visible'] is result['visible'] is False, 'отдельную скрытую копию курса')
+    check(original == report['after']['COURSE1'] and audit['unchanged'] is True
+          and audit['users_before'] == audit['users_after']
+          and audit['users_before']['anna']['score'] == 4
+          and audit['users_before']['boris']['submission'] == 'submitted', 'исходный курс')
+    counts = ('enrolled', 'roles', 'attempts', 'quiz_results', 'grades', 'completion_records',
+              'submissions', 'submission_files')
+    check(all(original[k] > 0 and restored[k] == 0 for k in counts)
+          and all(result[k] == 0 for k in ('enrolled', 'attempts', 'submissions')),
+          'отсутствие зачислений, попыток, оценок, прогресса и работ в копии')
+    items = result['contents']
+    check(original['tracked'] == restored['tracked'] == ['assign', 'page', 'quiz']
+          and original['quiz_maximum'] == restored['quiz_maximum'] == 5
+          and original['quiz_questions'] == restored['quiz_questions'] == items['quiz']['questions'] == 5
+          and items['completion'] and items['page']['view'] and items['quiz']['grade'] and items['assign']['submit']
+          and result['samefile'] is True and items['page']['bytes'] == (ROOT / 'fixtures/demo.mp4').stat().st_size,
+          'видео, вопросы теста и условия выполнения в копии')
+    first, last = (report['downloads'][k] for k in ('before', 'after'))
+    check(first['download_matches'] is last['download_matches'] is True and first['bytes'] > 0
+          and all(first[k] == last[k] for k in ('student', 'file', 'bytes'))
+          and report['repeated_check']['same_copy_result'] and report['repeated_check']['same_counts_and_course_ids'],
+          'вложение исходного курса и повторную проверку копии')
+    print('COURSE1-COPY. Материалы сохранены, участников, попыток и отправленных работ нет.')
+
+
 def player(seconds, ranges, duration):
     check(len(ranges) == 2 and 0 <= ranges[0][0] < ranges[0][1] < ranges[1][0] < ranges[1][1]
           and ranges[1][1] == duration == 120 and isclose(seconds, sum(b - a for a, b in ranges)),
@@ -154,6 +187,7 @@ def estimates(hours):
 def verify_day_three(hours):
     ports()
     permissions()
+    course_restore()
     cases = rows('semester-1/cases.csv')
     check(len(cases) == 8 and all(c['expected'] and c['expected'] == c['actual'] for c in cases),
           'восемь результатов программы в cases.csv')
