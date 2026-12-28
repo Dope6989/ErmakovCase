@@ -1,0 +1,347 @@
+{
+  "project": "moodle-case-portd328",
+  "mode": "--demo",
+  "initial_start_seconds": 81.32,
+  "before": {
+    "utc": "2026-12-28T18:37:36+00:00",
+    "services": {
+      "mailpit": {
+        "id": "b1332c6a3c89",
+        "state": "running",
+        "health": "healthy"
+      },
+      "moodle": {
+        "id": "125c339dc035",
+        "state": "running",
+        "health": "healthy"
+      },
+      "postgres": {
+        "id": "865da8b8f14b",
+        "state": "running",
+        "health": "healthy"
+      }
+    },
+    "volumes": [
+      "moodle-case-portd328_data",
+      "moodle-case-portd328_db",
+      "moodle-case-portd328_html"
+    ],
+    "ports": {
+      "mailpit": [
+        38225
+      ],
+      "moodle": [
+        8080
+      ],
+      "postgres": []
+    },
+    "http": {
+      "Moodle": 200,
+      "Mailpit": 200
+    },
+    "audit": {
+      "release": "5.3.2 (Build: 20261207)",
+      "url": "http://localhost:8080",
+      "course": "COURSE1",
+      "courseid": 2,
+      "language": "ru",
+      "completion": true,
+      "mailpit": true,
+      "activities": [
+        {
+          "cm": 2,
+          "type": "page",
+          "view": true,
+          "grade": false,
+          "mp4bytes": "808534"
+        },
+        {
+          "cm": 3,
+          "type": "quiz",
+          "view": false,
+          "grade": true,
+          "questions": 5,
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_total": 5,
+          "maximum": 5,
+          "gradebook_max": 5
+        },
+        {
+          "cm": 4,
+          "type": "assign",
+          "view": false,
+          "grade": false,
+          "submit": true
+        }
+      ],
+      "users": {
+        "teacher": {
+          "lang": "ru",
+          "roles": [
+            "editingteacher"
+          ]
+        },
+        "anna": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 1,
+          "assign": 0,
+          "percent": 33.33,
+          "score": 4,
+          "submission": null
+        },
+        "boris": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 1,
+          "percent": 33.33,
+          "score": null,
+          "submission": "submitted"
+        }
+      }
+    },
+    "quiz": {
+      "student": "anna",
+      "attempt": 1,
+      "state": "finished",
+      "points": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "raw_total": 5.0,
+      "maximum": 5.0,
+      "gradebook_max": 5.0,
+      "score": 4.0,
+      "gradebook_score": 4.0,
+      "attempt_id": 1
+    },
+    "assignment": {
+      "student": "boris",
+      "status": "submitted",
+      "file": "course1-check.txt",
+      "bytes": 126
+    },
+    "users": [
+      {
+        "id": 1,
+        "login": "guest"
+      },
+      {
+        "id": 2,
+        "login": "admin"
+      },
+      {
+        "id": 3,
+        "login": "teacher"
+      },
+      {
+        "id": 4,
+        "login": "anna"
+      },
+      {
+        "id": 5,
+        "login": "boris"
+      }
+    ]
+  },
+  "stopped": {
+    "utc": "2026-12-28T18:38:26+00:00",
+    "states": {
+      "moodle-case-portd328-moodle-1": "exited",
+      "moodle-case-portd328-postgres-1": "exited",
+      "moodle-case-portd328-mailpit-1": "exited"
+    }
+  },
+  "after": {
+    "utc": "2026-12-28T18:39:03+00:00",
+    "services": {
+      "mailpit": {
+        "id": "b1332c6a3c89",
+        "state": "running",
+        "health": "healthy"
+      },
+      "moodle": {
+        "id": "3b9dc7142280",
+        "state": "running",
+        "health": "healthy"
+      },
+      "postgres": {
+        "id": "865da8b8f14b",
+        "state": "running",
+        "health": "healthy"
+      }
+    },
+    "volumes": [
+      "moodle-case-portd328_data",
+      "moodle-case-portd328_db",
+      "moodle-case-portd328_html"
+    ],
+    "ports": {
+      "mailpit": [
+        38225
+      ],
+      "moodle": [
+        8090
+      ],
+      "postgres": []
+    },
+    "http": {
+      "Moodle": 200,
+      "Mailpit": 200
+    },
+    "audit": {
+      "release": "5.3.2 (Build: 20261207)",
+      "url": "http://localhost:8090",
+      "course": "COURSE1",
+      "courseid": 2,
+      "language": "ru",
+      "completion": true,
+      "mailpit": true,
+      "activities": [
+        {
+          "cm": 2,
+          "type": "page",
+          "view": true,
+          "grade": false,
+          "mp4bytes": "808534"
+        },
+        {
+          "cm": 3,
+          "type": "quiz",
+          "view": false,
+          "grade": true,
+          "questions": 5,
+          "points": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "raw_total": 5,
+          "maximum": 5,
+          "gradebook_max": 5
+        },
+        {
+          "cm": 4,
+          "type": "assign",
+          "view": false,
+          "grade": false,
+          "submit": true
+        }
+      ],
+      "users": {
+        "teacher": {
+          "lang": "ru",
+          "roles": [
+            "editingteacher"
+          ]
+        },
+        "anna": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 1,
+          "assign": 0,
+          "percent": 33.33,
+          "score": 4,
+          "submission": null
+        },
+        "boris": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 1,
+          "percent": 33.33,
+          "score": null,
+          "submission": "submitted"
+        }
+      }
+    },
+    "quiz": {
+      "student": "anna",
+      "attempt": 1,
+      "state": "finished",
+      "points": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "raw_total": 5.0,
+      "maximum": 5.0,
+      "gradebook_max": 5.0,
+      "score": 4.0,
+      "gradebook_score": 4.0,
+      "attempt_id": 1
+    },
+    "assignment": {
+      "student": "boris",
+      "status": "submitted",
+      "file": "course1-check.txt",
+      "bytes": 126
+    },
+    "users": [
+      {
+        "id": 1,
+        "login": "guest"
+      },
+      {
+        "id": 2,
+        "login": "admin"
+      },
+      {
+        "id": 3,
+        "login": "teacher"
+      },
+      {
+        "id": 4,
+        "login": "anna"
+      },
+      {
+        "id": 5,
+        "login": "boris"
+      }
+    ]
+  },
+  "downloads": {
+    "before": {
+      "student": "boris",
+      "file": "course1-check.txt",
+      "bytes": 126,
+      "download_matches": true,
+      "status": "Отправлено для оценивания",
+      "capturedAt": "2026-12-28T18:37:36.485Z"
+    },
+    "after": {
+      "student": "boris",
+      "file": "course1-check.txt",
+      "bytes": 126,
+      "download_matches": true,
+      "status": "Отправлено для оценивания",
+      "capturedAt": "2026-12-28T18:39:11.134Z"
+    }
+  }
+}

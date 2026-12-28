@@ -1,0 +1,142 @@
+{
+  "source_commit": "5e78831",
+  "project": "moodle-case-day-3",
+  "columns": {
+    "users": [
+      "id",
+      "username",
+      "email"
+    ],
+    "files": [
+      "contenthash",
+      "filename",
+      "filesize"
+    ],
+    "grades": [
+      "userid",
+      "itemid",
+      "rawgrade"
+    ],
+    "wwwroot": [
+      "name",
+      "value"
+    ]
+  },
+  "before": {
+    "users": [
+      [
+        "1",
+        "guest",
+        "root@localhost"
+      ],
+      [
+        "2",
+        "admin",
+        "admin@example.com"
+      ],
+      [
+        "3",
+        "teacher",
+        "teacher@example.com"
+      ],
+      [
+        "4",
+        "anna",
+        "anna@example.com"
+      ],
+      [
+        "5",
+        "boris",
+        "boris@example.com"
+      ]
+    ],
+    "files": [
+      [
+        "0c5190a24c3943966541401c883eacaa20ca20cb",
+        "tick.png",
+        "1039"
+      ],
+      [
+        "5f8e911d0da441e36f47c5c46f4393269211ca56",
+        "smile.png",
+        "1085"
+      ],
+      [
+        "75c101cb8cb34ea573cd25ac38f8157b1de901b8",
+        "sad.png",
+        "966"
+      ],
+      [
+        "8c96a486d5801e0f4ab8c411f561f1c687e1f865",
+        "cross.png",
+        "861"
+      ],
+      [
+        "ac55f60992e49c5d030a77f2e04ffcefab1e8cf7",
+        "lecture.mp4",
+        "808534"
+      ]
+    ],
+    "grades": [],
+    "wwwroot": []
+  },
+  "after": {
+    "users": [
+      [
+        "1",
+        "guest",
+        "root@localhost"
+      ],
+      [
+        "2",
+        "admin",
+        "admin@example.com"
+      ],
+      [
+        "3",
+        "teacher",
+        "teacher@example.com"
+      ],
+      [
+        "4",
+        "anna",
+        "anna@example.com"
+      ],
+      [
+        "5",
+        "boris",
+        "boris@example.com"
+      ]
+    ],
+    "files": [
+      [
+        "0c5190a24c3943966541401c883eacaa20ca20cb",
+        "tick.png",
+        "1039"
+      ],
+      [
+        "5f8e911d0da441e36f47c5c46f4393269211ca56",
+        "smile.png",
+        "1085"
+      ],
+      [
+        "75c101cb8cb34ea573cd25ac38f8157b1de901b8",
+        "sad.png",
+        "966"
+      ],
+      [
+        "8c96a486d5801e0f4ab8c411f561f1c687e1f865",
+        "cross.png",
+        "861"
+      ],
+      [
+        "ac55f60992e49c5d030a77f2e04ffcefab1e8cf7",
+        "lecture.mp4",
+        "808534"
+      ]
+    ],
+    "grades": [],
+    "wwwroot": []
+  },
+  "wwwroot_config_after": "$CFG->wwwroot   = 'http://localhost:8090';"
+}
