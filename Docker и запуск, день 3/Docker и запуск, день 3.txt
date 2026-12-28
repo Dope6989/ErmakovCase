@@ -1,0 +1,58 @@
+Docker и запуск		День 3
+
+Задача: сменить порт с 8080 на 8090, сравнить пользователей, оценки и вложения.
+
+Команды:
+
+$PROJECT = ((Get-Content settings.env) | Select-String '^COMPOSE_PROJECT_NAME=').Line -replace '^COMPOSE_PROJECT_NAME=',''
+
+$Before = "$HOME\moodle-check\before"
+$After  = "$HOME\moodle-check\after"
+New-Item -ItemType Directory -Force -Path $Before,$After | Out-Null
+
+py -3 lab.py audit | Out-File -Encoding ascii "$Before\audit.json"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select id||'|'||username||'|'||email from mdl_user order by id" | Out-File -Encoding ascii "$Before\users.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select userid||'|'||itemid||'|'||coalesce(rawgrade::text,'') from mdl_grade_grades order by userid, itemid" | Out-File -Encoding ascii "$Before\grades.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select contenthash||'|'||filename||'|'||filesize from mdl_files where filename <> '.' order by contenthash, filename" | Out-File -Encoding ascii "$Before\files.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select name||'|'||value from mdl_config where name in ('wwwroot','wwwrootfixed')" | Out-File -Encoding ascii "$Before\wwwroot.txt"
+
+
+py -3 lab.py stop
+(Get-Content settings.env) -replace '^PORT=8080$','PORT=8090' | Set-Content -Encoding ascii settings.env
+Select-String '^PORT=' settings.env
+py -3 lab.py up
+py -3 lab.py status
+
+
+py -3 lab.py audit | Out-File -Encoding ascii "$After\audit.json"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select id||'|'||username||'|'||email from mdl_user order by id" | Out-File -Encoding ascii "$After\users.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select userid||'|'||itemid||'|'||coalesce(rawgrade::text,'') from mdl_grade_grades order by userid, itemid" | Out-File -Encoding ascii "$After\grades.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select contenthash||'|'||filename||'|'||filesize from mdl_files where filename <> '.' order by contenthash, filename" | Out-File -Encoding ascii "$After\files.txt"
+docker compose --env-file settings.env -p $PROJECT exec -T postgres psql -U moodle -d moodle -Atc "select name||'|'||value from mdl_config where name in ('wwwroot','wwwrootfixed')" | Out-File -Encoding ascii "$After\wwwroot.txt"
+
+
+git diff --no-index -- "$Before\audit.json"   "$After\audit.json"
+git diff --no-index -- "$Before\users.txt"   "$After\users.txt"
+git diff --no-index -- "$Before\grades.txt"  "$After\grades.txt"
+git diff --no-index -- "$Before\files.txt"   "$After\files.txt"
+git diff --no-index -- "$Before\wwwroot.txt" "$After\wwwroot.txt"
+
+
+docker compose --env-file settings.env -p $PROJECT exec -T moodle grep -A2 forwarded_server_port /etc/nginx/nginx.conf
+
+
+docker compose --env-file settings.env -p $PROJECT exec -T moodle sh -c "grep -E 'wwwroot|sslproxy|reverseproxy' /var/www/html/config.php"
+docker compose --env-file settings.env -p $PROJECT exec -T moodle sh -c "grep -E 'wwwroot' /var/www/html/config.php" | Out-File -Encoding ascii "$After\config-wwwroot.txt"
+Get-Content "$After\config-wwwroot.txt"
+
+Описание:
+
+Запустил контейнер.
+Снял все данные в соответствующие файлы.
+Остановил контейнер, не производя действий с данными.
+Изменил порт с 8080 на 8090 в файле настроек.
+Повторно снял все данные в соответствующие файлы.
+Сравнение файлов до и после смены порта выявило отсутствие изменений, кроме изменения порта.
+Запуск сайта на новом порту выполняется корректно.
+Порт меняется во всех местах, ошибок не возникает.
+Проверка порта внутри контейнера подтверждает смену без ошибок.

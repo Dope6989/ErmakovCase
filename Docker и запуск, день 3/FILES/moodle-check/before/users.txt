@@ -1,0 +1,5 @@
+1|guest|root@localhost
+2|admin|admin@example.com
+3|teacher|teacher@example.com
+4|anna|anna@example.com
+5|boris|boris@example.com
