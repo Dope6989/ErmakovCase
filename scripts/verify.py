@@ -377,6 +377,7 @@ def verify_estimates():
     require(seen == set(hours), 'В отчёте не хватает строк с оценками.')
     print('Трудозатраты. Сверены девять работ и оба итога. Базовая оценка W1–W8 —',
           hours['W1–W8'][1], 'чел.-ч, дополнительно W9 —', hours['W9'][1], 'чел.-ч.')
+    return hours
 
 
 def verify():
@@ -390,9 +391,15 @@ def verify():
         source = verify_day_two()
         verify_course_restart(source)
         verify_mail()
-        verify_estimates()
+        hours = verify_estimates()
     except (ValueError, KeyError, TypeError, OSError, StopIteration, csv.Error) as error:
         raise SystemExit('День 2. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
+    print('День 3. Смена порта, доступ к оценкам, результаты программы и прогресс.')
+    from scripts.verify_day3 import verify_day_three
+    try:
+        verify_day_three(hours)
+    except (ValueError, KeyError, TypeError, IndexError, OSError, StopIteration, csv.Error) as error:
+        raise SystemExit('День 3. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
     print('Предварительные данные из evidence/baseline/.')
     validate(load('baseline'))
     experiments()

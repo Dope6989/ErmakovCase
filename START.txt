@@ -41,14 +41,19 @@ Moodle           http://localhost:8080
 Без запуска Docker
   python3 lab.py verify
 
-Команда сверяет результаты двух дней, исходные замеры и оценки трудозатрат.
+Команда сверяет результаты трёх дней, исходные замеры и оценки трудозатрат.
 При этой проверке новые письма не отправляются.
+Для запуска 16 примеров программы на C с GCC или Clang выполните
+  python3 semester-1/run_cases.py
 В evidence/day1/ лежат проверки отдельных копий стенда. У них разные порты
 и внутренние номера курсов. Сопоставляйте данные по имени COURSE1 и профилю
 в пределах одной копии. В evidence/day2/ лежат показания плеера, отметки
 Moodle, скриншоты и подтверждение доставки письма в Mailpit.
 В evidence/day2/course/ можно посмотреть тест и отправку файла.
 В evidence/day2/docker/ сохранены данные до и после перезапуска.
+В evidence/day3/ лежат замеры перемотки, теста, черновика и отправки.
+В evidence/day3/docker/ сохранены данные о смене порта с 8080 на 8090.
+В evidence/day3/settings/ показан доступ к журналу в трёх сеансах.
 В evidence/baseline/ лежат прежние опыты с локальным MP4. Подключение
 к внешнему видеопорталу на этих стендах не проверялось.
 
@@ -74,3 +79,14 @@ Moodle, скриншоты и подтверждение доставки пис
   7. Условия зачёта         areas/analytics-gap/day-02-gap-analysis.md
   8. Схемы интеграции       areas/analytics-architecture/Day2.md
   9. Оценка трудозатрат     areas/analytics-estimation/Day2.md
+
+Результаты третьего дня
+  1. Смена порта Moodle     areas/devops-docker/Day3.md
+  2. Права на журнал        areas/devops-settings/Day3.md
+  4. Проверка программы     areas/devops-testing/Day3.md
+     Рабочий лист           semester-1/worksheet.docx
+  5. Опыты E3–E6            areas/analytics-as-is/Day3.md
+  6. Допущения              areas/analytics-to-be/Day3.md
+  7. Варианты решения       areas/analytics-gap/day-03-gap-analysis.md
+  8. Сбои и отзыв доступа   areas/analytics-architecture/Day3.md
+  9. Два варианта шкалы     areas/analytics-estimation/Day3.md
