@@ -1,0 +1,21 @@
+{
+  "username": "test4",
+  "stage": "submitted",
+  "observedAt": "2026-12-28T12:32:03.065Z",
+  "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+  "relevantText": [
+    "Completion requirements:",
+    "Done: Make a submission",
+    "Submission status",
+    "Submission status",
+    "Submission status\tSubmitted for grading",
+    "Grading status\tNot graded",
+    "File submissions",
+    "test4-answer.txt",
+    "Submission comments"
+  ],
+  "screenshots": [
+    "evidence/day3/test4-submitted.png",
+    "evidence/day3/test4-after-submit-mycourses.png"
+  ]
+}

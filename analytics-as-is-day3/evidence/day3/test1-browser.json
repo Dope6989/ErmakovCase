@@ -1,0 +1,113 @@
+{
+  "profile": "test1",
+  "experiment": "play_2s_seek_to_last_3s_play_to_end",
+  "observedAt": "2026-12-28T12:30:15.901Z",
+  "before": {
+    "found": true,
+    "duration_s": 120,
+    "currentTime_s": 0,
+    "playedRanges_s": [],
+    "playedSeconds_s": 0,
+    "playedPct": 0,
+    "paused": true,
+    "ended": false,
+    "readyState": 4,
+    "playbackRate": 1,
+    "errorCode": null,
+    "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+  },
+  "afterOpening": {
+    "found": true,
+    "duration_s": 120,
+    "currentTime_s": 2.006213,
+    "playedRanges_s": [
+      {
+        "start": 0,
+        "end": 2.006213
+      }
+    ],
+    "playedSeconds_s": 2.006213,
+    "playedPct": 1.6718441666666664,
+    "paused": false,
+    "ended": false,
+    "readyState": 4,
+    "playbackRate": 1,
+    "errorCode": null,
+    "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+  },
+  "afterSeek": {
+    "found": true,
+    "duration_s": 120,
+    "currentTime_s": 117.18097,
+    "playedRanges_s": [
+      {
+        "start": 0,
+        "end": 2.010951
+      },
+      {
+        "start": 117,
+        "end": 117.18097
+      }
+    ],
+    "playedSeconds_s": 2.191921000000002,
+    "playedPct": 1.826600833333335,
+    "paused": false,
+    "ended": false,
+    "readyState": 4,
+    "playbackRate": 1,
+    "errorCode": null,
+    "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+  },
+  "afterEnd": {
+    "found": true,
+    "duration_s": 120,
+    "currentTime_s": 120,
+    "playedRanges_s": [
+      {
+        "start": 0,
+        "end": 2.010951
+      },
+      {
+        "start": 117,
+        "end": 120
+      }
+    ],
+    "playedSeconds_s": 5.010951,
+    "playedPct": 4.1757925,
+    "paused": true,
+    "ended": true,
+    "readyState": 4,
+    "playbackRate": 1,
+    "errorCode": null,
+    "source": "http://localhost:18080/pluginfile.php/20/mod_page/content/1/lecture.mp4"
+  },
+  "courseAfter": {
+    "url": "http://localhost:18080/course/view.php?id=3",
+    "relevant": [
+      "Лекция (видео)",
+      "Тест по лекции",
+      "Домашняя работа",
+      "Лекция (видео)",
+      "Done",
+      "Тест по лекции",
+      "To do",
+      "Домашняя работа",
+      "To do"
+    ],
+    "screenshot": "evidence/day3/test1-after-seek-course.png"
+  },
+  "overviewAfter": {
+    "url": "http://localhost:18080/my/",
+    "relevant": [
+      "Course progress:",
+      "33% complete"
+    ],
+    "screenshot": "evidence/day3/test1-after-seek-mycourses.png"
+  },
+  "screenshots": [
+    "evidence/day3/test1-after-seek-playing.png",
+    "evidence/day3/test1-ended.png",
+    "evidence/day3/test1-after-seek-course.png",
+    "evidence/day3/test1-after-seek-mycourses.png"
+  ]
+}

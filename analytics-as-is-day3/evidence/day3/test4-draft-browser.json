@@ -1,0 +1,52 @@
+{
+  "username": "test4",
+  "stage": "draft_saved",
+  "observedAt": "2026-12-28T12:31:06.818Z",
+  "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+  "relevantText": [
+    "Completion requirements:",
+    "Make a submission",
+    "Submit assignment",
+    "Edit submission",
+    "Remove submission",
+    "Submission status",
+    "Submission status",
+    "Submission status\tDraft (not submitted)",
+    "Grading status\tNot graded",
+    "File submissions",
+    "test4-answer.txt",
+    "Submission comments"
+  ],
+  "visibleButtons": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "value": "",
+      "text": "Collapse all"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "single_button6b325688be6a87",
+      "name": "",
+      "value": "",
+      "text": "Submit assignment"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "single_button6b325688be6a85",
+      "name": "",
+      "value": "",
+      "text": "Edit submission"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "single_button6b325688be6a86",
+      "name": "",
+      "value": "",
+      "text": "Remove submission"
+    }
+  ],
+  "screenshots": [],
+  "screenshot_note": "Черновик зафиксирован в этом JSON и в moodle-after-draft.json; старые снимки содержали прежнее имя файла ответа и в пересобранный комплект не включены."
+}
