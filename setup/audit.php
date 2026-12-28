@@ -36,7 +36,7 @@ foreach ($tracked as $cm) {
     $report['activities'][] = $row;
     $cmids[$cm->modname] = $cm->instance;
 }
-foreach (['teacher','anna','boris','seektest','worktest','quiztest'] as $name) {
+foreach (['teacher','anna','boris','seektest','worktest','quiztest','fulltest'] as $name) {
     $user = $DB->get_record('user',['username'=>$name,'mnethostid'=>$CFG->mnet_localhost_id]);
     if (!$user || !is_enrolled($context,$user,'',true)) {
         continue;
@@ -56,6 +56,21 @@ foreach (['teacher','anna','boris','seektest','worktest','quiztest'] as $name) {
             $row['submission'] = $DB->get_field('assign_submission','status',
                 ['assignment'=>$cmids['assign'],'userid'=>$user->id,'latest'=>1]) ?: null;
         }
+    }
+    if ($user->idnumber === 'lab-'.$name && in_array($name,['seektest','worktest','quiztest','fulltest'],true)
+            && isset($cmids['quiz'],$cmids['assign'])) {
+        $row['attempts'] = $DB->count_records('quiz_attempts', [
+            'quiz'=>$cmids['quiz'],'userid'=>$user->id,'preview'=>0,
+        ]);
+        $submission = $DB->get_field('assign_submission','id', [
+            'assignment'=>$cmids['assign'],'userid'=>$user->id,'latest'=>1,
+        ]);
+        $row['files'] = $submission ? (int)$DB->get_field('assignsubmission_file','numfiles',
+            ['submission'=>$submission]) : 0;
+        $assigned = $DB->get_field('assign_grades','grade', [
+            'assignment'=>$cmids['assign'],'userid'=>$user->id,
+        ], IGNORE_MULTIPLE);
+        $row['assignment_grade'] = is_numeric($assigned) && $assigned >= 0 ? (float)$assigned : null;
     }
     $report['users'][$name] = $row;
 }

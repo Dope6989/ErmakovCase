@@ -70,7 +70,7 @@ def setup(settings, task, source, capture=False):
         private.mkdir(mode=0o700,exist_ok=True)
         profiles = private / (settings['COMPOSE_PROJECT_NAME']+'-probes.json')
         if not profiles.exists():
-            values = {u:'Z8!k'+secrets.token_hex(18) for u in ('seektest','worktest','quiztest')}
+            values = {u:'Z8!k'+secrets.token_hex(18) for u in ('seektest','worktest','quiztest','fulltest')}
             fd = os.open(profiles,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
             with os.fdopen(fd,'w') as stream:
                 json.dump(values,stream)

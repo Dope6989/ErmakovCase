@@ -1,0 +1,238 @@
+{
+  "before": {
+    "utc": "2026-12-28T18:48:29.940Z",
+    "release": "5.3.2 (Build: 20261207)",
+    "url": "http://localhost:8090",
+    "course": "COURSE1",
+    "courseid": 2,
+    "activities": [
+      {
+        "cm": 2,
+        "type": "page",
+        "view": true,
+        "grade": false,
+        "mp4bytes": "808534"
+      },
+      {
+        "cm": 3,
+        "type": "quiz",
+        "view": false,
+        "grade": true,
+        "questions": 5,
+        "points": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "raw_total": 5,
+        "maximum": 5,
+        "gradebook_max": 5
+      },
+      {
+        "cm": 4,
+        "type": "assign",
+        "view": false,
+        "grade": false,
+        "submit": true
+      }
+    ],
+    "users": {
+      "seektest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "quiztest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "fulltest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "worktest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      }
+    }
+  },
+  "player": {
+    "duration": 120,
+    "ended": true,
+    "rate": 1,
+    "played": [
+      [
+        0,
+        2.019647
+      ],
+      [
+        117,
+        120
+      ]
+    ],
+    "seconds": 5.019647000000006
+  },
+  "draft": {
+    "lang": "ru",
+    "roles": [
+      "student"
+    ],
+    "page": 0,
+    "quiz": 0,
+    "assign": 0,
+    "percent": 0,
+    "score": null,
+    "submission": "draft",
+    "attempts": 0,
+    "files": 1,
+    "assignment_grade": null
+  },
+  "after": {
+    "utc": "2026-12-28T18:48:50.073Z",
+    "release": "5.3.2 (Build: 20261207)",
+    "url": "http://localhost:8090",
+    "course": "COURSE1",
+    "courseid": 2,
+    "activities": [
+      {
+        "cm": 2,
+        "type": "page",
+        "view": true,
+        "grade": false,
+        "mp4bytes": "808534"
+      },
+      {
+        "cm": 3,
+        "type": "quiz",
+        "view": false,
+        "grade": true,
+        "questions": 5,
+        "points": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "raw_total": 5,
+        "maximum": 5,
+        "gradebook_max": 5
+      },
+      {
+        "cm": 4,
+        "type": "assign",
+        "view": false,
+        "grade": false,
+        "submit": true
+      }
+    ],
+    "users": {
+      "seektest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 33.33,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "quiztest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 0,
+        "submission": null,
+        "attempts": 1,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "fulltest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 5,
+        "submission": null,
+        "attempts": 1,
+        "files": 0,
+        "assignment_grade": null
+      },
+      "worktest": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 1,
+        "percent": 33.33,
+        "score": null,
+        "submission": "submitted",
+        "attempts": 0,
+        "files": 1,
+        "assignment_grade": null
+      }
+    }
+  },
+  "download_matches": true
+}

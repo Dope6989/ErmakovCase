@@ -4,8 +4,9 @@ Z2,Вход и просмотр списка элементов без откр�
 Z3,Вход и просмотр списка элементов без открытия лекции,p5_student_03,0,,,0,0,evidence/day1/zero-progress/p5_student_03-mycourses.png
 E1,Открыть страницу без запуска видео,anna,0,0,0,1,33.3333,evidence/day2/anna-open-without-play.png; evidence/day2/anna-after-open-mycourses.png
 E2,Посмотреть ролик целиком,p5_student_03,0,120,100,1,33.3333,evidence/day2/p5_student_03-full-ended.png; evidence/day2/p5_student_03-after-full-mycourses.png
-E3,Перемотать к концу,seektest,,,,,,
-E4,Получить 0 из 5,quiztest,,,,,,
-E5,Сохранить черновик,worktest,,,,,,
-E6,Отправить файл после черновика,worktest,,,,,,
+E3,"Проиграть начало, перемотать к концу и доиграть",test1,0,5.010951,4.1757925,1,33.3333,evidence/day3/test1-browser.json; evidence/day3/test1-after-seek-mycourses.png
+E4,Получить 0 из 5,test2,0,,,1,33.3333,evidence/day3/test2-result.png
+E4b,Получить 5 из 5,test3,0,,,1,33.3333,evidence/day3/test3-result.png
+E5,Сохранить черновик,test4,0,,,0,0,evidence/day3/test4-draft-browser.json; evidence/day3/moodle-after-draft.json
+E6,Отправить файл после черновика,test4,0,,,1,33.3333,evidence/day3/test4-submitted.png
 E7,После E1 пройти тест и отправить файл без запуска видео,anna,,,,,,

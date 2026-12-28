@@ -1,5 +1,5 @@
 <?php
-// Три отдельных профиля только для измерений. Поле idnumber исключает совпадение с чужой записью.
+// Отдельные профили для измерений. Поле idnumber исключает совпадение с чужой записью.
 define('CLI_SCRIPT', true);
 require '/var/www/html/config.php';
 require_once $CFG->dirroot.'/user/lib.php';
@@ -17,7 +17,12 @@ if (count($methods)!==1) {
 $role = $DB->get_field('role','id',['shortname'=>'student'],MUST_EXIST);
 $secrets = json_decode(file_get_contents(__DIR__.'/probes.json'),true,512,JSON_THROW_ON_ERROR);
 $tx = $DB->start_delegated_transaction();
-foreach (['seektest'=>'Перемотка','worktest'=>'Задание','quiztest'=>'Тест'] as $name=>$label) {
+$labels = ['seektest'=>'Перемотка','worktest'=>'Задание','quiztest'=>'Тест'];
+// В прежних проектах остаются исходные три записи и их пароли.
+if (isset($secrets['fulltest'])) {
+    $labels['fulltest'] = 'Полный балл';
+}
+foreach ($labels as $name=>$label) {
     $old = $DB->get_record('user',['username'=>$name,'mnethostid'=>$CFG->mnet_localhost_id]);
     if ($old) {
         if ($old->idnumber!=='lab-'.$name || !is_enrolled($ctx,$old,'',true) ||
