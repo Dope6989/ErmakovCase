@@ -1,0 +1,166 @@
+{
+  "course_permissions": {
+    "time_utc": "2026-12-28T16:37:14+00:00",
+    "release": "5.3.2 (Build: 20261207)",
+    "course": "COURSE1",
+    "course_id": 2,
+    "showgrades": true,
+    "profiles": {
+      "teacher": {
+        "roles": [
+          "editingteacher"
+        ],
+        "permissions": {
+          "moodle/course:update": true,
+          "moodle/course:manageactivities": true,
+          "moodle/grade:view": false,
+          "moodle/grade:viewall": true,
+          "moodle/grade:edit": true,
+          "gradereport/grader:view": true,
+          "gradereport/user:view": true,
+          "report/progress:view": true
+        }
+      },
+      "anna": {
+        "roles": [
+          "student"
+        ],
+        "permissions": {
+          "moodle/course:update": false,
+          "moodle/course:manageactivities": false,
+          "moodle/grade:view": true,
+          "moodle/grade:viewall": false,
+          "moodle/grade:edit": false,
+          "gradereport/grader:view": false,
+          "gradereport/user:view": true,
+          "report/progress:view": false
+        }
+      },
+      "boris": {
+        "roles": [
+          "student"
+        ],
+        "permissions": {
+          "moodle/course:update": false,
+          "moodle/course:manageactivities": false,
+          "moodle/grade:view": true,
+          "moodle/grade:viewall": false,
+          "moodle/grade:edit": false,
+          "gradereport/grader:view": false,
+          "gradereport/user:view": true,
+          "report/progress:view": false
+        }
+      }
+    }
+  },
+  "browser_test": {
+    "started": "2026-12-28T16:39:01.230Z",
+    "sessions": {
+      "teacher": {
+        "course_http": 200,
+        "editing_control": true,
+        "grades_http": 200,
+        "report": "/grade/report/grader/index.php",
+        "shown_students": [
+          "anna",
+          "boris"
+        ]
+      },
+      "anna": {
+        "course_http": 200,
+        "editing_control": false,
+        "grades_http": 200,
+        "report": "/grade/report/user/index.php",
+        "shown_students": [
+          "anna"
+        ],
+        "group_http": 404,
+        "group_path": "/grade/report/grader/index.php",
+        "group_denied": true
+      },
+      "boris": {
+        "course_http": 200,
+        "editing_control": false,
+        "grades_http": 200,
+        "report": "/grade/report/user/index.php",
+        "shown_students": [
+          "boris"
+        ],
+        "group_http": 404,
+        "group_path": "/grade/report/grader/index.php",
+        "group_denied": true
+      }
+    },
+    "ended": "2026-12-28T16:39:32.356Z"
+  },
+  "teacher_screenshot_utc": "2026-12-28T16:39:54.375Z",
+  "denial_text": "Извините, но у Вас нет прав делать это (Просматривать отчет оценщика)",
+  "audit": {
+    "command": "python lab.py audit",
+    "identical_before_and_after": true,
+    "before": {
+      "teacher": {
+        "lang": "ru",
+        "roles": [
+          "editingteacher"
+        ]
+      },
+      "anna": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null
+      },
+      "boris": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null
+      }
+    },
+    "after": {
+      "teacher": {
+        "lang": "ru",
+        "roles": [
+          "editingteacher"
+        ]
+      },
+      "anna": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null
+      },
+      "boris": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null
+      }
+    }
+  }
+}
