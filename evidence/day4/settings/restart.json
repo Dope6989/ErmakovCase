@@ -1,0 +1,310 @@
+{
+  "project": "moodle-case-settings",
+  "source_revision": "633c365",
+  "steps": [
+    "python lab.py stop",
+    "python lab.py up"
+  ],
+  "before": {
+    "observed_utc": "2026-12-29T05:40:05.063+00:00",
+    "services": {
+      "mailpit": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:39:12.418533668Z"
+      },
+      "moodle": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:39:17.825025947Z"
+      },
+      "postgres": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:39:12.146838362Z"
+      }
+    },
+    "http": {
+      "Moodle": 200,
+      "Mailpit": 200
+    },
+    "settings": [
+      "Moodle 5.3.2 (Build: 20261207) / 2026-12-29 05:40:04 UTC",
+      "[OK] Установлен пакет ru",
+      "[OK] Основной язык сайта — ru",
+      "[OK] Автовыбор языка браузера выключен",
+      "[OK] Язык администратора — ru",
+      "[OK] Профиль teacher существует, язык — ru",
+      "[OK] Профиль anna существует, язык — ru",
+      "[OK] Профиль boris существует, язык — ru",
+      "[OK] Отслеживание выполнения включено на сайте",
+      "[OK] Отслеживание выполнения включено в COURSE1",
+      "[OK] COURSE1 не навязывает другой язык",
+      "[OK] SMTP-сервер Moodle — mailpit:1025",
+      "[OK] Без логина и пароля SMTP",
+      "[OK] Шифрование SMTP в учебной сети выключено",
+      "[OK] Нет запрета и перенаправления писем",
+      "[OK] Из Moodle получено приветствие SMTP 220 от mailpit:1025",
+      "Ошибок: 0. Контрольное письмо не отправлялось."
+    ],
+    "audit": {
+      "release": "5.3.2 (Build: 20261207)",
+      "url": "http://localhost:8080",
+      "course": "COURSE1",
+      "courseid": 2,
+      "language": "ru",
+      "completion": true,
+      "mailpit": true,
+      "activities": [
+        {
+          "cm": 2,
+          "type": "page",
+          "view": true,
+          "grade": false,
+          "mp4bytes": "541382"
+        },
+        {
+          "cm": 3,
+          "type": "quiz",
+          "view": false,
+          "grade": true,
+          "questions": 5
+        },
+        {
+          "cm": 4,
+          "type": "assign",
+          "view": false,
+          "grade": false,
+          "submit": true
+        }
+      ],
+      "users": {
+        "teacher": {
+          "lang": "ru",
+          "roles": [
+            "editingteacher"
+          ]
+        },
+        "anna": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 0,
+          "percent": 0,
+          "score": null,
+          "submission": null
+        },
+        "boris": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 0,
+          "percent": 0,
+          "score": null,
+          "submission": null
+        }
+      }
+    }
+  },
+  "stopped": {
+    "observed_utc": "2026-12-29T05:40:08.527+00:00",
+    "services": {
+      "mailpit": {
+        "state": "exited",
+        "health": "",
+        "started_utc": "2026-12-29T05:39:12.418533668Z",
+        "stopped_utc": "2026-12-29T05:40:08.238005828Z",
+        "exit_code": 0
+      },
+      "moodle": {
+        "state": "exited",
+        "health": "",
+        "started_utc": "2026-12-29T05:39:17.825025947Z",
+        "stopped_utc": "2026-12-29T05:40:07.64548498Z",
+        "exit_code": 143
+      },
+      "postgres": {
+        "state": "exited",
+        "health": "",
+        "started_utc": "2026-12-29T05:39:12.146838362Z",
+        "stopped_utc": "2026-12-29T05:40:07.971331093Z",
+        "exit_code": 0
+      }
+    }
+  },
+  "after": {
+    "observed_utc": "2026-12-29T05:40:47.550+00:00",
+    "services": {
+      "mailpit": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:40:09.376264982Z"
+      },
+      "moodle": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:40:15.138506206Z"
+      },
+      "postgres": {
+        "state": "running",
+        "health": "healthy",
+        "started_utc": "2026-12-29T05:40:09.512293108Z"
+      }
+    },
+    "http": {
+      "Moodle": 200,
+      "Mailpit": 200
+    },
+    "settings": [
+      "Moodle 5.3.2 (Build: 20261207) / 2026-12-29 05:40:46 UTC",
+      "[OK] Установлен пакет ru",
+      "[OK] Основной язык сайта — ru",
+      "[OK] Автовыбор языка браузера выключен",
+      "[OK] Язык администратора — ru",
+      "[OK] Профиль teacher существует, язык — ru",
+      "[OK] Профиль anna существует, язык — ru",
+      "[OK] Профиль boris существует, язык — ru",
+      "[OK] Отслеживание выполнения включено на сайте",
+      "[OK] Отслеживание выполнения включено в COURSE1",
+      "[OK] COURSE1 не навязывает другой язык",
+      "[OK] SMTP-сервер Moodle — mailpit:1025",
+      "[OK] Без логина и пароля SMTP",
+      "[OK] Шифрование SMTP в учебной сети выключено",
+      "[OK] Нет запрета и перенаправления писем",
+      "[OK] Из Moodle получено приветствие SMTP 220 от mailpit:1025",
+      "Ошибок: 0. Контрольное письмо не отправлялось."
+    ],
+    "audit": {
+      "release": "5.3.2 (Build: 20261207)",
+      "url": "http://localhost:8080",
+      "course": "COURSE1",
+      "courseid": 2,
+      "language": "ru",
+      "completion": true,
+      "mailpit": true,
+      "activities": [
+        {
+          "cm": 2,
+          "type": "page",
+          "view": true,
+          "grade": false,
+          "mp4bytes": "541382"
+        },
+        {
+          "cm": 3,
+          "type": "quiz",
+          "view": false,
+          "grade": true,
+          "questions": 5
+        },
+        {
+          "cm": 4,
+          "type": "assign",
+          "view": false,
+          "grade": false,
+          "submit": true
+        }
+      ],
+      "users": {
+        "teacher": {
+          "lang": "ru",
+          "roles": [
+            "editingteacher"
+          ]
+        },
+        "anna": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 0,
+          "percent": 0,
+          "score": null,
+          "submission": null
+        },
+        "boris": {
+          "lang": "ru",
+          "roles": [
+            "student"
+          ],
+          "page": 0,
+          "quiz": 0,
+          "assign": 0,
+          "percent": 0,
+          "score": null,
+          "submission": null
+        }
+      }
+    }
+  },
+  "settings_equal_excluding_time": true,
+  "course_audit_identical": true,
+  "mailpit": {
+    "command": "python lab.py letter",
+    "started_utc": "2026-12-29T05:40:57.479+00:00",
+    "finished_utc": "2026-12-29T05:40:58.202+00:00",
+    "messages_before": 0,
+    "messages_after": 1,
+    "matching_new": 1,
+    "id_day2": "2jRnBConosmsJzTIxraeGw",
+    "id": "03sUfhhtALL7FsphnPjreg",
+    "created_utc": "2026-12-29T05:40:58.172Z",
+    "created_local": "2026-12-29T09:40:58.172+04:00",
+    "date_header_utc": "2026-12-29T05:40:58Z",
+    "to": [
+      "anna@example.com"
+    ],
+    "subject": "[moodle] COURSE1 — проверка почты Moodle",
+    "text": "Анна, это тестовое письмо из учебного курса. Получение письма в Mailpit подтверждает работу локальной почты.",
+    "cc": [],
+    "bcc": [],
+    "inbox_check": "Mailpit подтвердил тему, текст и получателя anna@example.com. Время: 2026-12-29T05:40:58.172Z"
+  },
+  "browser": {
+    "accept_language": "en-US,en;q=0.9",
+    "profiles": {
+      "anna": {
+        "time_utc": "2026-12-29T05:41:25.896Z",
+        "login_lang": "ru",
+        "dashboard_lang": "ru",
+        "menu": "Личный кабинет",
+        "http": 200
+      },
+      "boris": {
+        "time_utc": "2026-12-29T05:41:29.578Z",
+        "login_lang": "ru",
+        "dashboard_lang": "ru",
+        "menu": "Личный кабинет",
+        "http": 200
+      },
+      "teacher": {
+        "time_utc": "2026-12-29T05:41:31.717Z",
+        "login_lang": "ru",
+        "dashboard_lang": "ru",
+        "menu": "Личный кабинет",
+        "http": 200
+      },
+      "admin": {
+        "time_utc": "2026-12-29T05:41:33.931Z",
+        "login_lang": "ru",
+        "dashboard_lang": "ru",
+        "menu": "Личный кабинет",
+        "http": 200
+      }
+    }
+  },
+  "final_check": {
+    "time_utc": "2026-12-29T05:41:47.542+00:00",
+    "audit_matches_before": true,
+    "matching_control_letters": 1,
+    "mailbox_total": 1
+  }
+}
