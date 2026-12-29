@@ -97,5 +97,6 @@ Moodle, скриншоты и подтверждение доставки пис
 Результаты четвёртого дня
   2. Язык и почта           areas/devops-settings/Day4.md
   5. Опыт E7, шкала курса   areas/analytics-as-is/Day4.md
+  7. Расхождения и смета    areas/analytics-gap/day-04-gap-analysis.md
   8. Схема расширения       areas/analytics-architecture/Day4.md
   9. Пригодность и оценка   areas/analytics-estimation/Day4.md

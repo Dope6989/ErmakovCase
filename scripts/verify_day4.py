@@ -157,10 +157,13 @@ def observations():
               'выгрузку Moodle для ' + key)
 
 
+def markdown_rows(path):
+    return [[s.strip() for s in line.strip('|').split('|')]
+            for line in (ROOT / path).read_text(encoding='utf-8').splitlines() if line.startswith('|')]
+
+
 def estimates(hours):
-    path = ROOT / 'areas/analytics-estimation/Day4.md'
-    table = [[s.strip() for s in line.strip('|').split('|')]
-             for line in path.read_text(encoding='utf-8').splitlines() if line.startswith('|')]
+    table = markdown_rows('areas/analytics-estimation/Day4.md')
     for key in ('W1–W8', 'W1–W9', 'W9'):
         values, = [tuple(map(int, row[2:])) for row in table if len(row) == 5 and row[1] == key]
         check(values == hours[key], 'оценку ' + key)
@@ -173,8 +176,32 @@ def estimates(hours):
     check(codes == [f'W{k}' for k in range(1, 10)], 'состав работ по схеме интеграции')
 
 
+def gap(hours):
+    requirements = [r['ID'] for r in rows('areas/analytics-to-be/requirements.csv')]
+    works = {r['ID']: r['Требования'].split() for r in rows('areas/analytics-estimation/estimate.csv')}
+    matrix = rows('areas/analytics-gap/gap.csv')
+    table = markdown_rows('areas/analytics-gap/day-04-gap-analysis.md')
+    check([r['ID'] for r in matrix] == requirements == [f'R{i}' for i in range(1, 8)],
+          'перечень требований R1–R7')
+    for row in matrix:
+        key = row['ID']
+        expected = [code for code, ids in works.items() if key in ids]
+        summary, = [r for r in table if r[0].startswith(key + '.')]
+        check(row['Работы W'].split() == summary[-1].split() == expected, 'работы для ' + key)
+        for ref in row['Доказательство'].split(' | '):
+            check((ROOT / ref.partition('#')[0]).is_file(), 'ссылку в матрице для ' + key)
+    for key, effort in hours.items():
+        line, = [r for r in table if r[0] == key]
+        check(tuple(map(int, line[3:])) == effort, 'часы в матрице для ' + key)
+        if key in works:
+            check(line[2].split() == works[key] and set(works[key]) <= set(requirements),
+                  'требования в смете для ' + key)
+
+
 def verify_day_four(hours):
     settings()
     observations()
     estimates(hours)
-    print('Сверены перезапуск, язык, письмо, опыт E7 и смета. При 0 с воспроизведения зачтены 3 из 3 элементов.')
+    gap(hours)
+    print('Сверены перезапуск, язык, письмо, опыт E7, матрица R1–R7 и смета W1–W9.')
+    print('При 0 с воспроизведения зачтены 3 из 3 элементов.')

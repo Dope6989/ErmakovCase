@@ -22,7 +22,7 @@
 
 [Скачать бэклог в Excel](https://raw.githubusercontent.com/Dope6989/ErmakovCase/main/back-tracker.xlsx) · [Файл в репозитории](back-tracker.xlsx)
 
-**Выполнено 31 из 36 задач (86%).** За четвёртый день готовы 4 из 9 задач. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
+**Выполнено 32 из 36 задач (89%).** За четвёртый день готовы 5 из 9 задач. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
 
 ## Материалы четвёртого дня
 
@@ -30,6 +30,7 @@
 |---|---|---|
 | 2 | [Язык и почта после перезапуска](areas/devops-settings/Day4.md) | [Кабинет Анны](evidence/day4/settings/language.png) · [Новое письмо](evidence/day4/settings/mailpit.png) · [Протокол](evidence/day4/settings/restart.json) |
 | 5 | [100% курса без запуска видео](areas/analytics-as-is/Day4.md) | [Шаги опыта E7](areas/analytics-as-is/day4-observations.csv) · [Карточка 66%](evidence/day4/recheck-student-quiz.png) · [Отчёт преподавателя](evidence/day4/recheck-teacher-quiz.png) · [Повторная проверка](evidence/day4/recheck.json) |
+| 7 | [Расхождения и объём доработок](areas/analytics-gap/day-04-gap-analysis.md) | [Матрица R1–R7 с доказательствами](areas/analytics-gap/gap.csv) · [Работы W1–W9](areas/analytics-estimation/estimate.csv) |
 | 8 | [Схема интеграции и границы расширения](areas/analytics-architecture/Day4.md) | [Назначение и доступ](areas/analytics-architecture/Day2.md) · [Сбои, повторная отправка и отзыв доступа](areas/analytics-architecture/Day3.md) |
 | 9 | [Пригодность Moodle и оценка доработок](areas/analytics-estimation/Day4.md) | [Смета W1–W9](areas/analytics-estimation/estimate.csv) · [Расчёт двух вариантов](areas/analytics-estimation/Day3.md) |
 
