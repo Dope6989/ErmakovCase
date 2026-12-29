@@ -400,6 +400,12 @@ def verify():
         verify_day_three(hours)
     except (ValueError, KeyError, TypeError, IndexError, OSError, StopIteration, csv.Error) as error:
         raise SystemExit('День 3. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
+    print('День 4. Настройки после запуска, отчёт преподавателя, шкала студента и трудозатраты.')
+    from scripts.verify_day4 import verify_day_four
+    try:
+        verify_day_four(hours)
+    except (ValueError, KeyError, TypeError, IndexError, OSError, StopIteration, csv.Error) as error:
+        raise SystemExit('День 4. ' + (str(error) or 'Нет нужной строки в журнале.')) from error
     print('Предварительные данные из evidence/baseline/.')
     validate(load('baseline'))
     experiments()

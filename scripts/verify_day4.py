@@ -1,0 +1,180 @@
+"""Сверка данных четвёртого дня без подключения к Moodle и видеопорталу."""
+import json
+from datetime import datetime
+from pathlib import Path
+
+from scripts.status import control_letter
+from scripts.verify_day3 import check, rows
+
+ROOT = Path(__file__).resolve().parents[1]
+DAY = ROOT / 'evidence/day4'
+ITEMS = ('page', 'quiz', 'assign')
+
+
+def read(name):
+    return json.loads((DAY / (name + '.json')).read_bytes())
+
+
+def stamp(value):
+    return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+
+def settings():
+    record = read('settings/restart')
+    before, stopped, after = (record[k] for k in ('before', 'stopped', 'after'))
+    for part in (before, after):
+        services = part['services']
+        check(set(services) == {'mailpit', 'moodle', 'postgres'}
+              and all(s['state'] == 'running' and s['health'] == 'healthy' for s in services.values())
+              and part['http'] == {'Moodle': 200, 'Mailpit': 200}, 'сервисы при перезапуске')
+    check(set(stopped['services']) == set(before['services']), 'список остановленных сервисов')
+    for name in before['services']:
+        off = stopped['services'][name]
+        check(off['state'] == 'exited' and before['services'][name]['started_utc'] == off['started_utc']
+              < off['stopped_utc'] < after['services'][name]['started_utc'], 'перезапуск ' + name)
+    check(before['settings'][1:] == after['settings'][1:]
+          and sum(s.startswith('[OK]') for s in after['settings']) == 15
+          and before['audit'] == after['audit'] and after['audit']['language'] == 'ru'
+          and after['audit']['completion'] and after['audit']['mailpit'], 'сохранность настроек и курса')
+    profiles = record['browser']['profiles']
+    check(set(profiles) == {'admin', 'teacher', 'anna', 'boris'}
+          and record['browser']['accept_language'].startswith('en')
+          and all(p['http'] == 200 and p['login_lang'] == p['dashboard_lang'] == 'ru'
+                  and p['menu'] == 'Личный кабинет' for p in profiles.values()), 'язык четырёх профилей')
+    mail = record['mailpit']
+    previous = read('../day2/settings-mailpit')['mailpit']['id']
+    received = stamp(mail['created_utc'])
+    check(mail['messages_before'] == 0 and mail['messages_after'] == mail['matching_new'] == 1
+          and mail['id'] and mail['id'] != previous == mail['id_day2'] and not mail['cc'] and not mail['bcc']
+          and control_letter(mail['subject'], mail['to'], mail['text'])
+          and stamp(after['observed_utc']) <= stamp(mail['started_utc']) <= received <= stamp(mail['finished_utc'])
+          and received == stamp(mail['created_local']), 'новое письмо после перезапуска')
+
+
+def marks(report, name):
+    row, = [r for r in report['rows'] if name + '@example.com' in r['text'].split()]
+    icons = [im['src'].rsplit('/', 1)[-1] for cell in row['cells'] for im in cell['images']]
+    check(len(icons) == 3 and set(icons) <= {'completion-auto-y', 'completion-auto-n'},
+          'значки выполнения в отчёте преподавателя для ' + name)
+    return [int(icon.endswith('-y')) for icon in icons]
+
+
+def compare(stage, flags, score, status):
+    user = stage['moodle']
+    check(stage['teacher'] == flags == [user[k] for k in ITEMS]
+          and stage['student'] == 100 * sum(flags) // 3 and user['percent'] == round(100 * sum(flags) / 3, 2)
+          and user['score'] == score and user['submission'] == status, 'отчёт, карточку и контрольный замер')
+
+
+def observations():
+    evidence = read('browser-day4-observations')
+    anna = evidence['anna']
+    initial = read('../day2/moodle-day2-state')
+    source = read('moodle-day4-state')
+    people = {user['username']: user for user in source['profiles']}
+    original = next(row for row in initial['profiles'] if row['username'] == 'anna')
+    prior = read('../day3/moodle-after-submit')
+    check(initial['course'] == source['course'] == prior['course'] and source['course']['shortname'] == 'COURSE1'
+          and source['tracked_items_total'] == 3 and set(people) == {'anna', 'test1', 'test2', 'test3', 'test4'}
+          and original['userid'] == people['anna']['userid']
+          and original['activity_states'][0] == people['anna']['activity_states'][0]
+          and all(people[p['username']]['activity_states'] == p['activity_states'] for p in prior['profiles']),
+          'связь отметок с опытами E1 и E3–E6')
+    player = next(r['playerAfterOpen'] for r in read('../day2/browser-day2-observations') if r['profile'] == 'anna')
+    check(not player['playedRanges_s'] and player['playedSeconds_s'] == 0 and player['paused']
+          and not anna['lecturePageOpenedInDay4Session'] and len(anna['visitedPages']) == 8
+          and anna['videoElementsSeenInDay4Session'] == anna['player_time_s_in_day4_session'] == 0
+          and all(not p['videoElements'] and '/mod/page/' not in p['url'] for p in anna['visitedPages']),
+          'отсутствие повторного открытия лекции и воспроизведения')
+    # В первом опыте на этапе 66% есть карточка, но нет снимка отчёта. Сверяем время с Moodle.
+    before, middle, after = [stamp(s['observedAt']) for s in anna['scales']]
+    completed = {a['modname']: stamp(a['timemodified_utc']) for a in people['anna']['activity_states']}
+    attempt, = people['anna']['quiz_attempts']
+    check(completed['page'] < before < completed['quiz'] <= middle < stamp(anna['draft']['observedAt'])
+          < completed['assign'] <= after and attempt['state'] == 'finished' and attempt['sumgrades'] == 5,
+          'порядок зачёта страницы, теста и отправки работы в E7')
+    work, = people['anna']['assignment_submissions']
+    attachment, = work['files']
+    check(work['status'] == 'submitted' and attachment['filename'] == 'anna-answer.txt'
+          and attachment['filesize'] == (DAY / 'anna-answer.txt').stat().st_size
+          and any('Draft (not submitted)' in x for x in anna['draft']['relevant']), 'черновик и файл Анны')
+
+    brief, = [r for r in rows('areas/analytics-as-is/observations.csv') if r['Опыт'] == 'E7']
+    check(brief['Профиль'] == 'anna' and float(brief['Курс до (%)']) == original['computed_course_progress_pct']
+          and float(brief['Воспроизведено (с)']) == float(brief['Доля ролика (%)']) == 0
+          and int(brief['Отметка элемента']) == 1 and float(brief['Курс после (%)']) == 100, 'строку E7')
+    records = rows('areas/analytics-as-is/day4-observations.csv')
+    cards = anna['scales'] + evidence['studentScales']
+    check(len(records) == len(cards) == 7, 'семь наблюдений за четвёртый день')
+    control = read('recheck')
+    stages = control['stages']
+    check([s['name'] for s in stages] == ['initial', 'page', 'quiz', 'draft', 'submitted']
+          and control['lecture_visits'] == 1 and control['play_events'] == 0 and control['download_matches']
+          and control['player'] == {'duration': 120, 'time': 0, 'paused': True, 'played': [], 'error': None}
+          and control['initial'] == stages[0]['moodle'] and control['course'] == source['course']['shortname']
+          and stamp(control['started']) < stamp(control['finished']), 'непрерывный проход E7 с нуля')
+    compare(stages[0], [0, 0, 0], None, None)
+    compare(stages[3], [1, 1, 0], 5, 'draft')
+
+    reports = evidence['teacherReports']
+    controls = control['controls']
+    cases = [
+        ('D4-0', 'anna', stages[1], [1, 0, 0], None, None),
+        ('D4-1', 'anna', stages[2], [1, 1, 0], 5, None),
+        ('D4-2', 'anna', stages[4], [1, 1, 1], 5, 'submitted'),
+        ('D4-T1', 'test1', controls['seektest'], [1, 0, 0], None, None),
+        ('D4-T2', 'test2', controls['quiztest'], [0, 1, 0], 0, None),
+        ('D4-T3', 'test3', controls['fulltest'], [0, 1, 0], 5, None),
+        ('D4-T4', 'test4', controls['worktest'], [0, 0, 1], None, 'submitted'),
+    ]
+    for row, card, (key, name, measured, flags, score, status) in zip(records, cards, cases):
+        compare(measured, flags, score, status)
+        total = sum(flags)
+        pct = round(100 * total / 3, 4)
+        display = f'{100 * total // 3}% complete'
+        check(key == row['exp_id'] and name == row['profile'] == card['username']
+              and [int(row[k + '_completion']) for k in ('page', 'quiz', 'assignment')] == flags
+              and (float(row['quiz_grade']) if row['quiz_grade'] else None) == score
+              and (row['assignment_status'] or None) == status
+              and int(row['items_completed']) == total and int(row['items_total']) == 3
+              and float(row['moodle_course_progress_pct']) == pct
+              and row['mycourses_display'] == display and display in card['relevant']
+              and (ROOT / card['screenshot']).is_file(), 'таблицу и карточку ' + key)
+        if name == 'anna':
+            check(row['player_time_day4_s'] == row['video_elements_seen'] == '0', 'плеер в ' + key)
+        if key == 'D4-1':
+            check(row['teacher_report_matches'] == 'not_captured', 'источник промежуточного отчёта')
+            continue
+        if key != 'D4-2':
+            check(marks(reports['before'], name) == flags, 'первый отчёт для ' + name)
+        if key != 'D4-0':
+            check(marks(reports['after'], name) == flags, 'второй отчёт для ' + name)
+        user = original if key == 'D4-0' else people[name]
+        states = {a['modname']: a['completion_state'] for a in user['activity_states']}
+        check(row['teacher_report_matches'] == 'yes' and [states[k] for k in ITEMS] == flags
+              and user['tracked_items_completed'] == total and user['tracked_items_total'] == 3
+              and user['computed_course_progress_pct'] == pct and user['quiz_grade'] == score,
+              'выгрузку Moodle для ' + key)
+
+
+def estimates(hours):
+    path = ROOT / 'areas/analytics-estimation/Day4.md'
+    table = [[s.strip() for s in line.strip('|').split('|')]
+             for line in path.read_text(encoding='utf-8').splitlines() if line.startswith('|')]
+    for key in ('W1–W8', 'W1–W9', 'W9'):
+        values, = [tuple(map(int, row[2:])) for row in table if len(row) == 5 and row[1] == key]
+        check(values == hours[key], 'оценку ' + key)
+    codes = []
+    for row in table:
+        if len(row) == 3 and row[0].startswith('W'):
+            group = row[0].split(' и ')
+            codes.extend(group)
+            check(int(row[2]) == sum(hours[k][1] for k in group), 'смету для ' + row[0])
+    check(codes == [f'W{k}' for k in range(1, 10)], 'состав работ по схеме интеграции')
+
+
+def verify_day_four(hours):
+    settings()
+    observations()
+    estimates(hours)
+    print('Сверены перезапуск, язык, письмо, опыт E7 и смета. При 0 с воспроизведения зачтены 3 из 3 элементов.')

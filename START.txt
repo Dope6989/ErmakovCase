@@ -41,7 +41,7 @@ Moodle           http://localhost:8080
 Без запуска Docker
   python3 lab.py verify
 
-Команда сверяет результаты трёх дней, исходные замеры и оценки трудозатрат.
+Команда сверяет сохранённые результаты за четыре дня, исходные замеры и оценки трудозатрат.
 При этой проверке новые письма не отправляются.
 Для запуска 16 примеров программы на C с GCC или Clang выполните
   python3 semester-1/run_cases.py
@@ -54,6 +54,8 @@ Moodle, скриншоты и подтверждение доставки пис
 В evidence/day3/ лежат замеры перемотки, теста, черновика и отправки.
 В evidence/day3/docker/ сохранены данные о смене порта с 8080 на 8090.
 В evidence/day3/settings/ показан доступ к журналу в трёх сеансах.
+В evidence/day4/ сохранены наблюдения E7 и сверка двух кабинетов.
+В evidence/day4/settings/ лежит протокол проверки языка и письма после запуска.
 В evidence/baseline/ лежат прежние опыты с локальным MP4. Подключение
 к внешнему видеопорталу на этих стендах не проверялось.
 
@@ -91,3 +93,9 @@ Moodle, скриншоты и подтверждение доставки пис
   7. Варианты решения       areas/analytics-gap/day-03-gap-analysis.md
   8. Сбои и отзыв доступа   areas/analytics-architecture/Day3.md
   9. Два варианта шкалы     areas/analytics-estimation/Day3.md
+
+Результаты четвёртого дня
+  2. Язык и почта           areas/devops-settings/Day4.md
+  5. Опыт E7, шкала курса   areas/analytics-as-is/Day4.md
+  8. Схема расширения       areas/analytics-architecture/Day4.md
+  9. Пригодность и оценка   areas/analytics-estimation/Day4.md
