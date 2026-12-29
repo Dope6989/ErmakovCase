@@ -9,4 +9,4 @@ E4,Получить 0 из 5,test2,0,,,1,33.3333,evidence/day3/test2-result.png
 E4b,Получить 5 из 5,test3,0,,,1,33.3333,evidence/day3/test3-result.png
 E5,Сохранить черновик,test4,0,,,0,0,evidence/day3/test4-draft-browser.json; evidence/day3/moodle-after-draft.json
 E6,Отправить файл после черновика,test4,0,,,1,33.3333,evidence/day3/test4-submitted.png
-E7,После E1 пройти тест и отправить файл без запуска видео,anna,,,,,,
+E7,После E1 пройти тест и отправить файл без запуска видео,anna,33.3333,0,0,1,100,evidence/day4/browser-day4-observations.json; evidence/day4/moodle-day4-state.json; evidence/day4/anna-step2-after-quiz-and-assignment-mycourses.png; evidence/day4/teacher-activity-report-after.png

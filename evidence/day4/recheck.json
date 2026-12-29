@@ -1,0 +1,235 @@
+{
+  "course": "COURSE1",
+  "courseid": 2,
+  "release": "5.3.2 (Build: 20261207)",
+  "started": "2026-12-29T08:26:10.055Z",
+  "initial": {
+    "lang": "ru",
+    "roles": [
+      "student"
+    ],
+    "page": 0,
+    "quiz": 0,
+    "assign": 0,
+    "percent": 0,
+    "score": null,
+    "submission": null
+  },
+  "play_events": 0,
+  "lecture_visits": 1,
+  "stages": [
+    {
+      "name": "initial",
+      "utc": "2026-12-29T08:26:18.370Z",
+      "student": 0,
+      "teacher": [
+        0,
+        0,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 0,
+        "score": null,
+        "submission": null
+      }
+    },
+    {
+      "name": "page",
+      "utc": "2026-12-29T08:26:23.099Z",
+      "student": 33,
+      "teacher": [
+        1,
+        0,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 33.33,
+        "score": null,
+        "submission": null
+      }
+    },
+    {
+      "name": "quiz",
+      "utc": "2026-12-29T08:26:31.944Z",
+      "student": 66,
+      "teacher": [
+        1,
+        1,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 66.67,
+        "score": 5,
+        "submission": null
+      }
+    },
+    {
+      "name": "draft",
+      "utc": "2026-12-29T08:26:37.660Z",
+      "student": 66,
+      "teacher": [
+        1,
+        1,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 66.67,
+        "score": 5,
+        "submission": "draft"
+      }
+    },
+    {
+      "name": "submitted",
+      "utc": "2026-12-29T08:26:42.112Z",
+      "student": 100,
+      "teacher": [
+        1,
+        1,
+        1
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 1,
+        "assign": 1,
+        "percent": 100,
+        "score": 5,
+        "submission": "submitted"
+      }
+    }
+  ],
+  "player": {
+    "duration": 120,
+    "paused": true,
+    "time": 0,
+    "error": null,
+    "played": []
+  },
+  "download_matches": true,
+  "controls": {
+    "seektest": {
+      "student": 33,
+      "teacher": [
+        1,
+        0,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 1,
+        "quiz": 0,
+        "assign": 0,
+        "percent": 33.33,
+        "score": null,
+        "submission": null,
+        "attempts": 0,
+        "files": 0,
+        "assignment_grade": null
+      }
+    },
+    "quiztest": {
+      "student": 33,
+      "teacher": [
+        0,
+        1,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 0,
+        "submission": null,
+        "attempts": 1,
+        "files": 0,
+        "assignment_grade": null
+      }
+    },
+    "fulltest": {
+      "student": 33,
+      "teacher": [
+        0,
+        1,
+        0
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 1,
+        "assign": 0,
+        "percent": 33.33,
+        "score": 5,
+        "submission": null,
+        "attempts": 1,
+        "files": 0,
+        "assignment_grade": null
+      }
+    },
+    "worktest": {
+      "student": 33,
+      "teacher": [
+        0,
+        0,
+        1
+      ],
+      "moodle": {
+        "lang": "ru",
+        "roles": [
+          "student"
+        ],
+        "page": 0,
+        "quiz": 0,
+        "assign": 1,
+        "percent": 33.33,
+        "score": null,
+        "submission": "submitted",
+        "attempts": 0,
+        "files": 1,
+        "assignment_grade": null
+      }
+    }
+  },
+  "finished": "2026-12-29T08:26:57.263Z"
+}

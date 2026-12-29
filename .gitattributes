@@ -3,6 +3,7 @@
 *.php text eol=lf
 *.json text eol=lf
 *.csv text eol=lf
+evidence/day*/*-answer.txt text eol=lf
 *.yml text eol=lf
 *.mp4 binary
 *.png binary

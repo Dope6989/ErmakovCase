@@ -1,0 +1,911 @@
+{
+  "startedAt": "2026-12-29T08:00:48.998Z",
+  "baseUrl": "http://localhost:18080",
+  "teacherReports": {
+    "before": {
+      "label": "before",
+      "url": "http://localhost:18080/report/progress/index.php?course=3",
+      "title": "Completion conditions | moodle",
+      "observedAt": "2026-12-29T08:00:56.919Z",
+      "screenshot": "evidence/day4/teacher-activity-report-before.png",
+      "relevantLines": [
+        "Учебный курс COURSE1",
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Учебный курс COURSE1",
+        "Course",
+        "Activity completion",
+        "Include",
+        "All activities and resources",
+        "Order in course",
+        "First name / Last name\tEmail address\tЛекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Анна Внимательная\tanna@example.com",
+        "Участник Ноль\ttest2@example.com",
+        "Участник Перемотка\ttest1@example.com",
+        "Участник Пятый\tp5_student_03@example.com",
+        "Участник Пять\ttest3@example.com",
+        "Борис Торопливый\tboris@example.com",
+        "Участник Черновик\ttest4@example.com"
+      ],
+      "rows": [
+        {
+          "text": "Анна Внимательная anna@example.com",
+          "cells": [
+            {
+              "text": "anna@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Анна Внимательная, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "title": "Анна Внимательная, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Анна Внимательная, Тест по лекции: Not completed ",
+                  "title": "Анна Внимательная, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Анна Внимательная, Домашняя работа: Not completed ",
+                  "title": "Анна Внимательная, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Ноль test2@example.com",
+          "cells": [
+            {
+              "text": "test2@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Ноль, Лекция (видео): Not completed ",
+                  "title": "Участник Ноль, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Ноль, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Ноль, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Ноль, Домашняя работа: Not completed ",
+                  "title": "Участник Ноль, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Перемотка test1@example.com",
+          "cells": [
+            {
+              "text": "test1@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Перемотка, Лекция (видео): Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Перемотка, Лекция (видео): Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Перемотка, Тест по лекции: Not completed ",
+                  "title": "Участник Перемотка, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Перемотка, Домашняя работа: Not completed ",
+                  "title": "Участник Перемотка, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Пятый p5_student_03@example.com",
+          "cells": [
+            {
+              "text": "p5_student_03@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Пятый, Лекция (видео): Completed Sunday, 27 December 2026, 9:12 AM",
+                  "title": "Участник Пятый, Лекция (видео): Completed Sunday, 27 December 2026, 9:12 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пятый, Тест по лекции: Not completed ",
+                  "title": "Участник Пятый, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пятый, Домашняя работа: Not completed ",
+                  "title": "Участник Пятый, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Пять test3@example.com",
+          "cells": [
+            {
+              "text": "test3@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пять, Лекция (видео): Not completed ",
+                  "title": "Участник Пять, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Пять, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Пять, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пять, Домашняя работа: Not completed ",
+                  "title": "Участник Пять, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Борис Торопливый boris@example.com",
+          "cells": [
+            {
+              "text": "boris@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Борис Торопливый, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "title": "Борис Торопливый, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Борис Торопливый, Тест по лекции: Not completed ",
+                  "title": "Борис Торопливый, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Борис Торопливый, Домашняя работа: Not completed ",
+                  "title": "Борис Торопливый, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Черновик test4@example.com",
+          "cells": [
+            {
+              "text": "test4@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Черновик, Лекция (видео): Not completed ",
+                  "title": "Участник Черновик, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Черновик, Тест по лекции: Not completed ",
+                  "title": "Участник Черновик, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Черновик, Домашняя работа: Completed Monday, 28 December 2026, 12:32 PM",
+                  "title": "Участник Черновик, Домашняя работа: Completed Monday, 28 December 2026, 12:32 PM",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "after": {
+      "label": "after",
+      "url": "http://localhost:18080/report/progress/index.php?course=3",
+      "title": "Completion conditions | moodle",
+      "observedAt": "2026-12-29T08:01:41.556Z",
+      "screenshot": "evidence/day4/teacher-activity-report-after.png",
+      "relevantLines": [
+        "Учебный курс COURSE1",
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Учебный курс COURSE1",
+        "Course",
+        "Activity completion",
+        "Include",
+        "All activities and resources",
+        "Order in course",
+        "First name / Last name\tEmail address\tЛекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Анна Внимательная\tanna@example.com",
+        "Участник Ноль\ttest2@example.com",
+        "Участник Перемотка\ttest1@example.com",
+        "Участник Пятый\tp5_student_03@example.com",
+        "Участник Пять\ttest3@example.com",
+        "Борис Торопливый\tboris@example.com",
+        "Участник Черновик\ttest4@example.com"
+      ],
+      "rows": [
+        {
+          "text": "Анна Внимательная anna@example.com",
+          "cells": [
+            {
+              "text": "anna@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Анна Внимательная, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "title": "Анна Внимательная, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Анна Внимательная, Тест по лекции: Completed Tuesday, 29 December 2026, 8:01 AM",
+                  "title": "Анна Внимательная, Тест по лекции: Completed Tuesday, 29 December 2026, 8:01 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Анна Внимательная, Домашняя работа: Completed Tuesday, 29 December 2026, 8:01 AM",
+                  "title": "Анна Внимательная, Домашняя работа: Completed Tuesday, 29 December 2026, 8:01 AM",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Ноль test2@example.com",
+          "cells": [
+            {
+              "text": "test2@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Ноль, Лекция (видео): Not completed ",
+                  "title": "Участник Ноль, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Ноль, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Ноль, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Ноль, Домашняя работа: Not completed ",
+                  "title": "Участник Ноль, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Перемотка test1@example.com",
+          "cells": [
+            {
+              "text": "test1@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Перемотка, Лекция (видео): Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Перемотка, Лекция (видео): Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Перемотка, Тест по лекции: Not completed ",
+                  "title": "Участник Перемотка, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Перемотка, Домашняя работа: Not completed ",
+                  "title": "Участник Перемотка, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Пятый p5_student_03@example.com",
+          "cells": [
+            {
+              "text": "p5_student_03@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Пятый, Лекция (видео): Completed Sunday, 27 December 2026, 9:12 AM",
+                  "title": "Участник Пятый, Лекция (видео): Completed Sunday, 27 December 2026, 9:12 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пятый, Тест по лекции: Not completed ",
+                  "title": "Участник Пятый, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пятый, Домашняя работа: Not completed ",
+                  "title": "Участник Пятый, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Пять test3@example.com",
+          "cells": [
+            {
+              "text": "test3@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пять, Лекция (видео): Not completed ",
+                  "title": "Участник Пять, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Пять, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "title": "Участник Пять, Тест по лекции: Completed Monday, 28 December 2026, 12:30 PM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Пять, Домашняя работа: Not completed ",
+                  "title": "Участник Пять, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Борис Торопливый boris@example.com",
+          "cells": [
+            {
+              "text": "boris@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Борис Торопливый, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "title": "Борис Торопливый, Лекция (видео): Completed Sunday, 27 December 2026, 9:10 AM",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Борис Торопливый, Тест по лекции: Not completed ",
+                  "title": "Борис Торопливый, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Борис Торопливый, Домашняя работа: Not completed ",
+                  "title": "Борис Торопливый, Домашняя работа: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "text": "Участник Черновик test4@example.com",
+          "cells": [
+            {
+              "text": "test4@example.com",
+              "images": []
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Черновик, Лекция (видео): Not completed ",
+                  "title": "Участник Черновик, Лекция (видео): Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-n",
+                  "alt": "Участник Черновик, Тест по лекции: Not completed ",
+                  "title": "Участник Черновик, Тест по лекции: Not completed ",
+                  "cls": "icon "
+                }
+              ]
+            },
+            {
+              "text": "",
+              "images": [
+                {
+                  "src": "http://localhost:18080/theme/image.php/boost/core/1798363480/i/completion-auto-y",
+                  "alt": "Участник Черновик, Домашняя работа: Completed Monday, 28 December 2026, 12:32 PM",
+                  "title": "Участник Черновик, Домашняя работа: Completed Monday, 28 December 2026, 12:32 PM",
+                  "cls": "icon "
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "anna": {
+    "observedAt": "2026-12-29T08:01:34.525Z",
+    "quizResult": {
+      "url": "http://localhost:18080/mod/quiz/review.php?attempt=5&cmid=6",
+      "observedAt": "2026-12-29T08:01:14.009Z",
+      "relevant": [
+        "Attempt submitted.",
+        "Attempt 1 summary",
+        "Status\tFinished",
+        "Grade\t5.00 out of 5.00 (100%)",
+        "Correct",
+        "Mark 1.00 out of 1.00",
+        "The correct answer is: Клавиатура",
+        "Correct",
+        "Mark 1.00 out of 1.00",
+        "The correct answer is: 1024",
+        "Correct",
+        "Mark 1.00 out of 1.00",
+        "The correct answer is: HTML",
+        "Correct",
+        "Mark 1.00 out of 1.00",
+        "The correct answer is: Операционная система",
+        "Correct",
+        "Mark 1.00 out of 1.00",
+        "The correct answer is: 101"
+      ]
+    },
+    "draft": {
+      "observedAt": "2026-12-29T08:01:24.413Z",
+      "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+      "relevant": [
+        "To do:",
+        "Make a submission",
+        "Submit assignment",
+        "Edit submission",
+        "Remove submission",
+        "Submission status",
+        "Submission status",
+        "Submission status\tDraft (not submitted)",
+        "Grading status\tNot graded",
+        "File submissions",
+        "anna-answer.txt",
+        "Submission comments"
+      ]
+    },
+    "submitted": {
+      "observedAt": "2026-12-29T08:01:29.725Z",
+      "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+      "relevant": [
+        "Done",
+        "Done: Make a submission",
+        "Submission status",
+        "Submission status",
+        "Submission status\tSubmitted for grading",
+        "Grading status\tNot graded",
+        "File submissions",
+        "anna-answer.txt",
+        "Submission comments",
+        "Done"
+      ]
+    },
+    "courseAfter": {
+      "url": "http://localhost:18080/course/view.php?id=3",
+      "relevant": [
+        "Лекция (видео)",
+        "Тест по лекции",
+        "Домашняя работа",
+        "Лекция (видео)",
+        "Done",
+        "Тест по лекции",
+        "Done",
+        "Домашняя работа",
+        "Done"
+      ],
+      "screenshot": "evidence/day4/anna-100-course.png"
+    },
+    "scales": [
+      {
+        "username": "anna",
+        "url": "http://localhost:18080/my/",
+        "fromUrl": "http://localhost:18080/my/",
+        "observedAt": "2026-12-29T08:01:03.692Z",
+        "videoElementsOnPage": 0,
+        "relevant": [
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Course progress:",
+          "33% complete",
+          "Actions for course Учебный курс COURSE1"
+        ],
+        "screenshot": "evidence/day4/anna-step0-before-mycourses.png"
+      },
+      {
+        "username": "anna",
+        "url": "http://localhost:18080/my/",
+        "fromUrl": "http://localhost:18080/mod/quiz/review.php?attempt=5&cmid=6",
+        "observedAt": "2026-12-29T08:01:16.441Z",
+        "videoElementsOnPage": 0,
+        "relevant": [
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Course progress:",
+          "66% complete",
+          "Actions for course Учебный курс COURSE1"
+        ],
+        "screenshot": "evidence/day4/anna-step1-after-quiz-mycourses.png"
+      },
+      {
+        "username": "anna",
+        "url": "http://localhost:18080/my/",
+        "fromUrl": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+        "observedAt": "2026-12-29T08:01:32.073Z",
+        "videoElementsOnPage": 0,
+        "relevant": [
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Учебный курс COURSE1",
+          "Course progress:",
+          "100% complete",
+          "Actions for course Учебный курс COURSE1"
+        ],
+        "screenshot": "evidence/day4/anna-step2-after-quiz-and-assignment-mycourses.png"
+      }
+    ],
+    "visitedPages": [
+      {
+        "label": "my courses before",
+        "url": "http://localhost:18080/my/",
+        "title": "Dashboard | moodle",
+        "observedAt": "2026-12-29T08:01:03.696Z",
+        "videoElements": 0
+      },
+      {
+        "label": "quiz start page",
+        "url": "http://localhost:18080/mod/quiz/view.php?id=6",
+        "title": "COURSE1: Тест по лекции | moodle",
+        "observedAt": "2026-12-29T08:01:05.484Z",
+        "videoElements": 0
+      },
+      {
+        "label": "quiz result",
+        "url": "http://localhost:18080/mod/quiz/review.php?attempt=5&cmid=6",
+        "title": "Тест по лекции: Attempt review | moodle",
+        "observedAt": "2026-12-29T08:01:13.822Z",
+        "videoElements": 0
+      },
+      {
+        "label": "assignment start page",
+        "url": "http://localhost:18080/mod/assign/view.php?id=7",
+        "title": "COURSE1: Домашняя работа | moodle",
+        "observedAt": "2026-12-29T08:01:18.030Z",
+        "videoElements": 0
+      },
+      {
+        "label": "assignment edit submission page",
+        "url": "http://localhost:18080/mod/assign/view.php?id=7&action=editsubmission",
+        "title": "COURSE1: Домашняя работа - Edit submission | moodle",
+        "observedAt": "2026-12-29T08:01:19.723Z",
+        "videoElements": 0
+      },
+      {
+        "label": "assignment saved draft page",
+        "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+        "title": "COURSE1: Домашняя работа | moodle",
+        "observedAt": "2026-12-29T08:01:24.397Z",
+        "videoElements": 0
+      },
+      {
+        "label": "assignment submitted page",
+        "url": "http://localhost:18080/mod/assign/view.php?id=7&action=view",
+        "title": "COURSE1: Домашняя работа | moodle",
+        "observedAt": "2026-12-29T08:01:29.710Z",
+        "videoElements": 0
+      },
+      {
+        "label": "course main page after completion",
+        "url": "http://localhost:18080/course/view.php?id=3",
+        "title": "Course: Учебный курс COURSE1 | moodle",
+        "observedAt": "2026-12-29T08:01:34.485Z",
+        "videoElements": 0
+      }
+    ],
+    "videoElementsSeenInDay4Session": 0,
+    "lecturePageOpenedInDay4Session": false,
+    "player_time_s_in_day4_session": 0
+  },
+  "studentScales": [
+    {
+      "username": "test1",
+      "url": "http://localhost:18080/my/",
+      "fromUrl": "http://localhost:18080/my/",
+      "observedAt": "2026-12-29T08:01:48.240Z",
+      "videoElementsOnPage": 0,
+      "relevant": [
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Course progress:",
+        "33% complete",
+        "Actions for course Учебный курс COURSE1"
+      ],
+      "screenshot": "evidence/day4/test1-day4-mycourses.png"
+    },
+    {
+      "username": "test2",
+      "url": "http://localhost:18080/my/",
+      "fromUrl": "http://localhost:18080/my/",
+      "observedAt": "2026-12-29T08:01:55.290Z",
+      "videoElementsOnPage": 0,
+      "relevant": [
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Course progress:",
+        "33% complete",
+        "Actions for course Учебный курс COURSE1"
+      ],
+      "screenshot": "evidence/day4/test2-day4-mycourses.png"
+    },
+    {
+      "username": "test3",
+      "url": "http://localhost:18080/my/",
+      "fromUrl": "http://localhost:18080/my/",
+      "observedAt": "2026-12-29T08:02:02.479Z",
+      "videoElementsOnPage": 0,
+      "relevant": [
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Course progress:",
+        "33% complete",
+        "Actions for course Учебный курс COURSE1"
+      ],
+      "screenshot": "evidence/day4/test3-day4-mycourses.png"
+    },
+    {
+      "username": "test4",
+      "url": "http://localhost:18080/my/",
+      "fromUrl": "http://localhost:18080/my/",
+      "observedAt": "2026-12-29T08:02:11.105Z",
+      "videoElementsOnPage": 0,
+      "relevant": [
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Учебный курс COURSE1",
+        "Course progress:",
+        "33% complete",
+        "Actions for course Учебный курс COURSE1"
+      ],
+      "screenshot": "evidence/day4/test4-day4-mycourses.png"
+    }
+  ],
+  "finishedAt": "2026-12-29T08:02:11.231Z"
+}

@@ -1,0 +1,8 @@
+exp_id,profile,stage,page_completion,quiz_completion,quiz_grade,assignment_status,assignment_completion,items_completed,items_total,moodle_course_progress_pct,mycourses_display,player_time_day4_s,video_elements_seen,teacher_report_matches,evidence_dir
+D4-0,anna,before_day4_actions,1,0,,,0,1,3,33.3333,33% complete,0,0,yes,evidence/day4
+D4-1,anna,after_quiz_completed,1,1,5.00,,0,2,3,66.6667,66% complete,0,0,not_captured,evidence/day4
+D4-2,anna,after_assignment_submitted,1,1,5.00,submitted,1,3,3,100,100% complete,0,0,yes,evidence/day4
+D4-T1,test1,teacher_report_vs_student_scale,1,0,,,0,1,3,33.3333,33% complete,,,yes,evidence/day4
+D4-T2,test2,teacher_report_vs_student_scale,0,1,0.00,,0,1,3,33.3333,33% complete,,,yes,evidence/day4
+D4-T3,test3,teacher_report_vs_student_scale,0,1,5.00,,0,1,3,33.3333,33% complete,,,yes,evidence/day4
+D4-T4,test4,teacher_report_vs_student_scale,0,0,,submitted,1,1,3,33.3333,33% complete,,,yes,evidence/day4
