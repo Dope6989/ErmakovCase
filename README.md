@@ -22,14 +22,17 @@
 
 [Скачать бэклог в Excel](https://raw.githubusercontent.com/Dope6989/ErmakovCase/main/back-tracker.xlsx) · [Файл в репозитории](back-tracker.xlsx)
 
-**Выполнено 32 из 36 задач (89%).** За четвёртый день готовы 5 из 9 задач. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
+**Выполнено 35 из 36 задач (97%).** За четвёртый день готовы 8 из 9 задач. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
 
 ## Материалы четвёртого дня
 
 | № | Направление | Где посмотреть результат |
 |---|---|---|
+| 1 | [Запуск с нуля](areas/devops-docker/Day4.md) | [Три сервиса](evidence/day4/docker/services.png) · [Курс](evidence/day4/docker/course.png) · [Плеер](evidence/day4/docker/lecture.png) · [Протокол](evidence/day4/docker/fresh-start.json) |
 | 2 | [Язык и почта после перезапуска](areas/devops-settings/Day4.md) | [Кабинет Анны](evidence/day4/settings/language.png) · [Новое письмо](evidence/day4/settings/mailpit.png) · [Протокол](evidence/day4/settings/restart.json) |
+| 4 | [Проверка комплекта сдачи](areas/devops-testing/Day4.md) | [Рабочий лист](semester-1/worksheet.docx) · [16 проверок программы на C](evidence/day4/testing/check-env.txt) |
 | 5 | [100% курса без запуска видео](areas/analytics-as-is/Day4.md) | [Шаги опыта E7](areas/analytics-as-is/day4-observations.csv) · [Карточка 66%](evidence/day4/recheck-student-quiz.png) · [Отчёт преподавателя](evidence/day4/recheck-teacher-quiz.png) · [Повторная проверка](evidence/day4/recheck.json) |
+| 6 | [Критерии приёмки](areas/analytics-to-be/Day4.md) | [Источники требований R1–R7](areas/analytics-to-be/requirements.csv) · [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) |
 | 7 | [Расхождения и объём доработок](areas/analytics-gap/day-04-gap-analysis.md) | [Матрица R1–R7 с доказательствами](areas/analytics-gap/gap.csv) · [Работы W1–W9](areas/analytics-estimation/estimate.csv) |
 | 8 | [Схема интеграции и границы расширения](areas/analytics-architecture/Day4.md) | [Назначение и доступ](areas/analytics-architecture/Day2.md) · [Сбои, повторная отправка и отзыв доступа](areas/analytics-architecture/Day3.md) |
 | 9 | [Пригодность Moodle и оценка доработок](areas/analytics-estimation/Day4.md) | [Смета W1–W9](areas/analytics-estimation/estimate.csv) · [Расчёт двух вариантов](areas/analytics-estimation/Day3.md) |
@@ -90,7 +93,7 @@ python3 lab.py start --demo
 
 | Что нужно проверить | Команда из корня проекта |
 |---|---|
-| [Сохранённые результаты](evidence/) и [расчёты трудозатрат](areas/analytics-estimation/estimate.csv) без Docker | `python3 lab.py verify` |
+| [Сохранённые результаты](evidence/), [смету](areas/analytics-estimation/estimate.csv) и ссылки на файлы проекта без Docker | `python3 lab.py verify` |
 | Все 16 примеров [программы на C](semester-1/check_env.c) с GCC или Clang | `python3 semester-1/run_cases.py` |
 | Доступность запущенных сервисов | `python3 lab.py status` |
 | Русский язык, отслеживание выполнения и подключение SMTP | `python3 lab.py settings` |

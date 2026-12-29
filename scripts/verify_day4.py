@@ -5,6 +5,7 @@ from pathlib import Path
 
 from scripts.status import control_letter
 from scripts.verify_day3 import check, rows
+from scripts.verify_submission import verify_links
 
 ROOT = Path(__file__).resolve().parents[1]
 DAY = ROOT / 'evidence/day4'
@@ -17,6 +18,33 @@ def read(name):
 
 def stamp(value):
     return datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+
+def fresh_start():
+    data = read('docker/fresh-start')
+    name = data['project']
+    check(data['before'] == {'containers': [], 'networks': [], 'volumes': []}
+          and sorted(data['volumes']) == [name + suffix for suffix in ('_data', '_db', '_html')]
+          and stamp(data['started_utc']) < stamp(data['ready_utc']) <= stamp(data['checked_utc']),
+          'отдельный проект и тома при чистом запуске')
+    services = data['services']
+    check(set(services) == {'moodle', 'mailpit', 'postgres'} and data['config_valid']
+          and all(s['state'] == 'running' and s['health'] == 'healthy' for s in services.values())
+          and data['postgres'].endswith('accepting connections'), 'готовность новой копии')
+    audit = data['audit']
+    for service, path in [('moodle', '/login/index.php'), ('mailpit', '/')]:
+        origin = 'http://localhost:' + data['ports'][service].rsplit(':', 1)[1]
+        check(data['http'].get(origin + path) == 200 and (service != 'moodle' or origin == audit['url']),
+              'порт и ответ HTTP для ' + service)
+    check(data['settings_passed'] == 15 and audit['course'] == 'COURSE1'
+          and audit['users']['teacher']['roles'] == ['editingteacher']
+          and all(u['roles'] == ['student'] and u['percent'] == 0 and u['score'] is None
+                  and not u['submission'] for u in (audit['users']['anna'], audit['users']['boris'])),
+          'начальное состояние COURSE1')
+    items = {a['type']: a for a in audit['activities']}
+    check(int(items['page']['mp4bytes']) == (ROOT / 'fixtures/demo.mp4').stat().st_size
+          and items['quiz']['questions'] == items['quiz']['maximum'] == 5 and items['assign']['submit'],
+          'видео, тест и задание в новой копии')
 
 
 def settings():
@@ -177,7 +205,13 @@ def estimates(hours):
 
 
 def gap(hours):
-    requirements = [r['ID'] for r in rows('areas/analytics-to-be/requirements.csv')]
+    register = rows('areas/analytics-to-be/requirements.csv')
+    requirements = [r['ID'] for r in register]
+    acceptance = [row for row in markdown_rows('areas/analytics-to-be/Day4.md') if row[0].startswith('R')]
+    check([row[0] for row in acceptance] == requirements
+          and all(len(row) == 4 and all(row) for row in acceptance)
+          and all(r['Источник'] and r['Критерий приёмки'] for r in register),
+          'источники и критерии приёмки R1–R7')
     works = {r['ID']: r['Требования'].split() for r in rows('areas/analytics-estimation/estimate.csv')}
     matrix = rows('areas/analytics-gap/gap.csv')
     table = markdown_rows('areas/analytics-gap/day-04-gap-analysis.md')
@@ -199,9 +233,11 @@ def gap(hours):
 
 
 def verify_day_four(hours):
+    fresh_start()
     settings()
     observations()
     estimates(hours)
     gap(hours)
-    print('Сверены перезапуск, язык, письмо, опыт E7, матрица R1–R7 и смета W1–W9.')
+    verify_links()
+    print('Сверены чистый запуск, перезапуск, язык, письмо, опыт E7, матрица R1–R7 и смета W1–W9.')
     print('При 0 с воспроизведения зачтены 3 из 3 элементов.')
