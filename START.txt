@@ -1,6 +1,10 @@
 Moodle • локальный учебный стенд
 
-Нужны Python 3.9+, Docker с Compose v2 и интернет для первой установки.
+Для просмотра готовых результатов откройте README.md. Рабочий лист находится
+в semester-1/worksheet.docx, задачи и ссылки команды — в back-tracker.xlsx.
+Показ за три минуты описан в areas/devops-testing/Day4.md.
+
+Для запуска нужны Python 3.9+, Docker с Compose v2 и интернет для первой установки.
 Откройте терминал в папке проекта. В Windows замените python3 на py -3.
 
 Запуск со встроенным видео и тестовыми пользователями
@@ -17,6 +21,8 @@ Moodle           http://localhost:8080
 
 Если порты заняты, при первом запуске выберите свободные
   python3 lab.py start --demo --project moodle-case-extra --port 28080 --mail-port 28025
+Тогда Moodle будет на http://localhost:28080, Mailpit — на http://localhost:28025.
+Путь к паролям этой копии — .local/moodle-case-extra/moodle_local/users.csv.
 
 Запуск с исходной видеолекцией и пользователями из CSV
   python3 lab.py start --source "/путь/к/2_Студенту"
@@ -26,10 +32,21 @@ Moodle           http://localhost:8080
 Для второго стенда возьмите новую копию без settings.env и .local/ и выберите
 другое имя проекта и свободные порты. Тома исходной установки сохраняются.
 
+Повторный запуск и смена порта
+  1. Если COURSE1 уже создан, используйте python3 lab.py up.
+  2. Чтобы перейти с 8080 на 8090, выполните python3 lab.py stop.
+     В settings.env измените только строку PORT=8080 на PORT=8090.
+     Сохраните имя проекта, пароли и MAIL_PORT.
+  3. Выполните python3 lab.py up и python3 lab.py status.
+     Откройте http://localhost:8090. Старый адрес для этой копии больше не нужен.
+Перезапуск старого контейнера сам по себе не применяет новую привязку порта.
+Если первая установка прервалась, повторите start с прежним --demo или
+--source и без параметров проекта и портов. Не удаляйте тома и settings.env.
+
 Состояние сервисов                python3 lab.py status
 Язык, выполнение и SMTP           python3 lab.py settings
-Отправка тестового письма         python3 lab.py letter
-Проверка письма в Mailpit         python3 lab.py inbox
+Отправка и проверка нового письма  python3 lab.py letter
+Поиск уже доставленного письма     python3 lab.py inbox
 Курс, роли и шкала теста          python3 lab.py validate
 Дополнительные профили            python3 lab.py probes
 Снимок состояния курса            python3 lab.py audit

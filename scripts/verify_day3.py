@@ -24,7 +24,7 @@ def check(ok, label):
 
 def ports():
     from scripts.compare_ports import compare
-    compare(DAY / 'docker/before.json', DAY / 'docker/after.json')
+    compare(DAY / 'docker/before.json', DAY / 'docker/after.json', expected=(8080, 8090))
     initial = read('docker/initial-check')
     raw = initial['before']
     check(raw == initial['after'] and len(raw['users']) == 5 and not raw['grades']

@@ -1,5 +1,6 @@
 """Сверка отчётов Moodle после смены порта."""
 import json
+import re
 
 
 def read_audit(path):
@@ -13,11 +14,21 @@ def read_audit(path):
     return data
 
 
-def compare(before_path, after_path):
+def local_port(snapshot):
+    match = re.fullmatch(r'http://localhost:([1-9][0-9]{3,4})', str(snapshot.get('url', '')))
+    if not match or not 1024 <= int(match[1]) <= 65535:
+        raise SystemExit('В отчёте нужен адрес http://localhost с портом от 1024 до 65535.')
+    return int(match[1])
+
+
+def compare(before_path, after_path, expected=None):
     before = read_audit(before_path)
     after = read_audit(after_path)
-    if (before.get('url'), after.get('url')) != ('http://localhost:8080', 'http://localhost:8090'):
-        raise SystemExit('Ожидался переход с 8080 на 8090.')
+    ports = local_port(before), local_port(after)
+    if expected is not None and ports != expected:
+        raise SystemExit(f'Ожидался переход с {expected[0]} на {expected[1]}.')
+    if ports[0] == ports[1]:
+        raise SystemExit('В двух отчётах один и тот же порт. Сохраните второй снимок после смены порта.')
     keys = (before.keys() | after.keys()) - {'url'}
     diff = sorted(k for k in keys if k not in before or k not in after or before[k] != after[k])
     if diff:
@@ -30,4 +41,4 @@ def compare(before_path, after_path):
     users = before.get('users')
     if not isinstance(users, dict) or not {'anna', 'boris', 'teacher'} <= users.keys():
         raise SystemExit('Не все участники присутствуют.')
-    print('8080 → 8090. Все поля снимка, кроме URL, совпадают. Участников:', len(users))
+    print(f'{ports[0]} → {ports[1]}. Все поля снимка, кроме URL, совпадают. Участников:', len(users))

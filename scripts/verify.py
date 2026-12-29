@@ -63,8 +63,10 @@ def experiments():
     print('Отметки, баллы, статусы отправки и доли курса согласованы.')
 
 
-def validate(data):
+def validate(data, expected_url=None):
     errors=[]
+    if expected_url is not None and data.get('url') != expected_url:
+        errors.append(f'Адрес Moodle не совпадает с {expected_url}. Проверьте PORT и выполните python3 lab.py up.')
     if not data['mailpit'] or data['course']!='COURSE1' or not data['completion'] or data['language']!='ru':
         errors.append('Проверьте курс, отслеживание, язык и SMTP.')
     users=data['users']

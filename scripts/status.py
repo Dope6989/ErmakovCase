@@ -4,34 +4,51 @@ import html
 import json
 from pathlib import Path
 import re
-import urllib.request
+import time
 from urllib.request import build_opener, ProxyHandler, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def services_for(settings, compose):
+    raw = compose(settings, 'ps', '--all', '--format', 'json', capture=True).decode().strip()
+    return json.loads(raw) if raw.startswith('[') else [json.loads(row) for row in raw.splitlines() if row.strip()]
+
+
+def published(services, service, internal, external):
+    """HTTP 200 может прийти и от соседней копии. Проверяем привязку в Compose."""
+    return any(item['Service'] == service and item['State'] == 'running'
+               and port.get('URL') == '127.0.0.1' and port.get('Protocol') == 'tcp'
+               and str(port.get('TargetPort')) == str(internal)
+               and str(port.get('PublishedPort')) == str(external)
+               for item in services for port in (item.get('Publishers') or []))
+
+
 def status(settings, compose):
     project = settings['COMPOSE_PROJECT_NAME']
-    raw = compose(settings, 'ps', '--all', '--format', 'json', capture=True).decode().strip()
-    services = json.loads(raw) if raw.startswith('[') else [json.loads(row) for row in raw.splitlines()]
+    services = services_for(settings, compose)
     rows = []
     allok = sorted(s['Service'] for s in services)==['mailpit','moodle','postgres']
     for item in sorted(services,key=lambda s:s['Service']):
         ports = [f"{p['URL']}:{p['PublishedPort']} → {p['TargetPort']}" for p in (item.get('Publishers') or []) if p.get('PublishedPort')]
         if item['State']!='running' or item.get('Health')!='healthy':
             allok = False
-        rows.append([item['Name'],item['Image'],item['State'],item.get('Health',''),', '.join(ports) or 'Внутри сети'])
-    class LocalOnly(urllib.request.HTTPRedirectHandler):
+        rows.append([item['Name'],item['Image'],item['State'],item.get('Health') or '—',', '.join(ports) or 'Внутри сети'])
+    class LocalOnly(HTTPRedirectHandler):
         def redirect_request(self,req,fp,code,msg,headers,newurl):
             if not newurl.startswith(self.origin+'/'):
                 raise ValueError('Перенаправление за пределы ожидаемого адреса')
             return super().redirect_request(req,fp,code,msg,headers,newurl)
     checks = []
-    for title,key,route in [('Moodle','PORT','/login/index.php'),('Mailpit','MAIL_PORT','/')]:
+    for title,key,internal,route in [('Moodle','PORT',8080,'/login/index.php'),('Mailpit','MAIL_PORT',8025,'/')]:
         origin = 'http://localhost:'+settings[key]
+        if not published(services, title.lower(), internal, settings[key]):
+            checks.append([title, origin+route, 'Нет привязки к этому проекту. Проверьте ' + key + ' в settings.env'])
+            allok = False
+            continue
         redirects = LocalOnly()
         redirects.origin = origin
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),redirects)
+        opener = build_opener(ProxyHandler({}), redirects)
         try:
             with opener.open(origin+route,timeout=12) as res:
                 status = f'HTTP {res.status}'
@@ -69,7 +86,7 @@ def status(settings, compose):
     private.mkdir(mode=0o700,exist_ok=True)
     (private/'status.html').write_text(doc,encoding='utf-8')
     if not allok:
-        raise SystemExit('Проверьте состояние служб и форму входа.')
+        raise SystemExit('Проверьте сервисы и порты. После изменения settings.env выполните python3 lab.py up.')
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -89,24 +106,46 @@ def control_letter(subject, recipients, text):
             and ' '.join(text.split()) == LETTER_TEXT)
 
 
-def check_mail(port):
+def mailpit(port, path):
     origin = 'http://127.0.0.1:' + port + '/api/v1/'
     http = build_opener(ProxyHandler({}), NoRedirect())
+    with http.open(origin + path, timeout=5) as reply:
+        return json.load(reply)
 
-    def get(path):
-        with http.open(origin + path, timeout=5) as reply:
-            return json.load(reply)
 
-    page = get('messages?limit=100')
-    for m in page['messages']:
+def messages(port):
+    return mailpit(port, 'messages?limit=100')['messages']
+
+
+def find_letter(port, previous):
+    for m in messages(port):
+        if m['ID'] in previous:
+            continue
         if not m['Subject'].endswith(LETTER_SUBJECT) or m.get('Cc') or m.get('Bcc'):
             continue
         recipients = [t['Address'] for t in (m.get('To') or [])]
         if recipients != ['anna@example.com'] or not re.fullmatch('[a-zA-Z0-9_-]+', m['ID']):
             continue
-        body = get('message/' + m['ID'])
+        body = mailpit(port, 'message/' + m['ID'])
         if control_letter(m['Subject'], recipients, body.get('Text', '')):
-            print('Mailpit подтвердил тему, текст и получателя anna@example.com. Время:', m['Created'])
-            print('ID письма в Mailpit:', m['ID'])
+            return m
+
+
+def check_mail(port, send=None):
+    # При отправке подтверждаем только новое сообщение. Команда inbox читает уже доставленные.
+    previous = set()
+    if send is not None:
+        previous = {m['ID'] for m in messages(port)}
+        send()
+    deadline = time.monotonic() + 10
+    while True:
+        letter = find_letter(port, previous)
+        if letter:
+            print('Mailpit подтвердил тему, текст и получателя anna@example.com. Время:', letter['Created'])
+            print('ID письма в Mailpit:', letter['ID'])
             return
-    raise SystemExit('В последних 100 письмах контрольное сообщение не найдено. Проверьте ящик и время отправки.')
+        if send is None:
+            raise SystemExit('В последних 100 письмах контрольное сообщение не найдено. Проверьте ящик и время отправки.')
+        if time.monotonic() >= deadline:
+            raise SystemExit('Новое письмо не появилось в Mailpit за 10 секунд. Проверьте python3 lab.py settings.')
+        time.sleep(0.5)

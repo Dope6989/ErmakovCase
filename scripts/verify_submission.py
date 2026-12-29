@@ -33,6 +33,11 @@ def target(source, reference):
         first, last = lines.groups()
         if not 1 <= int(first) <= int(last or first) <= len(dest.read_bytes().splitlines()):
             raise ValueError(f'{source.name} — неверные номера строк в {reference}')
+    elif url.fragment and dest.suffix == '.md':
+        headings = re.findall(r'^#{1,6} +(.+)$', dest.read_text(encoding='utf-8'), re.M)
+        anchors = {re.sub(r'[^\w -]', '', name.lower()).replace(' ', '-') for name in headings}
+        if unquote(url.fragment) not in anchors:
+            raise ValueError(f'{source.name} — отсутствует раздел {reference}')
     return 1
 
 
@@ -60,7 +65,16 @@ def verify_links():
     for doc in [ROOT / 'README.md', *sorted((ROOT / 'areas').rglob('*.md'))]:
         for link in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8')):
             written += target(doc, link)
+    start = ROOT / 'START.txt'
+    index = re.findall(r'^ +([1-9])\. .+? +(areas/\S+)$', start.read_text(encoding='utf-8'), re.M)
+    if [role for role, _ in index] != list('123456789') * 4 or len({file for _, file in index}) != 36:
+        raise ValueError('В START.txt нужны девять направлений для каждого из четырёх дней.')
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    published = re.findall(r'^\| ([1-9]) \| \[[^]]+\]\((areas/[^)]+)\)', readme, re.M)
+    if len(published) != len(index) or set(published) != set(index):
+        raise ValueError('Сверьте номера направлений и пути к материалам в README.md и START.txt.')
     worksheet = office_links(ROOT / 'semester-1/worksheet.docx')
     backlog = office_links(ROOT / 'back-tracker.xlsx')
     print(f'Проверены ссылки на файлы проекта. В Markdown — {written}, в рабочем листе — {worksheet}, '
           f'в бэклоге — {backlog}.')
+    print(f'В START.txt и README.md совпали все {len(index)} ссылок по направлениям.')

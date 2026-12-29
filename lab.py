@@ -9,6 +9,7 @@ import secrets
 from pathlib import Path
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import tarfile
@@ -30,7 +31,7 @@ def check_settings():
     if not re.fullmatch(r'moodle-case(?:-[a-z0-9]+)*', values.get('COMPOSE_PROJECT_NAME','')):
         sys.exit('Используйте имя moodle-case или moodle-case-…')
     ports = [values.get(k,'') for k in ('PORT','MAIL_PORT')]
-    if len(set(ports)) != 2 or not all(re.fullmatch('[0-9]{4,5}', p) and 1024 <= int(p) <= 65535 for p in ports):
+    if len(set(ports)) != 2 or not all(re.fullmatch('[1-9][0-9]{3,4}', p) and 1024 <= int(p) <= 65535 for p in ports):
         sys.exit('Проверьте PORT и MAIL_PORT. Нужны два разных порта от 1024 до 65535.')
     for key in ('DB_PASSWORD','ADMIN_PASSWORD'):
         if not re.fullmatch(r'[A-Za-z0-9_!+.@%-]{12,128}',values.get(key,'')):
@@ -43,6 +44,26 @@ def compose(settings, *args, data=None, capture=False):
            '--env-file',str(ENV),*args]
     return subprocess.run(cmd, check=True, input=data, cwd=ROOT, env=env, stdout=subprocess.PIPE if capture else None).stdout
 
+
+def read_roster(source):
+    text = (source / 'moodle_local/users.csv').read_text(encoding='utf-8-sig')
+    table = csv.DictReader(io.StringIO(text), strict=True)
+    fields = {'username', 'password', 'firstname', 'lastname', 'email', 'course1'}
+    names = table.fieldnames or []
+    rows = list(table)
+    if (not fields.issubset(names) or len(names) != len(set(names)) or len(rows) != 3
+            or {r.get('username') for r in rows} != {'anna', 'boris', 'teacher'}
+            or any(None in r or None in r.values() or any(not r[k].strip() for k in fields)
+                   or r['course1'] != 'COURSE1' or r['email'] != r['username'] + '@example.com' for r in rows)):
+        sys.exit('Проверьте moodle_local/users.csv. Нужны три полные записи для COURSE1, разделитель — запятая.')
+    return text.encode('utf-8')
+
+
+def check_video(source):
+    with (source / 'lecture.mp4').open('rb') as video:
+        if b'ftyp' not in video.read(40):
+            sys.exit('Проверьте формат lecture.mp4. Нужен файл MP4 из учебного комплекта.')
+
 def setup(settings, task, source, capture=False):
     path = ROOT / 'setup' / (task + '.php')
     if not path.is_file():
@@ -52,19 +73,11 @@ def setup(settings, task, source, capture=False):
         if not source:
             sys.exit('Добавьте --source "/путь/к/2_Студенту"')
         if task == 'content':
+            check_video(source)
             files['lecture.mp4'] = (source / 'lecture.mp4').read_bytes()
-            if b'ftyp' not in files['lecture.mp4'][:40]:
-                sys.exit('Проверьте формат lecture.mp4')
             files['questions.json'] = (ROOT / 'setup/questions.json').read_bytes()
         else:
-            csvfile = source / 'moodle_local/users.csv'
-            allrows = csvfile.read_text(encoding='utf-8-sig')
-            rows = list(csv.DictReader(io.StringIO(allrows)))
-            if (len(rows)!=3 or {r.get('username') for r in rows}!={'anna','boris','teacher'}
-                    or any(r.get('course1')!='COURSE1' or r.get('email')!=r['username']+'@example.com'
-                           or not r.get('password') for r in rows)):
-                sys.exit('Нужен исходный учебный CSV с тремя записями для COURSE1.')
-            files['users.csv'] = allrows.encode()
+            files['users.csv'] = read_roster(source)
     if task == 'probes':
         private = ROOT / '.local'
         private.mkdir(mode=0o700,exist_ok=True)
@@ -92,11 +105,18 @@ php -d max_input_vars=10000 "$dir/run.php"
     return compose(settings, 'exec', '-T', 'moodle', 'sh', '-c', script, data=buf.getvalue(), capture=capture)
 
 
-def initialize(project, port, mail_port):
+def initialize(project, port, mail_port, *, starting=False):
     if not re.fullmatch(r'moodle-case(?:-[a-z0-9]+)*', project):
         sys.exit('Имя проекта должно начинаться с moodle-case. Пример — moodle-case-test.')
     if port == mail_port or not all(1024 <= p <= 65535 for p in (port, mail_port)):
         sys.exit('Нужны два разных порта от 1024 до 65535.')
+    if starting:
+        for value, option in [(port, '--port'), (mail_port, '--mail-port')]:
+            with socket.socket() as test:
+                try:
+                    test.bind(('127.0.0.1', value))
+                except OSError:
+                    sys.exit(f'Порт {value} недоступен. Повторите запуск с другим {option}. Настройки не созданы.')
     try:
         fd = os.open(ENV, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     except FileExistsError:
@@ -144,7 +164,7 @@ def main():
         'settings': 'Проверить язык, отслеживание выполнения и SMTP',
         'course': 'Создать COURSE1 и зачислить участников',
         'content': 'Добавить лекцию, тест и задание',
-        'letter': 'Отправить контрольное письмо в Mailpit',
+        'letter': 'Отправить и проверить новое контрольное письмо в Mailpit',
         'audit': 'Показать состояние курса в JSON',
         'copy': 'Проверить восстановление копии курса',
         'probes': 'Добавить профили для независимых опытов',
@@ -177,10 +197,6 @@ def main():
     if action == 'compare':
         from scripts.compare_ports import compare
         return compare(*args.snapshots)
-    if action == 'inbox':
-        from scripts.status import check_mail
-        return check_mail(check_settings()['MAIL_PORT'])
-
     source = args.source.expanduser().resolve() if hasattr(args, 'source') else None
     if source is not None:
         project = check_settings()['COMPOSE_PROJECT_NAME'] if ENV.exists() else (getattr(args, 'project', None) or 'moodle-case-ermakov')
@@ -194,16 +210,14 @@ def main():
             from scripts.demo import prepare
             source = prepare(ROOT, project)
     if action == 'start':
-        required = ['language', 'mail', 'course']
-        if not set(required).issubset(steps) or ('content' in steps) != ('audit' in steps):
-            sys.exit('Проверьте наличие файлов setup/.')
-        files = ['moodle_local/users.csv']
-        if 'content' in steps:
-            files.append('lecture.mp4')
-            required.append('content')
-        for path in files:
+        required = ['language', 'mail', 'course', 'content']
+        if not set(required + ['audit']).issubset(steps) or not (ROOT / 'setup/questions.json').is_file():
+            sys.exit('Проверьте комплект файлов в setup/.')
+        for path in ('moodle_local/users.csv', 'lecture.mp4'):
             if not (source / path).is_file():
                 sys.exit('Не найден ' + path + '. Проверьте путь --source.')
+        read_roster(source)
+        check_video(source)
     if action in ('init', 'start'):
         if action == 'init' or not ENV.exists():
             project = args.project if args.project is not None else 'moodle-case-ermakov'
@@ -211,7 +225,7 @@ def main():
                 docker_check()
                 check_new_project(project)
             initialize(project, 8080 if args.port is None else args.port,
-                       8025 if args.mail_port is None else args.mail_port)
+                       8025 if args.mail_port is None else args.mail_port, starting=action == 'start')
             if action == 'init':
                 return
         elif any(v is not None for v in (args.project, args.port, args.mail_port)):
@@ -227,29 +241,36 @@ def main():
         print('Moodle http://localhost:' + settings['PORT'], flush=True)
         print('Mailpit http://localhost:' + settings['MAIL_PORT'], flush=True)
         if action == 'start':
-            if (tools / 'status.py').is_file():
-                from scripts.status import status
-                status(settings, compose)
+            from scripts.status import status
+            status(settings, compose)
             mode.parent.mkdir(mode=0o700, exist_ok=True)
             mode.write_text(selected, encoding='utf-8')
             for step in required:
                 setup(settings, step, source)
-            if (tools / 'verify.py').is_file():
-                from scripts.verify import validate
-                validate(json.loads(setup(settings, 'audit', None, capture=True)))
-            elif 'audit' in steps:
-                setup(settings, 'audit', None)
+            validate_course(settings)
             print('COURSE1 готов. Войдите в Moodle под учебной записью из CSV.')
     elif action == 'status':
         from scripts.status import status
         status(settings, compose)
+    elif action in ('letter', 'inbox'):
+        from scripts.status import check_mail, published, services_for
+        port = settings['MAIL_PORT']
+        if not published(services_for(settings, compose), 'mailpit', 8025, port):
+            sys.exit('Порт Mailpit не относится к запущенному проекту. Проверьте python3 lab.py status.')
+        send = (lambda: setup(settings, 'letter', None)) if action == 'letter' else None
+        check_mail(port, send)
     elif action == 'validate':
-        from scripts.verify import validate
-        validate(json.loads(setup(settings, 'audit', None, capture=True)))
+        validate_course(settings)
     elif action in ('ps', 'stop'):
         compose(settings, action)
     else:
         setup(settings, action, source)
+
+
+def validate_course(settings):
+    from scripts.verify import validate
+    data = json.loads(setup(settings, 'audit', None, capture=True))
+    validate(data, expected_url='http://localhost:' + settings['PORT'])
 
 
 if __name__ == '__main__':
