@@ -22,7 +22,7 @@
 
 [Скачать бэклог в Excel](https://raw.githubusercontent.com/Dope6989/ErmakovCase/main/back-tracker.xlsx) · [Файл в репозитории](back-tracker.xlsx)
 
-**Выполнено 35 из 36 задач (97%).** За четвёртый день готовы 8 из 9 задач. Чтобы найти свои оставшиеся задачи, откройте лист «Задачи», выберите «В очереди» в столбце G и свой логин в столбце H. «Дашборд» показывает ход работы по всему плану. В «Журнале вклада» указано, кто что сделал и где лежит результат.
+**Выполнено 36 из 36 задач (100%).** За четвёртый день готовы 9 из 9 задач. В план вошли развёртывание Moodle, проверка курса и проектирование интеграции. На листе «Задачи» есть ссылки на результаты, а в «Журнале вклада» указано, кто и что сделал.
 
 ## Материалы четвёртого дня
 
@@ -30,6 +30,7 @@
 |---|---|---|
 | 1 | [Запуск с нуля](areas/devops-docker/Day4.md) | [Три сервиса](evidence/day4/docker/services.png) · [Курс](evidence/day4/docker/course.png) · [Плеер](evidence/day4/docker/lecture.png) · [Протокол](evidence/day4/docker/fresh-start.json) |
 | 2 | [Язык и почта после перезапуска](areas/devops-settings/Day4.md) | [Кабинет Анны](evidence/day4/settings/language.png) · [Новое письмо](evidence/day4/settings/mailpit.png) · [Протокол](evidence/day4/settings/restart.json) |
+| 3 | [Кабинет студента и отчёты преподавателя](areas/devops-course/Day4.md) | [Курс Анны](evidence/day4/course/02-student-cabinet-anna.png) · [Журнал оценок](evidence/day4/course/03-admin-grades.png) · [Сверка двух шкал](evidence/day4/course/comparison.json) |
 | 4 | [Проверка комплекта сдачи](areas/devops-testing/Day4.md) | [Рабочий лист](semester-1/worksheet.docx) · [16 проверок программы на C](evidence/day4/testing/check-env.txt) |
 | 5 | [100% курса без запуска видео](areas/analytics-as-is/Day4.md) | [Шаги опыта E7](areas/analytics-as-is/day4-observations.csv) · [Карточка 66%](evidence/day4/recheck-student-quiz.png) · [Отчёт преподавателя](evidence/day4/recheck-teacher-quiz.png) · [Повторная проверка](evidence/day4/recheck.json) |
 | 6 | [Критерии приёмки](areas/analytics-to-be/Day4.md) | [Источники требований R1–R7](areas/analytics-to-be/requirements.csv) · [Сценарии преподавателя и студента](areas/analytics-to-be/scenarios-to-be.md) |

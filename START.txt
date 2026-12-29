@@ -59,6 +59,7 @@ Moodle, скриншоты и подтверждение доставки пис
 В evidence/day4/ сохранены наблюдения E7 и сверка двух кабинетов.
 В evidence/day4/docker/ лежат протокол чистого запуска и снимки новой установки.
 В evidence/day4/settings/ лежит протокол проверки языка и письма после запуска.
+В evidence/day4/course/ можно сверить оценки за тест и выполнение курса.
 В evidence/baseline/ лежат прежние опыты с локальным MP4. Подключение
 к внешнему видеопорталу на этих стендах не проверялось.
 
@@ -100,6 +101,7 @@ Moodle, скриншоты и подтверждение доставки пис
 Результаты четвёртого дня
   1. Чистый запуск          areas/devops-docker/Day4.md
   2. Язык и почта           areas/devops-settings/Day4.md
+  3. Кабинет и журнал       areas/devops-course/Day4.md
   4. Комплект сдачи         areas/devops-testing/Day4.md
   5. Опыт E7, шкала курса   areas/analytics-as-is/Day4.md
   6. Критерии приёмки       areas/analytics-to-be/Day4.md

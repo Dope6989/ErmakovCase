@@ -94,6 +94,39 @@ def compare(stage, flags, score, status):
           and user['score'] == score and user['submission'] == status, 'отчёт, карточку и контрольный замер')
 
 
+def course_reports():
+    data = read('course/comparison')
+    start, player = data['initial'], data['lecture']
+    check(data['course'] == 'COURSE1' and [start[k] for k in ITEMS] == [0, 0, 0]
+          and start['percent'] == 0 and start['score'] is start['submission'] is None
+          and player['paused'] and player['play_events'] == player['played'] == player['time'] == 0,
+          'начальное состояние курса и плеера')
+    finished = stamp(data['five']['record']['finished_at'])
+    previous = finished
+    for key, maximum, grade, sent in [('five', 5, 4, 0), ('ten', 10, 8, 0), ('sent', 10, 8, 1)]:
+        stage = data[key]
+        record, user = stage['record'], stage['moodle']
+        observed = stamp(stage['observed_utc'])
+        check(previous < observed and stage['course'] == data['course']
+              and stage['courseid'] == data['five']['courseid'] and stage['student'] == 'anna'
+              and stage['teacher'] == 'teacher' and stage['teacher_role'] == 'editingteacher',
+              'курс, роли и порядок замеров ' + key)
+        previous = observed
+        check(record['attempt'] == 1 and stamp(record['finished_at']) == finished
+              and record['raw_score'] == 4 and record['raw_maximum'] == 5
+              and record['scale'] == maximum and record['quiz_grade'] == user['score'] == grade
+              and record['assignment_grade'] is None and stage['grader'] == [f'{grade},00', '-', f'{grade},00'],
+              'одну попытку теста и оценки в журнале ' + key)
+        check(stage['teacher_marks'] == [user[k] for k in ITEMS] == [1, 1, sent]
+              and record['submitted'] == sent and user['submission'] == ('submitted' if sent else None)
+              and user['percent'] == round(100 * (2 + sent) / 3, 2)
+              and stage['student_percent'] == int(user['percent']), 'карточку и отметки выполнения ' + key)
+    check(data['draft'] == dict(data['ten']['moodle'], submission='draft'), 'статус черновика')
+    restored = data['restored']
+    check(restored['maximum'] == restored['gradebook_max'] == 5
+          and restored['anna'] == dict(data['sent']['moodle'], score=4), 'возврат шкалы теста к 5 баллам')
+
+
 def observations():
     evidence = read('browser-day4-observations')
     anna = evidence['anna']
@@ -235,9 +268,11 @@ def gap(hours):
 def verify_day_four(hours):
     fresh_start()
     settings()
+    course_reports()
     observations()
     estimates(hours)
     gap(hours)
     verify_links()
+    print('Одна попытка дала 4 из 5 и 8 из 10. После отправки задания прогресс вырос с 66% до 100%.')
     print('Сверены чистый запуск, перезапуск, язык, письмо, опыт E7, матрица R1–R7 и смета W1–W9.')
     print('При 0 с воспроизведения зачтены 3 из 3 элементов.')

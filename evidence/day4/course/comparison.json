@@ -1,0 +1,193 @@
+{
+  "course": "COURSE1",
+  "release": "5.3.2 (Build: 20261207)",
+  "source_revision": "207bfda4ab76e87077e51eff5e27b32d9b3c84bb",
+  "initial": {
+    "lang": "ru",
+    "roles": [
+      "student"
+    ],
+    "page": 0,
+    "quiz": 0,
+    "assign": 0,
+    "percent": 0,
+    "score": null,
+    "submission": null
+  },
+  "lecture": {
+    "duration": 120,
+    "paused": true,
+    "time": 0,
+    "played": 0,
+    "play_events": 0
+  },
+  "five": {
+    "observed_utc": "2026-12-29T11:41:57.359Z",
+    "student": "anna",
+    "teacher": "teacher",
+    "teacher_role": "editingteacher",
+    "course": "COURSE1",
+    "courseid": 2,
+    "record": {
+      "attempt": 1,
+      "finished_at": "2026-12-29T11:41:10+00:00",
+      "raw_score": 4,
+      "raw_maximum": 5,
+      "scale": 5,
+      "quiz_grade": 4,
+      "assignment_grade": null,
+      "submitted": 0
+    },
+    "moodle": {
+      "lang": "ru",
+      "roles": [
+        "student"
+      ],
+      "page": 1,
+      "quiz": 1,
+      "assign": 0,
+      "percent": 66.67,
+      "score": 4,
+      "submission": null
+    },
+    "student_percent": 66,
+    "course_items": [
+      "Объявления Форум",
+      "Надёжный пароль за две минуты Страница Выполнено",
+      "Тест по лекции Выполнено",
+      "Домашняя работа по лекции Задание Надо сделать"
+    ],
+    "teacher_marks": [
+      1,
+      1,
+      0
+    ],
+    "grader": [
+      "4,00",
+      "-",
+      "4,00"
+    ]
+  },
+  "ten": {
+    "observed_utc": "2026-12-29T11:44:57.706Z",
+    "student": "anna",
+    "teacher": "teacher",
+    "teacher_role": "editingteacher",
+    "course": "COURSE1",
+    "courseid": 2,
+    "record": {
+      "attempt": 1,
+      "finished_at": "2026-12-29T11:41:10+00:00",
+      "raw_score": 4,
+      "raw_maximum": 5,
+      "scale": 10,
+      "quiz_grade": 8,
+      "assignment_grade": null,
+      "submitted": 0
+    },
+    "moodle": {
+      "lang": "ru",
+      "roles": [
+        "student"
+      ],
+      "page": 1,
+      "quiz": 1,
+      "assign": 0,
+      "percent": 66.67,
+      "score": 8,
+      "submission": null
+    },
+    "student_percent": 66,
+    "course_items": [
+      "Объявления Форум",
+      "Надёжный пароль за две минуты Страница Выполнено",
+      "Тест по лекции Выполнено",
+      "Домашняя работа по лекции Задание Надо сделать"
+    ],
+    "teacher_marks": [
+      1,
+      1,
+      0
+    ],
+    "grader": [
+      "8,00",
+      "-",
+      "8,00"
+    ]
+  },
+  "draft": {
+    "lang": "ru",
+    "roles": [
+      "student"
+    ],
+    "page": 1,
+    "quiz": 1,
+    "assign": 0,
+    "percent": 66.67,
+    "score": 8,
+    "submission": "draft"
+  },
+  "sent": {
+    "observed_utc": "2026-12-29T11:45:24.570Z",
+    "student": "anna",
+    "teacher": "teacher",
+    "teacher_role": "editingteacher",
+    "course": "COURSE1",
+    "courseid": 2,
+    "record": {
+      "attempt": 1,
+      "finished_at": "2026-12-29T11:41:10+00:00",
+      "raw_score": 4,
+      "raw_maximum": 5,
+      "scale": 10,
+      "quiz_grade": 8,
+      "assignment_grade": null,
+      "submitted": 1
+    },
+    "moodle": {
+      "lang": "ru",
+      "roles": [
+        "student"
+      ],
+      "page": 1,
+      "quiz": 1,
+      "assign": 1,
+      "percent": 100,
+      "score": 8,
+      "submission": "submitted"
+    },
+    "student_percent": 100,
+    "course_items": [
+      "Объявления Форум",
+      "Надёжный пароль за две минуты Страница Выполнено",
+      "Тест по лекции Выполнено",
+      "Домашняя работа по лекции Задание Выполнено"
+    ],
+    "teacher_marks": [
+      1,
+      1,
+      1
+    ],
+    "grader": [
+      "8,00",
+      "-",
+      "8,00"
+    ]
+  },
+  "restored": {
+    "maximum": 5,
+    "gradebook_max": 5,
+    "anna": {
+      "lang": "ru",
+      "roles": [
+        "student"
+      ],
+      "page": 1,
+      "quiz": 1,
+      "assign": 1,
+      "percent": 100,
+      "score": 4,
+      "submission": "submitted"
+    }
+  }
+}
